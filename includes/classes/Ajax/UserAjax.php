@@ -1,14 +1,102 @@
 <?php
-/*   __________________________________________________
-    |  Obfuscated by YAK Pro - Php Obfuscator  2.0.17  |
-    |              on 2026-08-02 11:48:13              |
-    |    GitHub: https://github.com/pk-fr/yakpro-po    |
-    |__________________________________________________|
-*/
-/*
- * Project: GDPlayer
- * Version: 4.8.2
- * Author: GDPlayer Developer (https://t.me/gdplayerto)
- * Copyright 2020 - 2026 https://github.com/gdplayerto
-*/
- declare (strict_types=1); namespace GDPlayer\Ajax; use GDPlayer\Model\User; use GDPlayer\Model\ViewUser; use GDPlayer\Service\Login; use Psr\Http\Message\ServerRequestInterface; final class UserAjax extends \GDPlayer\Helper\AjaxHelper { private const MESSAGE_DELETE_FAIL = "\124\150\x65\x20\165\x73\x65\x72\40\146\x61\151\x6c\x65\x64\x20\x74\157\x20\144\145\x6c\145\x74\145"; private const MESSAGE_DELETE_SUCCESS = "\124\x68\x65\40\165\163\145\x72\x20\150\x61\163\40\142\x65\x65\156\x20\163\165\x63\x63\145\x73\163\x66\165\x6c\154\171\40\144\x65\x6c\x65\x74\x65\144"; private const MESSAGE_EMAIL_EMPTY = "\105\x6d\x61\151\x6c\40\x61\144\144\x72\x65\x73\x73\x20\x69\163\40\x72\x65\x71\165\x69\162\x65\144"; private const MESSAGE_EMAIL_UPDATE_FAIL = "\x54\x68\x65\x20\145\x6d\141\x69\154\40\x61\144\144\x72\x65\x73\x73\x20\x66\141\x69\x6c\145\x64\40\x74\157\x20\165\160\x64\141\164\145"; private const MESSAGE_EMAIL_UPDATE_SUCCESS = "\124\x68\x65\40\x65\x6d\141\x69\154\x20\141\144\x64\x72\x65\163\163\40\x68\141\163\40\142\x65\x65\156\40\x73\x75\143\143\145\x73\x73\x66\x75\154\154\171\40\x75\160\144\x61\x74\x65\x64\x2e\x20\120\154\145\141\x73\145\40\x72\145\55\154\x6f\147\x69\156"; private const MESSAGE_EMAIL_USED = "\124\x68\x65\40\145\155\141\151\154\40\141\144\144\162\145\163\163\x20\x69\163\40\x61\x6c\x72\x65\x61\x64\171\x20\x69\x6e\x20\x75\x73\145\40\142\x79\40\141\x6e\x6f\164\150\x65\x72\40\x75\x73\145\162"; private const MESSAGE_USERNAME_UPDATE_FAIL = "\x54\150\x65\x20\165\x73\x65\162\156\141\x6d\145\x20\x66\x61\x69\x6c\145\x64\40\x74\157\x20\x75\x70\144\141\164\x65"; private const MESSAGE_USERNAME_UPDATE_SUCCESS = "\x54\x68\x65\x20\165\163\x65\x72\x6e\141\155\145\x20\150\141\163\x20\x62\x65\x65\156\x20\163\x75\143\x63\145\x73\163\146\x75\x6c\x6c\171\40\165\160\x64\141\164\145\x64\56\40\x50\154\x65\141\163\x65\40\162\x65\55\x6c\157\147\151\156"; private User $mUsers; private Login $session; private ViewUser $vwUser; protected array $listColumns = ["\x6e\141\x6d\145", "\165\163\145\162", "\145\155\141\151\x6c", "\x73\164\x61\x74\x75\163", "\x63\162\145\x61\164\145\x64", "\x75\x70\x64\141\164\x65\144", "\162\x6f\154\145", "\166\x69\144\x65\157\163", "\x69\144"]; public function __construct(protected ServerRequestInterface $request) { goto VhnSnDpS; VhnSnDpS: parent::__construct($this->request); goto oWtnPQdp; iGVYW21j: $this->mUsers = new User(); goto EeckqTs5; oWtnPQdp: $this->session = new Login(); goto iGVYW21j; EeckqTs5: $this->vwUser = new ViewUser(); goto gb9vQFZ8; gb9vQFZ8: } public function __debugInfo(): array { return \GDPlayer\Config\App::info(); } private static function userRoles(?int $selectIndex = 1): string { $roles = ["\x41\x64\x6d\x69\x6e", "\x55\163\x65\162", "\120\x72\145\155\151\165\x6d"]; return $roles[$selectIndex] ?? $roles[1]; } protected function createSearchQuery(string $search = ''): ViewUser { goto elgUqvfp; ThGpE70z: $like = "\x4c\x49\x4b\105"; goto B0KLrXT6; B0KLrXT6: $or = "\x4f\x52"; goto OUxztWTA; OUxztWTA: $this->vwUser->setMultiCriteria([["\x65\155\141\151\x6c", $search, $like], ["\x75\x73\x65\x72", $search, $like, $or], ["\x6e\x61\x6d\x65", $search, $like, $or]]); goto TDhAKmxE; XNalO0GC: return $this->vwUser; goto MQP5dOJN; elgUqvfp: if (!empty($search)) { goto C8nBDOjU; } goto XNalO0GC; TDhAKmxE: return $this->vwUser; goto xCg8u1dx; MQP5dOJN: C8nBDOjU: goto qkBFtMiQ; qkBFtMiQ: $search .= "\45"; goto ThGpE70z; xCg8u1dx: } protected function delete(): string { goto w5640FjA; b_4AJwA7: $deleted = $this->mUsers->setCriteria("\x69\x64", $this->data["\x69\x64"])->delete(); goto dpb8yUqu; f_WFjdwy: lmYvjvnm: goto b_4AJwA7; tdCawvha: return $this->toJson(0, self::MESSAGE_DELETE_FAIL); goto f_WFjdwy; w5640FjA: if (!empty($this->data["\x69\144"])) { goto lmYvjvnm; } goto tdCawvha; dpb8yUqu: return $this->toJson((int) $deleted, $deleted ? self::MESSAGE_DELETE_SUCCESS : self::MESSAGE_DELETE_FAIL); goto R2u6X9bk; R2u6X9bk: } protected function editEmail(): string { goto EZxR9tFm; EZxR9tFm: if (!(empty($this->data["\x65\155\x61\151\154"]) || !\validateEmail($this->data["\145\155\x61\151\154"]))) { goto iORp3whp; } goto btDm6ixh; MBlzgNq5: if ($this->mUsers->setMultiCriteria([["\151\144", $this->currentUser["\x69\x64"] ?? "\x30", "\x3c\x3e"], ["\145\x6d\141\x69\154", $this->data["\x65\155\141\151\154"], "\75", "\x41\x4e\x44"]])->hasData()) { goto fyKxTHmZ; } goto YLFYOrs5; OdhfTNrE: iILfyTUl: goto bmA5bXnr; YdgmTYnR: goto iILfyTUl; goto ZNEEXzz6; btDm6ixh: return $this->toJson(0, self::MESSAGE_EMAIL_EMPTY); goto sM0BFfHA; oSo1wWMe: $result = $this->toJson(1, self::MESSAGE_EMAIL_UPDATE_SUCCESS); goto V8jOe0zA; bmA5bXnr: return $result; goto IarCgr7_; sM0BFfHA: iORp3whp: goto MBlzgNq5; ZNEEXzz6: fyKxTHmZ: goto wOUmXAtY; wOUmXAtY: $result = $this->toJson(0, self::MESSAGE_EMAIL_USED); goto OdhfTNrE; fRk87Jyl: ilgZJg0n: goto oSo1wWMe; wa2kfpLS: $result = $this->toJson(0, self::MESSAGE_EMAIL_UPDATE_FAIL); goto rnuQ8lxN; V8jOe0zA: $this->session->logout(); goto AJxlZj0U; YLFYOrs5: $updated = $this->mUsers->setCriteria("\x69\x64", $this->currentUser["\x69\x64"] ?? "\60")->update(["\x65\155\141\x69\154" => $this->data["\x65\155\x61\151\x6c"], "\x75\160\144\x61\x74\145\x64" => \time()]); goto tESXcBoQ; tESXcBoQ: if ($updated) { goto ilgZJg0n; } goto wa2kfpLS; rnuQ8lxN: goto C3i7zd_f; goto fRk87Jyl; AJxlZj0U: C3i7zd_f: goto YdgmTYnR; IarCgr7_: } protected function editUsername(): string { goto YoevkyCz; vtwz0PrA: goto OQ1Pu2rl; goto kARmP8NT; V7S1GWLN: $result = $this->toJson(1, self::MESSAGE_USERNAME_UPDATE_SUCCESS); goto EiSmb3CP; G3lYUfW5: if ($this->mUsers->setMultiCriteria([["\x69\144", $this->currentUser["\x69\x64"] ?? "\60", "\x3c\x3e"], ["\165\x73\145\162", $this->data["\x75\x73\x65\x72"], "\75", "\101\116\x44"]])->hasData()) { goto BhNUerO4; } goto KOwF1M_z; a4TaluK5: if ($updated) { goto Bkf6aHUD; } goto RXZJWKJV; YoevkyCz: if (!empty($this->data["\x75\x73\145\162"])) { goto icMppdlP; } goto MuIbu4Pp; fZRKUGfX: OQ1Pu2rl: goto DdLnIV3k; zwnEpgsH: $result = $this->toJson(0, self::MESSAGE_EMAIL_USED); goto vvTUP3rH; nqat5KY4: return $result; goto PGnYK6WE; KOwF1M_z: $updated = $this->mUsers->setCriteria("\x69\x64", $this->currentUser["\151\144"] ?? "\60")->update(["\x75\x73\145\x72" => $this->data["\165\x73\x65\x72"], "\x75\160\144\x61\x74\x65\x64" => \time()]); goto a4TaluK5; s9lkxPqs: BhNUerO4: goto zwnEpgsH; RXZJWKJV: $result = $this->toJson(0, self::MESSAGE_USERNAME_UPDATE_FAIL); goto vtwz0PrA; SfT9MQRD: icMppdlP: goto G3lYUfW5; vvTUP3rH: fET_qDVd: goto nqat5KY4; DdLnIV3k: goto fET_qDVd; goto s9lkxPqs; kARmP8NT: Bkf6aHUD: goto V7S1GWLN; MuIbu4Pp: return $this->toJson(0, self::MESSAGE_EMAIL_EMPTY); goto SfT9MQRD; EiSmb3CP: $this->session->logout(); goto fZRKUGfX; PGnYK6WE: } public function list(): string { goto cvxryX2i; KeOFSVsI: return $this->createJsonResponse($this->toDataTablesJson($data, $this->vwUser->getTotalRows(), $this->createSearchQuery($qry["\163\145\x61\162\143\150"])->getNumRows())); goto n2vO9sgu; aaZX4px6: return $this->toDataTablesJson(); goto wnihDMVZ; cvxryX2i: if ($this->isAdmin) { goto JyNB2mJ0; } goto aaZX4px6; ZpUfqzeb: ATI00kv4: goto KeOFSVsI; gk7EQFWp: $list = $this->createSearchQuery($qry["\x73\x65\141\x72\143\150"])->setLimit($qry["\x73\x74\141\162\x74"], $qry["\154\x65\156\147\164\150"])->setOrderBy($qry["\x6f\162\x64\145\x72\x42\171"], $qry["\x6f\x72\144\x65\162\x44\x69\162"])->get($this->listColumns); goto lPagoEPM; wnihDMVZ: JyNB2mJ0: goto zrmWlYgA; oAZz0lQo: $data = []; goto gk7EQFWp; zrmWlYgA: $qry = $this->extractDatatablesQry($this->data, $this->listColumns, "\165\x70\x64\141\x74\x65\144", "\x64\x65\x73\x63"); goto oAZz0lQo; lPagoEPM: foreach ($list as $dt) { goto f1LUDHSX; f1LUDHSX: $newData = $dt; goto z_91XClI; z_91XClI: $newData["\162\157\x6c\x65"] = self::userRoles((int) $dt["\162\x6f\154\145"]); goto IhZZ2lCL; vzpYFSaa: stPJMGBj: goto LfOr7Skn; IhZZ2lCL: $data[] = $newData; goto vzpYFSaa; LfOr7Skn: } goto ZpUfqzeb; n2vO9sgu: } public function response(): string { return $this->defaultResponse($this); } }
+/* Deobfuscated with Pyxsoft Anti Malware - https://www.pyxsoft.com */
+
+declare(strict_types = 1) ;
+namespace GDPlayer\Ajax;
+use GDPlayer\Model\User;
+use GDPlayer\Model\ViewUser;
+use GDPlayer\Service\Login;
+use Psr\Http\Message\ServerRequestInterface;
+final class UserAjax extends\GDPlayer\Helper\AjaxHelper {
+    private const MESSAGE_DELETE_FAIL = 'The user failed to delete';
+    private const MESSAGE_DELETE_SUCCESS = 'The user has been successfully deleted';
+    private const MESSAGE_EMAIL_EMPTY = 'Email address is required';
+    private const MESSAGE_EMAIL_UPDATE_FAIL = 'The email address failed to update';
+    private const MESSAGE_EMAIL_UPDATE_SUCCESS = 'The email address has been successfully updated. Please re-login';
+    private const MESSAGE_EMAIL_USED = 'The email address is already in use by another user';
+    private const MESSAGE_USERNAME_UPDATE_FAIL = 'The username failed to update';
+    private const MESSAGE_USERNAME_UPDATE_SUCCESS = 'The username has been successfully updated. Please re-login';
+    private User $mUsers;
+    private Login $session;
+    private ViewUser $vwUser;
+    protected array $listColumns = array('name', 'user', 'email', 'status', 'created', 'updated', 'role', 'videos', 'id');
+    public function __construct(protected ServerRequestInterface $request) {
+        parent::__construct($this->request);
+        $this->session = new Login();
+        $this->mUsers = new User();
+        $this->vwUser = new ViewUser();
+    }
+    public function __debugInfo(): array {
+        return \GDPlayer\Config\App::info();
+    }
+    private static function userRoles(?int $selectIndex = 1): string {
+        $roles = array('Admin', 'User', 'Premium');
+        return $roles[$selectIndex] ?? 'User';
+    }
+    protected function createSearchQuery(string $search = ''): ViewUser {
+        if (empty($search)) {
+            return $this->vwUser;
+        }
+        $search .= '%';
+        $this->vwUser->setMultiCriteria(array(array('email', $search, 'LIKE'), array('user', $search, 'LIKE', 'OR'), array('name', $search, 'LIKE', 'OR')));
+        return $this->vwUser;
+    }
+    protected function delete(): string {
+        if (empty($this->data['id'])) {
+            return $this->toJson(0, self::MESSAGE_DELETE_FAIL);
+        }
+        $deleted = $this->mUsers->setCriteria('id', $this->data['id'])->delete();
+        return $this->toJson((int)$deleted, $deleted ? self::MESSAGE_DELETE_SUCCESS : self::MESSAGE_DELETE_FAIL);
+    }
+    protected function editEmail(): string {
+        if (empty($this->data['email']) || !\validateEmail($this->data['email'])) {
+            return $this->toJson(0, self::MESSAGE_EMAIL_EMPTY);
+        }
+        if ($this->mUsers->setMultiCriteria(array(array('id', $this->currentUser['id'] ?? '0', '<>'), array('email', $this->data['email'], '=', 'AND')))->hasData()) {
+            $result = $this->toJson(0, self::MESSAGE_EMAIL_USED);
+        } else {
+            $updated = $this->mUsers->setCriteria('id', $this->currentUser['id'] ?? '0')->update(array('email' => $this->data['email'], 'updated' => \time()));
+            if ($updated) {
+                $result = $this->toJson(1, self::MESSAGE_EMAIL_UPDATE_SUCCESS);
+                $this->session->logout();
+            } else {
+                $result = $this->toJson(0, self::MESSAGE_EMAIL_UPDATE_FAIL);
+            }
+        }
+        return $result;
+    }
+    protected function editUsername(): string {
+        if (empty($this->data['user'])) {
+            return $this->toJson(0, self::MESSAGE_EMAIL_EMPTY);
+        }
+        if ($this->mUsers->setMultiCriteria(array(array('id', $this->currentUser['id'] ?? '0', '<>'), array('user', $this->data['user'], '=', 'AND')))->hasData()) {
+            $result = $this->toJson(0, self::MESSAGE_EMAIL_USED);
+        } else {
+            $updated = $this->mUsers->setCriteria('id', $this->currentUser['id'] ?? '0')->update(array('user' => $this->data['user'], 'updated' => \time()));
+            if ($updated) {
+                $result = $this->toJson(1, self::MESSAGE_USERNAME_UPDATE_SUCCESS);
+                $this->session->logout();
+            } else {
+                $result = $this->toJson(0, self::MESSAGE_USERNAME_UPDATE_FAIL);
+            }
+        }
+        return $result;
+    }
+    public function list(): string {
+        if (!($this->isAdmin)) {
+            return $this->toDataTablesJson();
+        }
+        $qry = $this->extractDatatablesQry($this->data, $this->listColumns, 'updated', 'desc');
+        $data = array();
+        $list = $this->createSearchQuery($qry['search'])->setLimit($qry['start'], $qry['length'])->setOrderBy($qry['orderBy'], $qry['orderDir'])->get($this->listColumns);
+        foreach($list as $dt) {
+            $newData = $dt;
+            $newData['role'] = self::userRoles((int)$dt['role']);
+            $data[] = $newData;
+        }
+        return $this->createJsonResponse($this->toDataTablesJson($data, $this->vwUser->getTotalRows(), $this->createSearchQuery($qry['search'])->getNumRows()));
+    }
+    public function response(): string {
+        return $this->defaultResponse($this);
+    }
+}
