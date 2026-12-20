@@ -1,14 +1,51 @@
 <?php
-/*   __________________________________________________
-    |  Obfuscated by YAK Pro - Php Obfuscator  2.0.17  |
-    |              on 2026-08-02 11:48:13              |
-    |    GitHub: https://github.com/pk-fr/yakpro-po    |
-    |__________________________________________________|
-*/
-/*
- * Project: GDPlayer
- * Version: 4.8.2
- * Author: GDPlayer Developer (https://t.me/gdplayerto)
- * Copyright 2020 - 2026 https://github.com/gdplayerto
-*/
- declare (strict_types=1); namespace GDPlayer\Ajax; use GDPlayer\Model\LoadBalancer; use GDPlayer\Model\ViewLoadBalancer; use Psr\Http\Message\ServerRequestInterface; final class LoadBalancerAjax extends \GDPlayer\Helper\AjaxHelper { private const MESSAGE_DELETE_FAIL = "\124\x68\145\40\x6c\x6f\141\144\x20\142\x61\154\141\156\x63\145\162\x20\163\x65\162\x76\x65\162\x20\146\141\151\x6c\145\144\40\x74\157\40\x64\x65\154\145\x74\145"; private const MESSAGE_DELETE_SUCCESS = "\124\x68\145\40\x6c\157\x61\x64\40\142\x61\x6c\x61\x6e\x63\145\162\x20\x73\x65\x72\x76\x65\x72\x20\x64\x65\x6c\145\x74\x65\144\x20\x73\x75\143\143\x65\x73\163\x66\x75\x6c\154\171"; private const MESSAGE_UPDATE_FAIL = "\x54\x68\145\x20\x6c\x6f\x61\x64\x20\x62\x61\154\x61\x6e\x63\x65\162\40\x73\145\x72\x76\x65\162\40\146\141\x69\154\145\x64\x20\164\157\x20\x75\x70\144\141\x74\145"; private const MESSAGE_UPDATE_SUCCESS = "\x54\150\145\40\154\x6f\141\x64\40\142\141\x6c\x61\156\x63\x65\x72\x20\x73\145\162\x76\145\x72\40\x68\x61\x73\40\x62\145\x65\156\40\x73\165\x63\143\x65\x73\x73\x66\165\154\x6c\171\x20\x75\x70\x64\x61\x74\x65\144"; private LoadBalancer $mLB; private ViewLoadBalancer $vLB; protected array $listColumns = ["\156\141\155\x65", "\x6c\x69\x6e\x6b", "\143\x6f\156\x6e\x65\143\x74\151\157\156\x73", "\160\x6c\141\x79\142\141\x63\153\163", "\163\x74\x61\x74\x75\163", "\143\162\145\x61\164\145\x64", "\x75\x70\144\141\164\x65\144", "\x70\165\142\154\151\x63", "\151\x64"]; public function __construct(protected ServerRequestInterface $request) { goto flt1W0_2; flt1W0_2: parent::__construct($this->request); goto hTzOKkBM; hTzOKkBM: $this->mLB = new LoadBalancer(); goto kiZbnngH; kiZbnngH: $this->vLB = new ViewLoadBalancer(); goto Ou3MgYGM; Ou3MgYGM: } public function __debugInfo(): array { return \GDPlayer\Config\App::info(); } protected function delete(): string { goto vhBg9gcO; vhBg9gcO: if (!empty($this->data["\x69\x64"])) { goto btYW1ZY8; } goto NmiEH2Dg; VKn0fuQI: $deleted = $this->mLB->setCriteria("\151\x64", $this->data["\151\x64"])->delete(); goto spq8r7G4; W1Bte50t: btYW1ZY8: goto VKn0fuQI; NmiEH2Dg: return $this->toJson(0, self::MESSAGE_DELETE_FAIL); goto W1Bte50t; spq8r7G4: return $this->toJson((int) $deleted, $deleted ? self::MESSAGE_DELETE_SUCCESS : self::MESSAGE_DELETE_FAIL); goto Qf3XwMVq; Qf3XwMVq: } protected function updateStatus(): string { goto Z0HVly7t; AvmtS69X: return $this->toJson(0, self::MESSAGE_UPDATE_FAIL); goto hbb3tyvh; Y_3JUiUC: return $this->toJson((int) $updated, $updated ? self::MESSAGE_UPDATE_SUCCESS : self::MESSAGE_UPDATE_FAIL); goto jl_bFYy3; Tis6bl8a: $updated = $this->mLB->setCriteria("\151\x64", $this->data["\151\x64"])->update(["\x73\x74\x61\x74\165\x73" => (int) $this->data["\x73\x74\141\x74\x75\x73"], "\165\x70\144\141\x74\145\x64" => \time()]); goto Y_3JUiUC; hbb3tyvh: zaAxbROu: goto Tis6bl8a; Z0HVly7t: if (!(empty($this->data["\x69\144"]) || !isset($this->data["\163\164\x61\x74\x75\163"]))) { goto zaAxbROu; } goto AvmtS69X; jl_bFYy3: } public function list(): string { goto nppByxpE; wMS5Sr2z: $datatables = $this->vLB->datatables($qry, ["\156\x61\155\x65", "\154\151\x6e\153"]); goto HVA9w9B8; InX_q5MS: nhgfNSaA: goto G1qcNgpc; HVA9w9B8: $data = \array_map(fn($item) => $item + ["\163\154\x75\147" => "\x6c\x6f\x61\144\55\142\141\154\141\x6e\x63\x65\x72\163"], $datatables["\x64\x61\164\141"]); goto zFJuyUra; G1qcNgpc: $qry = $this->extractDatatablesQry($this->data, $this->listColumns, "\x75\x70\x64\141\164\145\144", "\x64\x65\x73\143"); goto wMS5Sr2z; EB6jiX2d: return $this->createJsonResponse($this->toDataTablesJson()); goto InX_q5MS; zFJuyUra: return $this->createJsonResponse($this->toDataTablesJson($data, $datatables["\162\x65\143\x6f\x72\x64\163\x54\157\x74\x61\x6c"], $datatables["\x72\145\143\157\x72\x64\x73\x46\151\x6c\x74\x65\x72\x65\x64"])); goto K9XEW3TN; nppByxpE: if ($this->isAdmin) { goto nhgfNSaA; } goto EB6jiX2d; K9XEW3TN: } public function response(): string { return $this->defaultResponse($this, true); } }
+
+
+declare(strict_types = 1) ;
+namespace GDPlayer\Ajax;
+use GDPlayer\Model\LoadBalancer;
+use GDPlayer\Model\ViewLoadBalancer;
+use Psr\Http\Message\ServerRequestInterface;
+final class LoadBalancerAjax extends\GDPlayer\Helper\AjaxHelper {
+    private const MESSAGE_DELETE_FAIL = 'The load balancer server failed to delete';
+    private const MESSAGE_DELETE_SUCCESS = 'The load balancer server deleted successfully';
+    private const MESSAGE_UPDATE_FAIL = 'The load balancer server failed to update';
+    private const MESSAGE_UPDATE_SUCCESS = 'The load balancer server has been successfully updated';
+    private LoadBalancer $mLB;
+    private ViewLoadBalancer $vLB;
+    protected array $listColumns = array('name', 'link', 'connections', 'playbacks', 'status', 'created', 'updated', 'public', 'id');
+    public function __construct(protected ServerRequestInterface $request) {
+        parent::__construct($this->request);
+        $this->mLB = new LoadBalancer();
+        $this->vLB = new ViewLoadBalancer();
+    }
+    public function __debugInfo(): array {
+        return \GDPlayer\Config\App::info();
+    }
+    protected function delete(): string {
+        if (empty($this->data['id'])) {
+            return $this->toJson(0, self::MESSAGE_DELETE_FAIL);
+        }
+        $deleted = $this->mLB->setCriteria('id', $this->data['id'])->delete();
+        return $this->toJson((int)$deleted, $deleted ? self::MESSAGE_DELETE_SUCCESS : self::MESSAGE_DELETE_FAIL);
+    }
+    protected function updateStatus(): string {
+        if (empty($this->data['id']) || !isset($this->data['status'])) {
+            return $this->toJson(0, self::MESSAGE_UPDATE_FAIL);
+        }
+        $updated = $this->mLB->setCriteria('id', $this->data['id'])->update(array('status' => (int)$this->data['status'], 'updated' => \time()));
+        return $this->toJson((int)$updated, $updated ? self::MESSAGE_UPDATE_SUCCESS : self::MESSAGE_UPDATE_FAIL);
+    }
+    public function list(): string {
+        if (!($this->isAdmin)) {
+            return $this->createJsonResponse($this->toDataTablesJson());
+        }
+        $qry = $this->extractDatatablesQry($this->data, $this->listColumns, 'updated', 'desc');
+        $datatables = $this->vLB->datatables($qry, array('name', 'link'));
+        $data = \array_map(fn($item) => $item + array('slug' => 'load-balancers'), $datatables['data']);
+        return $this->createJsonResponse($this->toDataTablesJson($data, $datatables['recordsTotal'], $datatables['recordsFiltered']));
+    }
+    public function response(): string {
+        return $this->defaultResponse($this, true);
+    }
+}
