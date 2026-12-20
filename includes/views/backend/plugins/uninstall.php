@@ -1,0 +1,14 @@
+<?php
+/*   __________________________________________________
+    |  Obfuscated by YAK Pro - Php Obfuscator  2.0.17  |
+    |              on 2026-08-02 11:48:20              |
+    |    GitHub: https://github.com/pk-fr/yakpro-po    |
+    |__________________________________________________|
+*/
+/*
+ * Project: GDPlayer
+ * Version: 4.8.2
+ * Author: GDPlayer Developer (https://t.me/gdplayerto)
+ * Copyright 2020 - 2026 https://github.com/gdplayerto
+*/
+ declare (strict_types=1); use GDPlayer\Model\Plugins; goto A4RJM1pF; FadRuFpP: $zipName = basename(trim($folder, "\x2f")) . "\56\172\x69\x70"; goto wP05pX42; BjQEPrI4: if ($_POST) { goto dV0v12JU; } goto ixaAjEGi; gVr7xuI1: EVh05dUo: goto sz_9268V; AQWCIS9o: gzpICwUJ: goto gVr7xuI1; ixaAjEGi: goto EVh05dUo; goto FkqcpveU; pAdrth96: $pluginDir = BASE_DIR . trim($folder, "\134\57"); goto PoSBwOJm; qzeQWAKo: $folder = trim($detail["\146\157\x6c\144\x65\x72"] ?? '', "\x20\12\15\11\xb\x0\134\x2f\72"); goto pAdrth96; TbtYd3Si: deleteDir($pluginDir); goto eUgThLAl; rWmVf0tn: $plugin = new Plugins(); goto kilwSia6; sGoPa80s: dV0v12JU: goto xKY06VUj; xKY06VUj: $id = (int) ($_POST["\151\x64"] ?? 0); goto rWmVf0tn; sz_9268V: header("\143\157\156\x74\145\x6e\164\55\164\171\160\x65\72\x20\x61\160\x70\x6c\x69\143\x61\164\x69\157\156\57\x6a\163\x6f\x6e"); goto Eg6_stDp; CxnU0def: gcaAIQtv: goto qzeQWAKo; kilwSia6: $detail = $plugin->setCriteria("\x69\144", $id)->getOne(["\x66\157\154\x64\x65\162"]); goto zXz3kwTy; FkqcpveU: GgDWtOwL: goto ixLV6srj; dJLjY9x9: if ($uninstalled) { goto gcaAIQtv; } goto UE6OkWRH; wP05pX42: @unlink(GDPlayer\Config\App::UPLOADS_PATH . "\164\155\160\57\x70\154\165\147\x69\x6e\x73\57" . $zipName); goto AQWCIS9o; rWun5qfK: goto EVh05dUo; goto sGoPa80s; A4RJM1pF: session_write_close(); goto L9maMhno; tzcRigEo: goto gzpICwUJ; goto CxnU0def; L9maMhno: $response = ["\163\164\141\164\165\163" => "\146\141\151\x6c", "\x6d\x65\x73\163\x61\x67\145" => "\116\x6f\164\x20\x66\157\165\x6e\x64"]; goto aPvECTv3; UE6OkWRH: $response = ["\163\164\141\x74\x75\163" => "\146\141\x69\x6c", "\155\145\x73\x73\x61\147\x65" => "\125\156\x69\x6e\163\x74\x61\154\x6c\x20\x66\141\x69\x6c\145\x64\x21\x20" . $plugin->getLastError()]; goto tzcRigEo; ixLV6srj: $response = ["\163\164\141\164\165\163" => "\x66\141\151\154", "\155\x65\163\163\x61\147\x65" => "\125\x6e\x61\x75\164\150\x6f\x72\151\x7a\x65\144"]; goto rWun5qfK; eUgThLAl: gOeAaS_P: goto FadRuFpP; PoSBwOJm: if (!(!in_array($folder, ['', "\134", "\57"], true) && file_exists(normalizeSeparator($pluginDir . "\57\x70\x6c\x75\147\x69\x6e\56\152\x73\157\156")))) { goto gOeAaS_P; } goto TbtYd3Si; aPvECTv3: if (!isAdmin()) { goto GgDWtOwL; } goto BjQEPrI4; zXz3kwTy: $uninstalled = $plugin->setCriteria("\151\144", $id)->delete(); goto dJLjY9x9; Eg6_stDp: echo json_encode($response);

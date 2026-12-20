@@ -1,0 +1,14 @@
+<?php
+/*   __________________________________________________
+    |  Obfuscated by YAK Pro - Php Obfuscator  2.0.17  |
+    |              on 2026-08-02 11:48:13              |
+    |    GitHub: https://github.com/pk-fr/yakpro-po    |
+    |__________________________________________________|
+*/
+/*
+ * Project: GDPlayer
+ * Version: 4.8.2
+ * Author: GDPlayer Developer (https://t.me/gdplayerto)
+ * Copyright 2020 - 2026 https://github.com/gdplayerto
+*/
+ declare (strict_types=1); namespace GDPlayer\Ajax; use GDPlayer\Model\Session; use Psr\Http\Message\ServerRequestInterface; final class SessionAjax extends \GDPlayer\Helper\AjaxHelper { private const MESSAGE_DELETE_FAIL = "\124\150\145\40\163\145\163\163\x69\157\156\40\146\x61\x69\x6c\145\144\x20\164\157\40\x64\145\154\145\x74\145"; private const MESSAGE_DELETE_SUCCESS = "\124\150\145\40\163\145\x73\163\x69\157\156\40\150\141\163\x20\142\x65\145\x6e\x20\163\x75\143\x63\145\x73\x73\x66\165\154\x6c\171\x20\144\x65\154\x65\164\145\x64"; private Session $session; protected array $listColumns = ["\x69\x64", "\165\x73\145\x72\x6e\141\x6d\145", "\151\x70", "\165\x73\x65\162\141\x67\145\x6e\164", "\143\x72\145\x61\x74\145\x64", "\145\x78\x70\x69\162\145\163"]; public function __construct(protected ServerRequestInterface $request) { parent::__construct($this->request); $this->session = new Session(); } public function __debugInfo(): array { return \GDPlayer\Config\App::info(); } protected function delete(): string { goto kj6J24Sm; vxAph_jR: return $this->toJson((int) $deleted, $deleted ? self::MESSAGE_DELETE_SUCCESS : self::MESSAGE_DELETE_FAIL); goto R9d2t6r1; jQfNs8Sc: return $this->toJson(0, self::MESSAGE_DELETE_FAIL); goto T3fTrEfq; kj6J24Sm: if (!empty($this->data["\x69\144"])) { goto N7yg3Xzi; } goto jQfNs8Sc; iwPQNAvb: $deleted = $this->session->setCriteria("\151\144", $this->data["\151\144"])->delete(); goto vxAph_jR; T3fTrEfq: N7yg3Xzi: goto iwPQNAvb; R9d2t6r1: } public function list(): string { goto OtWeOd3W; OtWeOd3W: if ($this->isAdmin) { goto yK2iD3W1; } goto PkgV9SwZ; L1Y1hTjF: return $this->createJsonResponse($this->toDataTablesJson($datatables["\x64\x61\x74\x61"], $datatables["\162\145\x63\x6f\x72\144\x73\x54\157\x74\x61\x6c"], $datatables["\x72\145\143\x6f\x72\x64\163\106\151\154\x74\x65\x72\x65\x64"])); goto S6PkA4j7; PkgV9SwZ: return $this->toDataTablesJson(); goto lphgN9t4; qPQ2rtCz: $datatables = $this->session->datatables($qry, ["\151\x70", "\x75\x73\145\162\x61\x67\x65\x6e\164", "\x75\x73\x65\162\156\x61\x6d\145"]); goto L1Y1hTjF; UsHSd8pE: $qry = $this->extractDatatablesQry($this->data, $this->listColumns, "\145\170\160\151\162\x65\x73", "\144\145\x73\143"); goto qPQ2rtCz; lphgN9t4: yK2iD3W1: goto UsHSd8pE; S6PkA4j7: } public function response(): string { return $this->defaultResponse($this, true); } }

@@ -1,0 +1,14 @@
+<?php
+/*   __________________________________________________
+    |  Obfuscated by YAK Pro - Php Obfuscator  2.0.17  |
+    |              on 2026-08-02 11:48:18              |
+    |    GitHub: https://github.com/pk-fr/yakpro-po    |
+    |__________________________________________________|
+*/
+/*
+ * Project: GDPlayer
+ * Version: 4.8.2
+ * Author: GDPlayer Developer (https://t.me/gdplayerto)
+ * Copyright 2020 - 2026 https://github.com/gdplayerto
+*/
+ declare (strict_types=1); namespace GDPlayer\Service; final class SubtitleConverter { private string $content = ''; private array $sourceTypes = ["\x79\x6f\165\x74\x75\142\x65"]; public function __debugInfo(): array { return \GDPlayer\Config\App::info(); } private static function internalTimeToVtt(string $time = ''): string { goto tIWrJQSl; tIWrJQSl: $parts = \explode("\x2e", $time); goto y9QPDHYZ; G7R6uNV6: return \gmdate("\x48\x3a\x69\72\163", (int) $parts[0]) . "\x2e" . \str_pad($decimal, 3, "\x30", \STR_PAD_RIGHT); goto cV_adPod; y9QPDHYZ: $decimal = isset($parts[1]) ? \substr($parts[1], 0, 3) : "\x30"; goto G7R6uNV6; cV_adPod: } private function youtubeToVTT(): string { goto YUqE_GPO; DrRYd1o2: if ($xml) { goto aon_SWYQ; } goto iYuY_mqD; OgVXvaiW: $xml = @\simplexml_load_string($this->content); goto DrRYd1o2; fzCwsoeG: return $result; goto I0GIRaq3; uNqMT_33: dsd3fk9J: goto fzCwsoeG; iYuY_mqD: return $result; goto WtkKcM0B; yrYu3CTE: foreach ($list as $text) { goto MwHzWeAi; u4klhY9w: $result .= $text . "\xa\xa"; goto Kh98BtfA; MwHzWeAi: $time = (float) $text->attributes()->start + (float) $text->attributes()->dur; goto yKLm1ftQ; tSK0vxBr: $result .= self::internalTimeToVtt((string) $text->attributes()->start) . "\40\x2d\55\x3e\40{$end}\12"; goto u4klhY9w; Kh98BtfA: Oicsa0Re: goto rcLPVvb2; yKLm1ftQ: $end = self::internalTimeToVtt((string) $time); goto tSK0vxBr; rcLPVvb2: } goto uNqMT_33; YUqE_GPO: $result = ''; goto OgVXvaiW; WtkKcM0B: aon_SWYQ: goto nQ4xF0y5; nQ4xF0y5: $list = $xml->text; goto yrYu3CTE; I0GIRaq3: } public function convertToVTT(string $sourceType = ''): string { goto gP1Im6xy; T_bMyqmG: return $result; goto EyMYdmKR; xSkfWWq_: if (!($sourceType === "\171\157\165\164\165\142\145")) { goto fsEap170; } goto e56krxXC; gP1Im6xy: $result = "\127\x45\x42\126\x54\124\xa\12"; goto d3FwZYoj; QFchiWgk: jjg1qJdf: goto xSkfWWq_; s6CBocJf: fsEap170: goto T_bMyqmG; d3FwZYoj: if (!(empty($this->content) || empty($sourceType) || !\in_array($sourceType, $this->sourceTypes, true))) { goto jjg1qJdf; } goto CQFwerhh; e56krxXC: $result .= $this->youtubeToVTT(); goto s6CBocJf; CQFwerhh: return $result; goto QFchiWgk; EyMYdmKR: } public function loadContent(string $content = ''): self { $this->content = $content; return $this; } public function loadFromFile(string $file = ''): self { $this->content = \getFileContent($file) ?: ''; return $this; } }
