@@ -1,14 +1,81 @@
 <?php
-/*   __________________________________________________
-    |  Obfuscated by YAK Pro - Php Obfuscator  2.0.17  |
-    |              on 2026-08-02 11:48:13              |
-    |    GitHub: https://github.com/pk-fr/yakpro-po    |
-    |__________________________________________________|
-*/
-/*
- * Project: GDPlayer
- * Version: 4.8.2
- * Author: GDPlayer Developer (https://t.me/gdplayerto)
- * Copyright 2020 - 2026 https://github.com/gdplayerto
-*/
- declare (strict_types=1); namespace GDPlayer\Config; enum App { public const ACCEPT_LANGUAGE = "\x65\x6e\x3b\161\75\60\x2e\71"; public const APP_VERSION = "\x34\56\x38\56\63"; public const BACKEND_BASEURL = BASE_URL . ADMIN_DIR . self::SLASH; public const BACKEND_PATH = self::VIEWS_PATH . self::BACKEND_SLASH; public const BACKEND_SLASH = "\x62\141\143\153\145\x6e\x64\57"; public const BACKEND_THEME_PATH = self::THEMES_PATH . self::BACKEND_SLASH . BACKEND_THEME . self::SLASH; public const BIN_PATH = self::INCLUDES_PATH . "\x62\x69\156\57"; public const CACHE_PATH = BASE_DIR . "\x63\x61\x63\x68\x65\x2f"; public const CSS_PLAYER_VERSION = "\x33\56\63\x2e\x38"; public const DATA_PATH = BASE_DIR . "\x72\145\163\x6f\x75\x72\x63\x65\x73\57\x64\x61\x74\141\57"; public const DB_VERSION = 101; public const FRONTEND_PATH = self::VIEWS_PATH . self::FRONTEND_SLASH; public const FRONTEND_SLASH = "\146\162\157\x6e\x74\145\156\144\57"; public const FRONTEND_THEME_BASEURL = self::THEMES_BASEURL . self::FRONTEND_SLASH . FRONTEND_THEME . self::SLASH; public const FRONTEND_THEME_PATH = self::THEMES_PATH . self::FRONTEND_SLASH . FRONTEND_THEME . self::SLASH; public const GEOIP_PATH = self::DATA_PATH . "\147\145\x6f\151\160\57"; public const GIGABYTES = 1073741824; public const IMAGES_BASEURL = self::UPLOADS_BASEURL . "\x69\155\141\147\x65\163\57"; public const IMAGES_PATH = self::UPLOADS_PATH . "\x69\x6d\141\147\x65\x73\x2f"; public const INCLUDES_PATH = BASE_DIR . "\x69\156\x63\x6c\x75\144\x65\163\57"; public const JSON_PATH = self::DATA_PATH . "\152\x73\x6f\156\x2f"; public const JS_DOWNLOAD_VERSION = "\x33\x2e\x33\56\x38"; public const JS_PLAYER_VERSION = "\64\56\66\56\66"; public const JS_VERSION = "\x33\56\x39\x2e\x38"; public const KILOBYTES = 1024; public const LOG_PATH = self::TMP_PATH . "\x6c\157\x67\163\57"; public const MAXMIND_COUNTRY_FILE = self::GEOIP_PATH . "\x47\x65\x6f\x4c\x69\x74\145\x32\x2d\x43\157\165\156\x74\162\x79\x2e\x6d\155\144\142"; public const MAXMIND_FILE = self::GEOIP_PATH . "\x47\145\x6f\114\151\164\145\x32\x2d\x41\123\x4e\x2e\x6d\x6d\x64\x62"; public const MAXMIND_PATH = self::GEOIP_PATH; public const MEGABYTES = 1048576; public const OLD_CHIPER = "\x61\x65\x73\x2d\61\x32\x38\x2d\143\142\x63"; public const OPTIONS_TAG = "\x6f\160\164\151\157\156\163"; public const PLAYER_CONFIG_TAG = "\x70\154\x61\x79\x65\162\x2d\x63\157\156\x66\151\x67"; public const PLUGINS_PATH = BASE_DIR . "\160\x6c\x75\x67\151\x6e\x73\x2f"; public const PUBLIC_PATH = BASE_DIR . "\160\x75\142\x6c\x69\x63\x2f"; public const SLASH = "\57"; public const SUBTITLES_BASEURL = self::UPLOADS_BASEURL . "\x73\165\x62\x74\151\164\154\x65\x73\x2f"; public const SUBTITLES_PATH = self::UPLOADS_PATH . "\x73\x75\x62\164\x69\164\x6c\x65\x73\57"; public const TEMPLATES_PATH = self::INCLUDES_PATH . "\x74\145\x6d\x70\x6c\141\x74\x65\163\x2f"; public const THEMES_BASEURL = BASE_URL . "\164\x68\145\x6d\x65\x73\57"; public const THEMES_PATH = BASE_DIR . "\x74\150\x65\x6d\x65\x73\57"; public const TMP_PATH = BASE_DIR . "\164\x6d\x70\57"; public const UPLOADS_BASEURL = BASE_URL . "\x75\x70\154\x6f\141\x64\163\57"; public const UPLOADS_PATH = self::PUBLIC_PATH . "\x75\160\x6c\x6f\141\x64\163\x2f"; public const VIEWS_PATH = self::INCLUDES_PATH . "\x76\x69\145\167\x73\x2f"; public static function info(): array { return ["\x41\x75\164\x68\x6f\x72" => [["\156\141\x6d\145" => "\x47\104\120\x6c\141\x79\145\x72\x20\104\145\x76\x65\x6c\157\x70\145\x72", "\150\157\x6d\145\160\141\147\x65" => "\150\x74\x74\160\163\x3a\57\57\x67\151\164\x68\165\x62\56\x63\157\155\x2f\147\144\x70\154\x61\171\x65\162\164\x6f", "\145\155\x61\151\x6c" => "\141\x64\x72\x69\x61\156\60\x33\x30\x38\x40\160\162\x6f\x74\157\x6e\155\141\151\x6c\56\x63\x6f\x6d", "\x72\x6f\154\145" => "\104\x65\x76\x65\x6c\x6f\160\x65\162"]], "\x73\x75\160\x70\157\162\164" => ["\145\x6d\141\151\154" => "\x61\x64\x72\x69\141\x6e\60\x33\60\70\x40\x70\162\157\x74\x6f\x6e\155\x61\x69\154\x2e\143\157\x6d", "\164\x65\154\145\x67\x72\141\x6d" => "\150\164\164\x70\x73\72\x2f\x2f\x74\x2e\x6d\145\57\x67\144\x70\154\141\x79\x65\x72\x74\157"], "\146\x75\156\x64\x69\156\x67" => [["\x74\x79\x70\x65" => "\153\157\x2d\x66\x69", "\x75\x72\154" => "\150\164\x74\x70\x73\72\57\57\153\x6f\55\x66\x69\x2e\143\x6f\155\x2f\x67\144\x70\x6c\141\171\x65\x72\x64\x65\x76"]], "\x48\x6f\x6d\145\x70\x61\147\145\40" => "\150\x74\x74\x70\x73\x3a\57\x2f\147\x64\160\154\141\171\x65\x72\x2e\164\x6f", "\x41\160\x70\56\40\x4e\x61\155\x65" => "\107\104\120\154\141\171\145\x72", "\x41\160\160\x2e\x20\x56\145\x72\x73\x69\157\156" => self::APP_VERSION, "\104\x61\164\x61\x62\x61\163\x65\40\x56\145\x72\163\x69\x6f\x6e" => self::DB_VERSION]; } }
+declare(strict_types=1);
+
+namespace GDPlayer\Config;
+
+enum App
+{
+    public const ACCEPT_LANGUAGE = "en;q=0.9";
+    public const APP_VERSION = "4.8.3";
+    public const BACKEND_BASEURL = BASE_URL . ADMIN_DIR . self::SLASH;
+    public const BACKEND_PATH = self::VIEWS_PATH . self::BACKEND_SLASH;
+    public const BACKEND_SLASH = "backend/";
+    public const BACKEND_THEME_PATH = self::THEMES_PATH . self::BACKEND_SLASH . BACKEND_THEME . self::SLASH;
+    public const BIN_PATH = self::INCLUDES_PATH . "bin/";
+    public const CACHE_PATH = BASE_DIR . "cache/";
+    public const CSS_PLAYER_VERSION = "3.3.8";
+    public const DATA_PATH = BASE_DIR . "resources/data/";
+    public const DB_VERSION = 101;
+    public const FRONTEND_PATH = self::VIEWS_PATH . self::FRONTEND_SLASH;
+    public const FRONTEND_SLASH = "frontend/";
+    public const FRONTEND_THEME_BASEURL = self::THEMES_BASEURL . self::FRONTEND_SLASH . FRONTEND_THEME . self::SLASH;
+    public const FRONTEND_THEME_PATH = self::THEMES_PATH . self::FRONTEND_SLASH . FRONTEND_THEME . self::SLASH;
+    public const GEOIP_PATH = self::DATA_PATH . "geoip/";
+    public const GIGABYTES = 1073741824;
+    public const IMAGES_BASEURL = self::UPLOADS_BASEURL . "images/";
+    public const IMAGES_PATH = self::UPLOADS_PATH . "images/";
+    public const INCLUDES_PATH = BASE_DIR . "includes/";
+    public const JSON_PATH = self::DATA_PATH . "json/";
+    public const JS_DOWNLOAD_VERSION = "3.3.8";
+    public const JS_PLAYER_VERSION = "4.6.6";
+    public const JS_VERSION = "3.9.8";
+    public const KILOBYTES = 1024;
+    public const LOG_PATH = self::TMP_PATH . "logs/";
+    public const MAXMIND_COUNTRY_FILE = self::GEOIP_PATH . "GeoLite2-Country.mmdb";
+    public const MAXMIND_FILE = self::GEOIP_PATH . "GeoLite2-ASN.mmdb";
+    public const MAXMIND_PATH = self::GEOIP_PATH;
+    public const MEGABYTES = 1048576;
+    public const OLD_CHIPER = "aes-128-cbc";
+    public const OPTIONS_TAG = "options";
+    public const PLAYER_CONFIG_TAG = "player-config";
+    public const PLUGINS_PATH = BASE_DIR . "plugins/";
+    public const PUBLIC_PATH = BASE_DIR . "public/";
+    public const SLASH = "/";
+    public const SUBTITLES_BASEURL = self::UPLOADS_BASEURL . "subtitles/";
+    public const SUBTITLES_PATH = self::UPLOADS_PATH . "subtitles/";
+    public const TEMPLATES_PATH = self::INCLUDES_PATH . "templates/";
+    public const THEMES_BASEURL = BASE_URL . "themes/";
+    public const THEMES_PATH = BASE_DIR . "themes/";
+    public const TMP_PATH = BASE_DIR . "tmp/";
+    public const UPLOADS_BASEURL = BASE_URL . "uploads/";
+    public const UPLOADS_PATH = self::PUBLIC_PATH . "uploads/";
+    public const VIEWS_PATH = self::INCLUDES_PATH . "views/";
+
+    public static function info(): array
+    {
+        return [
+            "Author" => [
+                [
+                    "name" => "GDPlayer Developer",
+                    "homepage" => "https://github.com/gdplayerto",
+                    "email" => "adrian0308@protonmail.com",
+                    "role" => "Developer",
+                ],
+            ],
+            "support" => [
+                "email" => "adrian0308@protonmail.com",
+                "telegram" => "https://t.me/gdplayerto",
+            ],
+            "funding" => [
+                [
+                    "type" => "ko-fi",
+                    "url" => "https://ko-fi.com/gdplayerdev",
+                ],
+            ],
+            "Homepage " => "https://gdplayer.to",
+            "App. Name" => "GDPlayer",
+            "App. Version" => self::APP_VERSION,
+            "Database Version" => self::DB_VERSION,
+        ];
+    }
+}
