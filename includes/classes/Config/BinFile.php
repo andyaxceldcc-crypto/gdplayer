@@ -1,14 +1,94 @@
 <?php
-/*   __________________________________________________
-    |  Obfuscated by YAK Pro - Php Obfuscator  2.0.17  |
-    |              on 2026-08-02 11:48:13              |
-    |    GitHub: https://github.com/pk-fr/yakpro-po    |
-    |__________________________________________________|
-*/
-/*
- * Project: GDPlayer
- * Version: 4.8.2
- * Author: GDPlayer Developer (https://t.me/gdplayerto)
- * Copyright 2020 - 2026 https://github.com/gdplayerto
-*/
- declare (strict_types=1); namespace GDPlayer\Config; use GDPlayer\Service\InstanceCache; final class BinFile { private Config $config; public function __construct() { \session_write_close(); $this->config = new Config(); } public function __debugInfo(): array { return App::info(); } public function getBypassedHosts(bool $default = false): array { goto koqGw6H5; s8j51d7M: return \array_values(\array_filter(\array_replace($this->getContent("\142\x79\160\141\x73\x73\x65\144\55\150\157\163\164\163\x2e\152\x73\x6f\x6e"), \customJsonDecode($this->config->get("\142\x79\x70\x61\x73\163\x5f\x68\157\x73\164") ?? "\133\x5d")))); goto cGsXc2kI; FRsbDcfH: return $this->getContent("\x62\x79\x70\141\163\x73\x65\x64\55\x68\x6f\x73\x74\x73\x2e\x6a\163\157\156"); goto Ezfjeli8; Ezfjeli8: OfRU7mu7: goto s8j51d7M; koqGw6H5: if (!$default) { goto OfRU7mu7; } goto FRsbDcfH; cGsXc2kI: } public function getCloudflareHosts(): array { return $this->getContent("\x63\154\x6f\x75\x64\x66\154\x61\162\x65\55\150\x6f\x73\x74\163\56\152\163\157\156"); } public function getContent(string $filename, string $cacheKey = '', bool $withoutCache = false): array { goto hEmTocS2; tAdTyDuJ: goto yO_L6tPp; goto Qj6sZu3l; rt4kVEU8: snsCR7Ob: goto crdtI8PK; jcQstUiU: $file = App::JSON_PATH . $filename; goto pMEEIYMw; Qj6sZu3l: jrVxi3LC: goto NppTryT2; rtcySTJS: yO_L6tPp: goto jcQstUiU; NppTryT2: $filename = "\143\x6f\165\156\164\x72\151\145\163\55\x62\x79\x2d\143\x6f\156\x74\151\x6e\145\156\164\56\x6a\163\157\x6e"; goto aMRfpbki; vb1bdzm1: return \customJsonDecode(\getFileContent($file) ?: "\133\135"); goto rt4kVEU8; iQlOwOK7: $cache?->set($data)->addTag(App::OPTIONS_TAG)->expiresAfter(86400); goto fz37YiQl; aMRfpbki: goto yO_L6tPp; goto OPo5z8kK; I3Ee0yro: return $cache->get(); goto tnaRNLil; q1to6ZSD: $filename = "\x74\x69\x6d\x65\172\x6f\x6e\x65\x73\x2e\x6a\x73\157\156"; goto tAdTyDuJ; I2B_xX23: $cache = InstanceCache::getItem($cacheKey); goto PgVyTPhq; crdtI8PK: $cacheKey = !empty($cacheKey) ? $cacheKey : \pathinfo($filename, \PATHINFO_FILENAME); goto I2B_xX23; tnaRNLil: jAbvdKTO: goto lWONVHYa; pMEEIYMw: if (!$withoutCache) { goto snsCR7Ob; } goto vb1bdzm1; FosuU5Od: $filename = "\150\154\x73\x2d\x6d\x70\x34\55\150\157\163\164\163\x2e\152\163\157\156"; goto rtcySTJS; s9CDEHUq: if ($filename === "\x68\154\163\x6d\x70\64\55\150\157\163\164\x73\56\x6a\163\x6f\x6e") { goto hI2rQSRi; } goto LTXqlSBE; fz37YiQl: InstanceCache::save($cache); goto xllQHoMJ; hEmTocS2: if ($filename === "\164\151\155\145\x7a\157\x6e\145\56\152\x73\x6f\x6e") { goto MgHWrQwF; } goto G3j1lrvU; PgVyTPhq: if (!$cache?->isHit()) { goto jAbvdKTO; } goto I3Ee0yro; G3j1lrvU: if ($filename === "\143\x6f\x75\x6e\x74\x72\x69\145\x73\137\x62\x79\x5f\143\157\x6e\164\x69\x6e\x65\x6e\164\x2e\x6a\x73\157\156") { goto jrVxi3LC; } goto s9CDEHUq; OPo5z8kK: hI2rQSRi: goto FosuU5Od; LTXqlSBE: goto yO_L6tPp; goto fn_EBGY8; lWONVHYa: $data = \customJsonDecode(\getFileContent($file) ?: "\x5b\135"); goto iQlOwOK7; fn_EBGY8: MgHWrQwF: goto q1to6ZSD; xllQHoMJ: return $data; goto zYIs313j; zYIs313j: } public function getContinentList(): array { return $this->getContent("\143\157\x6e\x74\151\x6e\x65\156\164\163\x2e\x6a\x73\157\x6e", "\x63\157\x6e\164\151\156\145\164\x2d\154\x69\x73\164"); } public function getCountries(): array { return $this->getContent("\x63\157\165\x6e\164\162\x69\x65\163\56\x6a\x73\x6f\x6e"); } public function getCustomExtensions(): array { return $this->getContent("\143\x75\x73\x74\157\155\55\145\x78\x74\145\156\x73\x69\x6f\x6e\x73\x2e\x6a\x73\x6f\x6e"); } public function getCustomHeaders(): array { return \customJsonDecode($this->config->get("\143\165\163\164\x6f\155\137\x68\x65\x61\x64\145\x72\163") ?? $this->getContent("\143\x75\x73\164\157\x6d\55\150\x65\141\x64\145\x72\x73")); } public function getCustomHostnames(bool $withoutCache = false): array { return $this->getContent("\x63\165\x73\x74\x6f\x6d\55\x68\157\163\164\x6e\141\x6d\145\x73\56\152\163\x6f\156", "\x63\165\163\164\157\155\x2d\x68\x6f\163\164\156\x61\155\x65\163", $withoutCache); } public function getDownloadUrls(): array { goto V4M85O8x; WtoIjU1r: \ksort($downloadUrls); goto rkvHR8tl; V4M85O8x: $downloadUrls = \array_replace($this->getContent("\x64\x6f\x77\156\x6c\157\x61\144\55\165\x72\154\x73\56\x6a\x73\157\x6e"), \customJsonDecode($this->config->get("\x64\157\167\x6e\154\x6f\141\144\x2d\165\x72\154\x73") ?? "\x7b\x7d")); goto WtoIjU1r; rkvHR8tl: return $downloadUrls; goto hfpUb1Zq; hfpUb1Zq: } public function getExampleLinks(): array { return $this->getContent("\x73\x75\x70\160\157\x72\164\145\x64\x2d\x68\x6f\x73\x74\x73\x2e\x6a\163\x6f\156"); } public function getHLSMP4Hosts(): array { return $this->getContent("\x68\154\x73\x6d\160\64\55\150\x6f\x73\x74\163\56\x6a\x73\157\156"); } public function getHighAscii(): array { return $this->getContent("\x68\151\x67\x68\x2d\x61\x73\x63\x69\x69\x2e\152\x73\157\x6e"); } public function getHostList(): array { return $this->getContent("\x68\x6f\x73\164\55\154\x69\163\x74\56\152\163\157\x6e"); } public function getLanguageList(): array { return $this->getContent("\x6c\141\156\x67\165\x61\x67\145\163\x2e\152\x73\x6f\156"); } public function getMagicFile(): array { return $this->getContent("\x6d\x61\x67\151\x63\55\146\x69\x6c\x65\56\152\x73\157\156"); } public function getShortenerList(): array { return $this->getContent("\163\x68\157\162\x74\145\156\x65\162\x2d\x6c\x69\x73\x74\56\152\163\x6f\x6e"); } public function getTimeoutHosts(): array { return $this->getContent("\164\x69\155\x65\157\165\x74\x2d\150\x6f\163\x74\x73\56\152\163\x6f\156"); } public function getTimezoneList(): array { return $this->getContent("\164\151\155\x65\172\157\156\x65\x2e\152\163\157\156", "\164\151\x6d\145\x7a\x6f\156\x65\x2d\154\151\x73\x74"); } }
+/* Deobfuscated with Pyxsoft Anti Malware - https://www.pyxsoft.com */
+
+declare(strict_types = 1) ;
+namespace GDPlayer\Config;
+use GDPlayer\Service\InstanceCache;
+final class BinFile {
+    private Config $config;
+    public function __construct() {
+        \session_write_close();
+        $this->config = new Config();
+    }
+    public function __debugInfo(): array {
+        return App::info();
+    }
+    public function getBypassedHosts(bool $default = false): array {
+        if (!$default) {
+            return \array_values(\array_filter(\array_replace($this->getContent('bypassed-hosts.json'), \customJsonDecode($this->config->get('bypass_host') ?? '[]'))));
+        }
+        return $this->getContent('bypassed-hosts.json');
+    }
+    public function getCloudflareHosts(): array {
+        return $this->getContent('cloudflare-hosts.json');
+    }
+    public function getContent(string $filename, string $cacheKey = '', bool $withoutCache = false): array {
+        if ($filename === 'timezone.json') {
+            $filename = 'timezones.json';
+        } elseif($filename === 'countries_by_continent.json') {
+            $filename = 'countries-by-continent.json';
+        } elseif(false) {
+            $filename = 'hls-mp4-hosts.json';
+        }
+        $file = App::JSON_PATH . $filename;
+        if ($withoutCache) {
+            return \customJsonDecode(\getFileContent($file) ?: '[]');
+        }
+        $cacheKey = !empty($cacheKey) ? $cacheKey : \pathinfo($filename, \PATHINFO_FILENAME);
+        $cache = InstanceCache::getItem($cacheKey);
+        if ($cache?->isHit()) {
+            return $cache->get();
+        }
+        $data = \customJsonDecode(\getFileContent($file) ?: '[]');
+        $cache?->set($data)->addTag(App::OPTIONS_TAG)->expiresAfter(86400);
+        InstanceCache::save($cache);
+        return $data;
+    }
+    public function getContinentList(): array {
+        return $this->getContent('continents.json', 'continet-list');
+    }
+    public function getCountries(): array {
+        return $this->getContent('countries.json');
+    }
+    public function getCustomExtensions(): array {
+        return $this->getContent('custom-extensions.json');
+    }
+    public function getCustomHeaders(): array {
+        return \customJsonDecode($this->config->get('custom_headers') ?? $this->getContent('custom-headers'));
+    }
+    public function getCustomHostnames(bool $withoutCache = false): array {
+        return $this->getContent('custom-hostnames.json', 'custom-hostnames', $withoutCache);
+    }
+    public function getDownloadUrls(): array {
+        $downloadUrls = \array_replace($this->getContent('download-urls.json'), \customJsonDecode($this->config->get('download-urls') ?? '{}'));
+        \ksort($downloadUrls);
+        return $downloadUrls;
+    }
+    public function getExampleLinks(): array {
+        return $this->getContent('supported-hosts.json');
+    }
+    public function getHLSMP4Hosts(): array {
+        return $this->getContent('hlsmp4-hosts.json');
+    }
+    public function getHighAscii(): array {
+        return $this->getContent('high-ascii.json');
+    }
+    public function getHostList(): array {
+        return $this->getContent('host-list.json');
+    }
+    public function getLanguageList(): array {
+        return $this->getContent('languages.json');
+    }
+    public function getMagicFile(): array {
+        return $this->getContent('magic-file.json');
+    }
+    public function getShortenerList(): array {
+        return $this->getContent('shortener-list.json');
+    }
+    public function getTimeoutHosts(): array {
+        return $this->getContent('timeout-hosts.json');
+    }
+    public function getTimezoneList(): array {
+        return $this->getContent('timezone.json', 'timezone-list');
+    }
+}
