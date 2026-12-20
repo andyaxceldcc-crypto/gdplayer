@@ -1,14 +1,136 @@
 <?php
-/*   __________________________________________________
-    |  Obfuscated by YAK Pro - Php Obfuscator  2.0.17  |
-    |              on 2026-08-02 11:48:14              |
-    |    GitHub: https://github.com/pk-fr/yakpro-po    |
-    |__________________________________________________|
-*/
-/*
- * Project: GDPlayer
- * Version: 4.8.2
- * Author: GDPlayer Developer (https://t.me/gdplayerto)
- * Copyright 2020 - 2026 https://github.com/gdplayerto
-*/
- declare (strict_types=1); namespace GDPlayer\Core; use GDPlayer\Config\App; use GDPlayer\Config\BinFile; use GDPlayer\External\Maxmind; use GDPlayer\Helper\CoreHelper; use GDPlayer\Model\LoadBalancer; use GDPlayer\Model\VideoSource; use GDPlayer\Service\InstanceCache; final class Core { private BinFile $binConfig; private string $clientIp = ''; private array $criteriaArray = []; private string $email = ''; private bool $isDownloadable = false; private LoadBalancer $lb; private array $resultFormat = ["\x73\157\x75\x72\x63\x65\x73" => [], "\164\162\141\143\153\163" => [], "\x72\x65\x66\145\x72\x65\x72" => '', "\164\151\x74\x6c\145" => '', "\145\x6d\x61\x69\x6c" => '', "\x69\155\141\147\x65" => '', "\143\x6f\157\153\151\145\x73" => [], "\146\151\154\x6d\163\164\x72\151\x70" => '', "\x63\x6c\x69\145\156\164\x69\160" => '']; private ?int $serverId = null; private string $serverIp = ''; private string $userAgent = USER_AGENT; private string $userLanguage = App::ACCEPT_LANGUAGE; private string $vHost = "\144\151\x72\x65\x63\x74"; private string $vID = ''; private VideoSource $vSources; public function __construct(array $query = []) { goto zQMg4Et0; x4m7ChZH: $this->clientIp = (new Maxmind())->getIP(); goto o2ic70Ik; o2ic70Ik: $dataLB = $this->lb->setCriteria("\154\x69\x6e\x6b", BASE_URL)->getOne(["\151\x64"]); goto D97LjoN3; IUXex6Rm: if (empty($query)) { goto BtzrHmm0; } goto vDHWT9EP; zQMg4Et0: \session_write_close(); goto fk01Z0fn; vDHWT9EP: $this->setQuery($query); goto AOehslB2; fk01Z0fn: $this->binConfig = new BinFile(); goto a2tvPVQL; xHcRwCjx: $this->lb = new LoadBalancer(); goto x4m7ChZH; AOehslB2: BtzrHmm0: goto b_fKMG5m; D97LjoN3: $this->serverId = isset($dataLB["\x69\144"]) ? (int) $dataLB["\151\144"] : null; goto IUXex6Rm; a2tvPVQL: $this->vSources = new VideoSource(); goto xHcRwCjx; b_fKMG5m: } public function __debugInfo(): array { return App::info(); } private function filterDataSources(): array { goto X2XoHO1_; KTb0RZvk: $this->vSources->setMultiCriteria($this->criteriaArray)->delete(); goto t5h7k3Nm; wsEu4ao5: $this->vSources->setMultiCriteria($this->criteriaArray)->delete(); goto HL2vSVKZ; ttiQoyvj: gxuKSLzt: goto d4_k0430; nppxIhZp: return $data; goto EI5hmkjL; ay4w2ViZ: $data = \customJsonDecode($videoSources["\x64\x61\x74\141"]); goto eCO2n1j0; X2XoHO1_: $videoSources = $this->getDataSources(); goto vceqShO9; eCO2n1j0: if (!empty($data["\x73\x6f\165\x72\x63\x65\163"])) { goto gxuKSLzt; } goto jXflfPA8; hn6w1way: return []; goto ttiQoyvj; HL2vSVKZ: return []; goto J4F7moVI; jXflfPA8: $this->vSources->setMultiCriteria($this->criteriaArray)->delete(); goto hn6w1way; J4F7moVI: B2NzNfPz: goto ay4w2ViZ; t5h7k3Nm: uQWtBLzT: goto nppxIhZp; vceqShO9: if (!empty($videoSources["\144\141\x74\141"])) { goto B2NzNfPz; } goto wsEu4ao5; d4_k0430: if (!(\isGoogleHls($this->vHost) && !empty($data["\163\157\165\x72\x63\145\x73"][0]["\x74\x79\x70\145"]) && !\str_contains($data["\163\157\x75\x72\143\x65\163"][0]["\x74\x79\x70\x65"], "\155\x70\64") && !empty($this->criteriaArray))) { goto uQWtBLzT; } goto KTb0RZvk; EI5hmkjL: } private function getBrowserInfo(): void { goto HB78FTH5; PKQpDsxF: $this->userAgent = \getBrowserUserAgent(); goto MmB3sH3R; MmB3sH3R: M5itMQ28: goto XkMHxG2i; KYuqwqHY: $this->userLanguage = \getBrowserLanguage(); goto PKQpDsxF; HB78FTH5: if (!\in_array($this->vHost, \directHosts(), true)) { goto M5itMQ28; } goto KYuqwqHY; XkMHxG2i: } private function getOriginalSources(): array { goto CZRrDhOw; BJ0RtoG6: $result = ["\x73\157\165\162\x63\x65\x73" => $sources, "\164\x72\x61\143\x6b\163" => $class->getTracks(), "\x72\145\146\x65\x72\x65\162" => $class->getReferer(), "\164\x69\x74\154\145" => $class->getTitle(), "\x65\155\x61\151\x6c" => $class->getEmail(), "\x69\155\x61\x67\x65" => $class->getImage(), "\143\x6f\x6f\x6b\151\145\x73" => $class->getCookies(), "\x66\151\x6c\155\163\x74\162\x69\160" => $class->getFilmstrip(), "\x63\x6c\151\145\x6e\x74\151\x70" => $this->clientIp]; goto pfu9H3rJ; GT3b1_bL: if (empty($sources)) { goto ZSgfOZEp; } goto wgQrRnHP; W1kKRbb3: $classHost = \ucfirst($this->vHost); goto lm9PuRRZ; EjpfNEtP: HEf6pu3h: goto Erqx_b8H; fqdZ30Ui: $sources = $class->getSources(); goto GT3b1_bL; CZRrDhOw: $result = $this->resultFormat; goto W1kKRbb3; jNOV7SV3: $class = new $className($this->vID); goto aPgakkJk; ZqDAo4iP: if (!(\class_exists($className) && \is_subclass_of($className, CoreHelper::class, true))) { goto HEf6pu3h; } goto jNOV7SV3; Erqx_b8H: return $result; goto hXbplPTV; pfu9H3rJ: ZSgfOZEp: goto EjpfNEtP; lm9PuRRZ: $className = "\107\x44\x50\x6c\141\x79\x65\x72\134\x48\x6f\163\x74\x69\156\x67\134{$classHost}"; goto ZqDAo4iP; wgQrRnHP: $this->serverIp = $class->getNetworkInterface(); goto BJ0RtoG6; aPgakkJk: $class->setHost($classHost)->setDownloadable($this->isDownloadable)->setEmail($this->email); goto fqdZ30Ui; hXbplPTV: } public function getDataSources(): array { goto EO6068Ft; kB42JL8v: $this->criteriaArray = [["\150\157\163\164", $this->vHost, "\75"], ["\150\x6f\x73\x74\137\x69\144", $this->vID, "\x3d", "\x41\x4e\x44"], ["\x65\x78\x70\x69\x72\145\144", \time(), "\76", "\x41\x4e\x44"], ["\x64\154", (int) $this->isDownloadable, "\75", "\x41\x4e\x44"], ["\x75\141", $this->userAgent, "\x3d", "\x41\116\104"], ["\x6c\141\156\147", $this->userLanguage, "\x3d", "\x41\x4e\104"]]; goto fFgZ69hv; V2XWG5z5: yjRTknCV: goto pMxcJTnY; SsniLEgY: $this->criteriaArray[] = ["\x73\151\144", $this->serverId, "\75", "\x41\x4e\104"]; goto KTTnz4xL; fFgZ69hv: if (empty($this->serverId)) { goto WkJXgKjN; } goto SsniLEgY; KTTnz4xL: WkJXgKjN: goto tA9QDxdV; pMxcJTnY: return $this->vSources->setMultiCriteria($this->criteriaArray)->setOrderBy("\151\144", "\x44\105\x53\103")->getOne(["\144\x61\x74\x61", "\154\x61\x6e\147", "\x75\141", "\x63\162\x65\x61\x74\x65\144", "\145\170\x70\151\x72\145\x64"]); goto eeSDL5gE; tA9QDxdV: if (!\in_array($this->vHost, \directHosts(), true)) { goto yjRTknCV; } goto SMDq3nyC; EO6068Ft: $this->getBrowserInfo(); goto kB42JL8v; SMDq3nyC: $this->criteriaArray[] = ["\x63\151\160", $this->clientIp, "\x3d", "\x41\x4e\x44"]; goto V2XWG5z5; eeSDL5gE: } public function getResult(): array { goto m9ngjOAm; TvfiVwI1: return $dataSources; goto YAdPRSNe; cJ69UD9p: if (empty($dataSources)) { goto E9576yQw; } goto TvfiVwI1; T758dXzz: $time = \time(); goto T56ShPfk; JOn3jtNp: if (empty($originalSources["\x73\x6f\x75\x72\x63\145\x73"])) { goto I18Kw0PS; } goto T758dXzz; huiUhnt6: return $originalSources; goto ULHKBtD6; m9ngjOAm: $this->getBrowserInfo(); goto x_91wvPI; YAdPRSNe: E9576yQw: goto kLoSCYED; x_91wvPI: $dataSources = $this->filterDataSources(); goto cJ69UD9p; ZCh6WUQu: I18Kw0PS: goto huiUhnt6; T56ShPfk: $this->vSources->insert(["\150\157\163\x74" => $this->vHost, "\x68\157\163\164\x5f\x69\144" => $this->vID, "\144\x61\x74\141" => \json_encode($originalSources), "\144\x6c" => (int) $this->isDownloadable, "\163\x69\144" => $this->serverId, "\143\162\x65\x61\x74\145\x64" => $time, "\x65\x78\x70\151\162\145\x64" => $time + $this->getTimeout($this->vHost), "\165\141" => $this->userAgent, "\154\x61\156\147" => \substr($this->userLanguage, 0, 50), "\143\x69\160" => $this->clientIp, "\x69\160" => $this->serverIp]); goto ZCh6WUQu; kLoSCYED: $originalSources = $this->getOriginalSources(); goto JOn3jtNp; ULHKBtD6: } public function getTimeout(string $host = "\x67\144\x72\x69\166\x65"): int { goto INICmrGt; M7E7tZg_: [$expNum, $expUnit] = \sscanf($expKey, "\45\x66\x2d\x25\x73") ?: [3, "\150\x6f\165\162"]; goto QlZDLCuT; TOyCPmng: $result = (int) (isset($timeUnits[$expUnit]) ? $expNum * $timeUnits[$expUnit] : $defaultTimeout); goto vq9mlFii; c0eW5XZb: $expKey = \array_search($host, \array_column($expires, 0), true); goto X2novp6g; wMt02z4A: return $result; goto f8tmVRGs; aiPksSgv: SKLKYYye: goto rtERHrR2; uai2prxx: $expiresKeys = \array_keys($expires); goto c0eW5XZb; rtERHrR2: $defaultTimeout = 3600; goto ZT_8neTC; X2novp6g: $expKey = $expKey !== false ? $expiresKeys[$expKey] : "\63\x2d\x68\x6f\x75\x72"; goto M7E7tZg_; INICmrGt: $cache = InstanceCache::getItem("\164\x69\155\145\x6f\x75\x74\55\150\157\x73\x74\137" . $host); goto XuGgO2nU; vq9mlFii: $cache?->set($result)->addTag("\x74\151\x6d\145\157\x75\x74\55\150\x6f\163\x74\x73")->expiresAfter(CACHE_TIMEOUT); goto SPRJvnIt; YPPwkgJP: return (int) $cache->get(); goto aiPksSgv; SPRJvnIt: InstanceCache::save($cache); goto wMt02z4A; ZT_8neTC: $expires = $this->binConfig->getTimeoutHosts(); goto uai2prxx; QlZDLCuT: $timeUnits = ["\x64\x61\171" => 86400, "\155\157\x6e\x74\150" => 2592000, "\171\145\x61\162" => 31104000, "\150\x6f\x75\162" => 3600, "\x6d\x69\x6e\165\x74\145" => 60, "\163\x65\x63\157\156\144" => 1]; goto TOyCPmng; XuGgO2nU: if (!$cache?->isHit()) { goto SKLKYYye; } goto YPPwkgJP; f8tmVRGs: } public function setDownload(bool $isDownloadable = true): self { $this->isDownloadable = $isDownloadable && \in_array($this->vHost, $this->binConfig->getHLSMP4Hosts(), true); return $this; } public function setQuery(array $qry = []): self { goto k4qnjwVP; r3D37IAj: return $this; goto Tn8zRryE; k4qnjwVP: if (!(empty($qry["\x68\157\163\x74"]) || empty($qry["\x69\144"]))) { goto L70ygLbm; } goto CO_JMIBF; Uy1Pszum: $this->vID = $qry["\151\144"]; goto r3D37IAj; llcp2FvU: dfc1X1ho: goto DDowoP_0; CZ4yxECF: L70ygLbm: goto KxNe_K90; CO_JMIBF: return $this; goto CZ4yxECF; a1TH5LjP: $this->email = \sanitizeEmail($email); goto llcp2FvU; UJjAVAhq: $email = \rawurldecode($qry["\145\155\x61\x69\154"]); goto a1TH5LjP; KxNe_K90: if (empty($qry["\x65\x6d\x61\x69\x6c"])) { goto dfc1X1ho; } goto UJjAVAhq; DDowoP_0: $this->vHost = \strtr(\trim($qry["\150\157\163\164"]), ["\x66\x69\x6c\145\x6c\x69\157\x6e\x73" => "\145\x61\x72\156\x76\151\x64\163", "\166\x69\144\x68\x69\x64\x65" => "\145\141\x72\156\166\151\144\x73", "\163\x74\162\145\x61\x6d\x77\151\x73\x68" => "\163\x74\x72\x65\x61\x6d\x68\147"]); goto Uy1Pszum; Tn8zRryE: } }
+/* Deobfuscated with Pyxsoft Anti Malware - https://www.pyxsoft.com */
+
+declare(strict_types = 1) ;
+namespace GDPlayer\Core;
+use GDPlayer\Config\App;
+use GDPlayer\Config\BinFile;
+use GDPlayer\External\Maxmind;
+use GDPlayer\Helper\CoreHelper;
+use GDPlayer\Model\LoadBalancer;
+use GDPlayer\Model\VideoSource;
+use GDPlayer\Service\InstanceCache;
+final class Core {
+    private BinFile $binConfig;
+    private string $clientIp = '';
+    private array $criteriaArray = array();
+    private string $email = '';
+    private bool $isDownloadable = false;
+    private LoadBalancer $lb;
+    private array $resultFormat = array('sources' => array(), 'tracks' => array(), 'referer' => '', 'title' => '', 'email' => '', 'image' => '', 'cookies' => array(), 'filmstrip' => '', 'clientip' => '');
+    private ?int $serverId = null;
+    private string $serverIp = '';
+    private string $userAgent = USER_AGENT;
+    private string $userLanguage = App::ACCEPT_LANGUAGE;
+    private string $vHost = 'direct';
+    private string $vID = '';
+    private VideoSource $vSources;
+    public function __construct(array $query = array()) {
+        \session_write_close();
+        $this->binConfig = new BinFile();
+        $this->vSources = new VideoSource();
+        $this->lb = new LoadBalancer();
+        $this->clientIp = (new Maxmind())->getIP();
+        $dataLB = $this->lb->setCriteria('link', BASE_URL)->getOne(array('id'));
+        $this->serverId = isset($dataLB['id']) ? (int)$dataLB['id'] : null;
+        if (!empty($query)) {
+            $this->setQuery($query);
+        }
+    }
+    public function __debugInfo(): array {
+        return App::info();
+    }
+    private function filterDataSources(): array {
+        $videoSources = $this->getDataSources();
+        if (empty($videoSources['data'])) {
+            $this->vSources->setMultiCriteria($this->criteriaArray)->delete();
+            return array();
+        }
+        $data = \customJsonDecode($videoSources['data']);
+        if (!empty($data['sources'])) {
+            if (\isGoogleHls($this->vHost) && !empty($data['sources'][0]['type']) && !\str_contains($data['sources'][0]['type'], 'mp4') && !empty($this->criteriaArray)) {
+                $this->vSources->setMultiCriteria($this->criteriaArray)->delete();
+            }
+            return $data;
+        }
+        $this->vSources->setMultiCriteria($this->criteriaArray)->delete();
+        return array();
+    }
+    private function getBrowserInfo(): void {
+        if (\in_array($this->vHost, \directHosts(), true)) {
+            $this->userLanguage = \getBrowserLanguage();
+            $this->userAgent = \getBrowserUserAgent();
+        }
+    }
+    private function getOriginalSources(): array {
+        $result = $this->resultFormat;
+        $classHost = \ucfirst($this->vHost);
+        $className = "GDPlayer\\Hosting\\{$classHost}";
+        if (\class_exists($className) && \is_subclass_of($className, CoreHelper::class, true)) {
+            $class = new $className($this->vID);
+            $class->setHost($classHost)->setDownloadable($this->isDownloadable)->setEmail($this->email);
+            $sources = $class->getSources();
+            if (!empty($sources)) {
+                $this->serverIp = $class->getNetworkInterface();
+                $result = array('sources' => $sources, 'tracks' => $class->getTracks(), 'referer' => $class->getReferer(), 'title' => $class->getTitle(), 'email' => $class->getEmail(), 'image' => $class->getImage(), 'cookies' => $class->getCookies(), 'filmstrip' => $class->getFilmstrip(), 'clientip' => $this->clientIp);
+            }
+        }
+        return $result;
+    }
+    public function getDataSources(): array {
+        $this->getBrowserInfo();
+        $this->criteriaArray = array(array('host', $this->vHost, '='), array('host_id', $this->vID, '=', 'AND'), array('expired', \time(), '>', 'AND'), array('dl', (int)$this->isDownloadable, '=', 'AND'), array('ua', $this->userAgent, '=', 'AND'), array('lang', $this->userLanguage, '=', 'AND'));
+        if (!empty($this->serverId)) {
+            $this->criteriaArray[] = array('sid', $this->serverId, '=', 'AND');
+        }
+        if (\in_array($this->vHost, \directHosts(), true)) {
+            $this->criteriaArray[] = array('cip', $this->clientIp, '=', 'AND');
+        }
+        return $this->vSources->setMultiCriteria($this->criteriaArray)->setOrderBy('id', 'DESC')->getOne(array('data', 'lang', 'ua', 'created', 'expired'));
+    }
+    public function getResult(): array {
+        $this->getBrowserInfo();
+        $dataSources = $this->filterDataSources();
+        if (!empty($dataSources)) {
+            return $dataSources;
+        }
+        $originalSources = $this->getOriginalSources();
+        if (!empty($originalSources['sources'])) {
+            $time = \time();
+            $this->vSources->insert(array('host' => $this->vHost, 'host_id' => $this->vID, 'data' => \json_encode($originalSources), 'dl' => (int)$this->isDownloadable, 'sid' => $this->serverId, 'created' => $time, 'expired' => $time + $this->getTimeout($this->vHost), 'ua' => $this->userAgent, 'lang' => \substr($this->userLanguage, 0, 50), 'cip' => $this->clientIp, 'ip' => $this->serverIp));
+        }
+        return $originalSources;
+    }
+    public function getTimeout(string $host = 'gdrive'): int {
+        $cache = InstanceCache::getItem('timeout-host_' . $host);
+        if ($cache?->isHit()) {
+            return (int)$cache->get();
+        }
+        $expires = $this->binConfig->getTimeoutHosts();
+        $expiresKeys = \array_keys($expires);
+        $expKey = \array_search($host, \array_column($expires, 0), true);
+        $expKey = $expKey !== false ? $expiresKeys[$expKey] : '3-hour';
+        list($expNum, $expUnit) = \sscanf($expKey, '%f-%s') ?: array(3, 'hour');
+        $timeUnits = array('day' => 86400, 'month' => 2592000, 'year' => 31104000, 'hour' => 3600, 'minute' => 60, 'second' => 1);
+        $result = (int)(isset($timeUnits[$expUnit]) ? $expNum * $timeUnits[$expUnit] : 3600);
+        $cache?->set($result)->addTag('timeout-hosts')->expiresAfter(CACHE_TIMEOUT);
+        InstanceCache::save($cache);
+        return $result;
+    }
+    public function setDownload(bool $isDownloadable = true): self {
+        $this->isDownloadable = $isDownloadable && \in_array($this->vHost, $this->binConfig->getHLSMP4Hosts(), true);
+        return $this;
+    }
+    public function setQuery(array $qry = array()): self {
+        if (empty($qry['host']) || empty($qry['id'])) {
+            return $this;
+        }
+        if (!empty($qry['email'])) {
+            $email = \rawurldecode($qry['email']);
+            $this->email = \sanitizeEmail($email);
+        }
+        $this->vHost = \strtr(\trim($qry['host']), array('filelions' => 'earnvids', 'vidhide' => 'earnvids', 'streamwish' => 'streamhg'));
+        $this->vID = $qry['id'];
+        return $this;
+    }
+}
