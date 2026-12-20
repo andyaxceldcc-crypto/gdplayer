@@ -1,40 +1,40 @@
-# 🎬 GDPlayer Premium — Enterprise Video Player Proxy & Re-streaming API
+# 🎬 GDPlayer Premium — Proxy empresarial de reproductor de video y API de retransmisión
 
 ![PHP](https://img.shields.io/badge/PHP-%3E%3D8.1-blue.svg?style=flat&logo=php)
 ![ionCube](https://img.shields.io/badge/Protection-ionCube_Loader-darkgreen.svg)
 ![Strict Types](https://img.shields.io/badge/strict__types-1-8892BF?logo=php)
 ![License](https://img.shields.io/badge/License-Commercial_Proprietary-red.svg)
 
-🚀 Welcome to the Premium Edition of **GDPlayer**—a self-hosted, high-performance, and secure PHP proxy for advanced video playback and traffic routing from remote enterprise sources.
+🚀 Te damos la bienvenida a la edición Premium de **GDPlayer**: un proxy en PHP autohospedado, de alto rendimiento y seguro para la reproducción avanzada de video y el enrutamiento de tráfico desde fuentes empresariales remotas.
 
 ---
 
-## 📖 Product Overview
+## 📖 Descripción general del producto
 
-**GDPlayer Premium** is a commercial **PHP cURL-based video re-streaming engine** designed to function as an advanced video proxy for high-traffic environments. It bypasses hot-linking restrictions, protects your back-end streaming tokens, and avoids external bandwidth limitations by routing traffic through your secure server architecture.
+**GDPlayer Premium** es un motor comercial de retransmisión (*re-streaming*) de video basado en **PHP y cURL**, diseñado para funcionar como un proxy de video avanzado en entornos de alto tráfico. Evita las restricciones de *hot-linking*, protege tus *tokens* de transmisión en el *backend* y reduce las limitaciones de ancho de banda externas al enrutar el tráfico a través de tu arquitectura de servidor segura.
 
-This enterprise edition is heavily optimized for speed, includes protection mechanisms against reverse engineering, and integrates a strict client-server license key validation system.
+Esta edición empresarial está fuertemente optimizada para ofrecer velocidad, incluye mecanismos de protección contra ingeniería inversa e integra un sistema estricto de validación de claves de licencia cliente-servidor.
 
-## 💎 Premium Features (Enterprise Exclusive)
+## 💎 Funciones Premium (exclusivas de la edición empresarial)
 
-- 🔁 **Advanced Video Proxy & Caching Routing** from:
-    - Google Drive (`drive.google.com`) & Google Photos (`photos.google.com`)
-    - TikTok (`tiktok.com`) & Premium Cloud Storage networks
-- 🔒 **Secure Intellectual Property:** Core logic is fully encrypted and protected using **ionCube Loader** to secure your business logic and license terms.
-- 🔑 **Automated License System:** Features a seamless client-server activation API. One valid license key locks down deployment instances safely according to your tier plan.
-- 🌍 **Enterprise cURL Proxy:** Enhanced support for custom request headers, byte-range (partial content) streaming, and user-agent rotation to safeguard connection integrity.
+- 🔁 **Proxy de video avanzado y enrutamiento con caché** desde:
+  - Google Drive (`drive.google.com`) y Google Photos (`photos.google.com`)
+  - TikTok (`tiktok.com`) y redes de almacenamiento en la nube prémium
+- 🔒 **Propiedad intelectual protegida:** la lógica principal está totalmente cifrada y protegida mediante **ionCube Loader** para resguardar tu lógica de negocio y los términos de licencia.
+- 🔑 **Sistema de licencias automatizado:** cuenta con una API de activación cliente-servidor fluida. Una clave de licencia válida bloquea de forma segura las instancias de despliegue según tu plan.
+- 🌍 **Proxy cURL empresarial:** soporte mejorado para encabezados de solicitud personalizados, transmisión por rangos de bytes (*byte-range* / contenido parcial) y rotación de *user-agent* para proteger la integridad de la conexión.
 
 ---
 
-## ⚙️ Installation & License Activation
+## ⚙️ Instalación y activación de licencia
 
-Before deploying the Software, ensure your server infrastructure strictly complies with all specifications stated in `REQUIREMENTS.md` (including mandatory **ionCube Loader** and system process execution functions).
+Antes de desplegar el software, asegúrate de que la infraestructura de tu servidor cumpla estrictamente con todas las especificaciones indicadas en `REQUIREMENTS.md` (incluido el uso obligatorio de **ionCube Loader** y las funciones de ejecución de procesos del sistema).
 
-### 1. Verification of Requirements
+### 1. Verificación de requisitos
 
-Make sure the following PHP extensions are running on your server:
+Asegúrate de que las siguientes extensiones de PHP estén activas en tu servidor:
 
 ```bash
-# Verify ionCube and cURL are enabled
+# Verifica que ionCube y cURL estén habilitados
 php -m | grep -E "ionCube|curl|pdo_mysql"
 ```
