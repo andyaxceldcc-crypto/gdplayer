@@ -1,14 +1,86 @@
 <?php
-/*   __________________________________________________
-    |  Obfuscated by YAK Pro - Php Obfuscator  2.0.17  |
-    |              on 2026-08-02 11:48:14              |
-    |    GitHub: https://github.com/pk-fr/yakpro-po    |
-    |__________________________________________________|
-*/
-/*
- * Project: GDPlayer
- * Version: 4.8.2
- * Author: GDPlayer Developer (https://t.me/gdplayerto)
- * Copyright 2020 - 2026 https://github.com/gdplayerto
-*/
- declare (strict_types=1); namespace GDPlayer\Config; use GDPlayer\Model\Setting; use GDPlayer\Service\InstanceCache; final class Config { private Setting $setting; public function __construct() { \session_write_close(); $this->setting = new Setting(); } public function __debugInfo(): array { return App::info(); } private static function createNewUri(): string { return \strtok($_SERVER["\x52\105\x51\125\105\123\x54\x5f\x55\x52\x49"], "\77") . "\x3f\x63\x6c\145\x61\x72\103\x61\143\150\145\75\x31"; } private static function parseRows(array $list = []): array { goto dIlwvsyb; JZ2A_ryV: U5GpYesy: goto Zhw_ewEu; Odrzd9WR: foreach ($list as $row) { $result[$row["\153\x65\x79"]] = self::parseValue($row["\x76\x61\154\165\145"]); rLuDcag_: } goto JZ2A_ryV; dIlwvsyb: $result = []; goto Odrzd9WR; Zhw_ewEu: return $result; goto DqtVj9GL; DqtVj9GL: } private static function parseValue(mixed $value): mixed { goto U62xokyK; Tl5PcB0j: if (!\in_array($value, $search, true)) { goto LuIsfwZx; } goto V8BrAeKy; V8BrAeKy: return (bool) \str_replace($search, ["\x31", "\x30"], $value); goto sqrbgWrY; g96gRDjs: return $value; goto TqPEhrSp; sqrbgWrY: LuIsfwZx: goto g96gRDjs; U62xokyK: $search = ["\164\162\x75\x65", "\146\141\154\163\145"]; goto Tl5PcB0j; TqPEhrSp: } public function clearCache(): bool { return InstanceCache::deleteItemsByTags([App::PLAYER_CONFIG_TAG, App::OPTIONS_TAG, "\x64\x62\x2d\150\x61\x73\104\x61\x74\x61\137\164\x62\137\x73\x65\x74\164\x69\156\147\x73", "\144\x62\x2d\x72\141\x77\x46\145\x74\x63\150\137\x74\142\137\163\x65\164\x74\151\x6e\x67\163", "\x64\142\x2d\x72\x61\x77\x46\145\164\x63\150\101\154\154\137\x74\142\x5f\x73\145\x74\164\x69\156\x67\163", "\144\x62\x2d\x67\x65\164\137\x74\142\137\163\x65\164\164\x69\156\x67\163", "\144\x62\55\147\145\x74\117\156\145\x5f\x74\x62\x5f\163\145\164\x74\151\x6e\147\x73", "\144\x62\x2d\x67\x65\x74\124\157\x74\141\154\x52\x6f\167\163\x5f\164\142\x5f\x73\x65\x74\164\151\156\147\x73", "\144\x62\x2d\x67\x65\164\116\165\x6d\122\x6f\167\163\x5f\164\x62\x5f\x73\x65\x74\x74\x69\x6e\147\163"]); } public function get(?string $key): mixed { goto rnAtXXbr; jlsaRIqb: if (!isset($data["\x76\141\154\165\x65"])) { goto bdJRwmdF; } goto adsFeo5G; tJqnwTab: bdJRwmdF: goto CZ6HWwQe; adsFeo5G: return self::parseValue($data["\x76\x61\x6c\165\x65"]); goto tJqnwTab; CZ6HWwQe: return null; goto AvLkXpGQ; rnAtXXbr: $data = $this->setting->setCriteria("\x6b\145\x79", $key)->getOne(["\166\141\154\x75\145"]); goto jlsaRIqb; AvLkXpGQ: } public function getAll(): array { return self::parseRows($this->setting->get(["\x6b\x65\x79", "\166\x61\x6c\165\145"])); } public function getMulti(array $keys = []): array { goto n1bpISUX; MbBt1H13: foreach ($keys as $key) { goto dY0sX42S; bpb1zC5G: FGxrqviX: goto XxMJWRaJ; XxMJWRaJ: F4HANFS0: goto hX3e_GKq; q0MyVbqo: $result[$key] = null; goto bpb1zC5G; dY0sX42S: if (isset($result[$key])) { goto FGxrqviX; } goto q0MyVbqo; hX3e_GKq: } goto EdUg6L_c; ziqB7VY6: return []; goto AIIwa5LT; a2lCY7P1: return $result; goto ovsr98wi; n1bpISUX: if (!empty($keys)) { goto aK8M3TrG; } goto ziqB7VY6; MkDTmqoi: $result = self::parseRows($this->setting->getWhereIn("\153\145\x79", $keys, ["\x6b\x65\171", "\x76\x61\154\165\145"])); goto MbBt1H13; EdUg6L_c: GbH5DZE7: goto a2lCY7P1; AIIwa5LT: aK8M3TrG: goto MkDTmqoi; ovsr98wi: } public function reset(string $title): void { goto M2DsZBCr; i49Wi599: \createAlert("\163\165\x63\x63\145\163\163", "\124\x68\x65\40{$title}\40\x68\141\x73\x20\142\145\x65\x6e\x20\x73\165\143\x63\x65\x73\x73\146\x75\x6c\x6c\x79\x20\x72\145\163\x65\164", self::createNewUri()); goto Gr20lSKb; Gr20lSKb: t5IukAus: goto USA713st; iVwBek0f: goto t5IukAus; goto oa6N8_3y; vllhIsuD: \createAlert("\145\162\x72\x6f\x72", "\x54\150\x65\40{$title}\x20\x66\141\151\x6c\145\144\x20\164\x6f\x20\x72\145\163\x65\164", $_SERVER["\x52\105\121\x55\105\123\124\x5f\125\x52\x49"]); goto iVwBek0f; boGtv8tj: if ($deleted) { goto e4U0b0jv; } goto vllhIsuD; M2DsZBCr: $deleted = $this->setting->setCriteria("\153\145\x79", '', "\x3c\x3e")->delete(); goto boGtv8tj; HkvQhKP5: $this->clearCache(); goto i49Wi599; oa6N8_3y: e4U0b0jv: goto HkvQhKP5; USA713st: } public function save(string $key, mixed $value): mixed { goto df1yh9b2; df1yh9b2: if ($this->setting->setCriteria("\153\x65\171", $key)->hasData()) { goto F3YJHAsy; } goto RBOEa4kj; z6OC8v3i: F3YJHAsy: goto XxoDZznS; HIuhva9N: JKZGEd8i: goto JtI6KAwv; pWxyjBiE: goto JKZGEd8i; goto z6OC8v3i; XxoDZznS: $result = $this->setting->setCriteria("\x6b\x65\x79", $key)->update(["\166\141\x6c\165\x65" => $value]); goto HIuhva9N; JtI6KAwv: return $result; goto aqga72jr; RBOEa4kj: $result = $this->setting->insert(["\x6b\145\x79" => $key, "\166\141\154\165\145" => $value]); goto pWxyjBiE; aqga72jr: } public function saveAll(array $data, string $title = "\x53\145\x74\x74\x69\x6e\147\163"): void { goto ATyX1kms; zvQj_ySf: \createAlert("\145\162\x72\x6f\x72", "\x55\156\x61\165\x74\x68\x6f\162\151\172\x65", $_SERVER["\x52\105\x51\125\x45\x53\x54\137\x55\122\x49"]); goto wSgffLBH; rE25olPb: foreach ($data as $k => $v) { goto f399Ni00; f399Ni00: $v = $k === "\155\141\x69\156\137\163\x69\x74\145" ? \rtrim($v, App::SLASH) . App::SLASH : $v; goto AECd5MQn; AECd5MQn: $this->save($k, $v); goto ze3k99eb; ze3k99eb: Us0L9L8P: goto mwOh4Spd; mwOh4Spd: } goto bLwcYS4y; wSgffLBH: nA47mrGT: goto rE25olPb; ATyX1kms: if (\isAdmin()) { goto nA47mrGT; } goto zvQj_ySf; bLwcYS4y: REkxMvY6: goto vsYoGXIu; vsYoGXIu: \createAlert("\163\x75\143\143\145\163\x73", "\x54\150\145\x20{$title}\x20\x68\141\166\x65\40\142\145\145\156\40\163\x75\x63\x63\145\163\x73\x66\x75\154\x6c\x79\x20\x75\x70\x64\141\x74\x65\144", self::createNewUri()); goto BsrtDzLx; BsrtDzLx: } }
+/* Deobfuscated with Pyxsoft Anti Malware - https://www.pyxsoft.com */
+
+declare(strict_types = 1) ;
+namespace GDPlayer\Config;
+use GDPlayer\Model\Setting;
+use GDPlayer\Service\InstanceCache;
+final class Config {
+    private Setting $setting;
+    public function __construct() {
+        \session_write_close();
+        $this->setting = new Setting();
+    }
+    public function __debugInfo(): array {
+        return App::info();
+    }
+    private static function createNewUri(): string {
+        return \strtok($_SERVER['REQUEST_URI'], '?') . '?clearCache=1';
+    }
+    private static function parseRows(array $list = array()): array {
+        $result = array();
+        foreach($list as $row) {
+            $result[$row['key']] = self::parseValue($row['value']);
+        }
+        return $result;
+    }
+    private static function parseValue(mixed $value): mixed {
+        $search = array('true', 'false');
+        if (!\in_array($value, $search, true)) {
+            return $value;
+        }
+        return (bool)\str_replace($search, array('1', '0'), $value);
+    }
+    public function clearCache(): bool {
+        return InstanceCache::deleteItemsByTags(array(App::PLAYER_CONFIG_TAG, App::OPTIONS_TAG, 'db-hasData_tb_settings', 'db-rawFetch_tb_settings', 'db-rawFetchAll_tb_settings', 'db-get_tb_settings', 'db-getOne_tb_settings', 'db-getTotalRows_tb_settings', 'db-getNumRows_tb_settings'));
+    }
+    public function get(?string $key): mixed {
+        $data = $this->setting->setCriteria('key', $key)->getOne(array('value'));
+        if (!isset($data['value'])) {
+            return null;
+        }
+        return self::parseValue($data['value']);
+    }
+    public function getAll(): array {
+        return self::parseRows($this->setting->get(array('key', 'value')));
+    }
+    public function getMulti(array $keys = array()): array {
+        if (empty($keys)) {
+            return array();
+        }
+        $result = self::parseRows($this->setting->getWhereIn('key', $keys, array('key', 'value')));
+        foreach($keys as $key) {
+            if (!isset($result[$key])) {
+                $result[$key] = null;
+            }
+        }
+        return $result;
+    }
+    public function reset(string $title): void {
+        $deleted = $this->setting->setCriteria('key', '', '<>')->delete();
+        if ($deleted) {
+            $this->clearCache();
+            \createAlert('success', "The {$title} has been successfully reset", self::createNewUri());
+        } else {
+            \createAlert('error', "The {$title} failed to reset", $_SERVER['REQUEST_URI']);
+        }
+    }
+    public function save(string $key, mixed $value): mixed {
+        if ($this->setting->setCriteria('key', $key)->hasData()) {
+            $result = $this->setting->setCriteria('key', $key)->update(array('value' => $value));
+        } else {
+            $result = $this->setting->insert(array('key' => $key, 'value' => $value));
+        }
+        return $result;
+    }
+    public function saveAll(array $data, string $title = 'Settings'): void {
+        if (!\isAdmin()) {
+            \createAlert('error', 'Unauthorize', $_SERVER['REQUEST_URI']);
+        }
+        foreach($data as $k => $v) {
+            $v = $k === 'main_site' ? \rtrim($v, App::SLASH) . App::SLASH : $v;
+            $this->save($k, $v);
+        }
+        \createAlert('success', "The {$title} have been successfully updated", self::createNewUri());
+    }
+}
