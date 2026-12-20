@@ -1,112 +1,129 @@
-# GDPLAYER COMMERCIAL END USER LICENSE AGREEMENT (EULA)
+# ACUERDO DE LICENCIA DE USUARIO FINAL COMERCIAL DE GDPLAYER (EULA)
 
-Version 2.0, 2026
+**Versión 2.0, 2026**
 
-This End User License Agreement ("Agreement") is a legal agreement between you (either an individual or a single entity, hereinafter "Licensee" or "You") and GDPlayer Developer ("Licensor" - https://github.com/gdplayerto) for the proprietary/commercial version of the GDPlayer software, including any associated media, printed materials, and online or electronic documentation ("Software").
+> *Nota: Esta es una traducción informativa al español. El texto oficial y legalmente vinculante del Acuerdo de Licencia de Usuario Final es el original en inglés.*
 
-BY INSTALLING, COPYING, OR OTHERWISE USING THE SOFTWARE, YOU AGREE TO BE BOUND BY THE TERMS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT INSTALL OR USE THE SOFTWARE.
+Este Acuerdo de Licencia de Usuario Final ("Acuerdo") es un acuerdo legal entre usted (ya sea una persona física o una sola entidad, en adelante el "Licenciatario" o "Usted") y GDPlayer Developer ("Licenciante" - https://github.com/gdplayerto) para la versión propietaria/comercial del software GDPlayer, incluidos todos los medios asociados, materiales impresos y documentación en línea o electrónica ("Software").
+
+AL INSTALAR, COPIAR O UTILIZAR DE OTRO MODO EL SOFTWARE, USTED ACEPTA QUEDAR OBLIGADO POR LOS TÉRMINOS DE ESTE ACUERDO. SI NO ESTÁ DE ACUERDO, NO INSTALE NI UTILICE EL SOFTWARE.
 
 ---
 
-### 1. GRANT OF LICENSE & ACTIVATION
+### 1. CONCESIÓN DE LICENCIA Y ACTIVACIÓN
 
-1.1 **Limited License:** Licensor grants You a non-exclusive, non-transferable, revocable, and limited license to install and use the Software solely with a valid activation code/license key issued by the Licensor.
+**1.1 Licencia Limitada:** El Licenciante le otorga una licencia no exclusiva, intransferible, revocable y limitada para instalar y utilizar el Software únicamente con un código de activación/clave de licencia válido emitido por el Licenciante.
 
-1.2 **License Validation:** You acknowledge and agree that the Software contains a client-server validation mechanism. The Software will periodically communicate with the Licensor’s servers to verify the validity of the license key. Licensor does not collect personal identifiable data during this process, except for technical parameters necessary for license verification (e.g., IP address, domain, and hardware identifiers).
+**1.2 Validación de Licencia:** Usted reconoce y acepta que el Software contiene un mecanismo de validación cliente-servidor. El Software se comunicará periódicamente con los servidores del Licenciante para verificar la validez de la clave de licencia. El Licenciante no recopila datos de identificación personal durante este proceso, excepto los parámetros técnicos necesarios para la verificación de la licencia (por ejemplo, dirección IP, dominio e identificadores de hardware).
 
-1.3 **One Key, Limited Instances:** Unless explicitly authorized by a separate commercial agreement, each license key is restricted to the specific number of domains or server instances specified at the time of purchase.
+**1.3 Una Clave, Instancias Limitadas:** A menos que se autorice explícitamente mediante un acuerdo comercial separado, cada clave de licencia está restringida al número específico de dominios o instancias de servidor especificado al momento de la compra.
 
-1.4 **License Archiving & Reactivation:** To protect the integrity of the license validation system, prevent unauthorized license transfer, and maintain database security, any license key that fails to communicate with the Licensor’s validation servers for a continuous period of three hundred and sixty-five (365) days will automatically be placed into an "Archived" status. An archived license remains the property of the Licensee but is temporarily suspended from active network use. To restore an archived license to an active status, the Licensee is required to pay a one-time License Management Fee of $10 USD. This administrative fee covers the technical costs associated with data reinstatement, server synchronization, and continued infrastructure support.
+**1.4 Archivado y Reactivación de Licencias:** Para proteger la integridad del sistema de validación de licencias, prevenir la transferencia no autorizada de licencias y mantener la seguridad de la base de datos, cualquier clave de licencia que no se comunique con los servidores de validación del Licenciante durante un período continuo de trescientos sesenta y cinco (365) días se colocará automáticamente en estado **"Archivado"** (*Archived*). Una licencia archivada sigue siendo propiedad del Licenciatario, pero queda suspendida temporalmente para su uso activo en red. Para restaurar una licencia archivada a un estado activo, el Licenciatario deberá pagar una Tarifa de Gestión de Licencia única de **$10 USD**. Esta tarifa administrativa cubre los costos técnicos asociados con la restauración de datos, la sincronización del servidor y el soporte continuo de la infraestructura.
 
-1.5 **Plugin and Add-On Licensing:** For any supplementary plugin, extension, or add-on software ("Plugin") provided by the Licensor, the following additional terms apply:
+**1.5 Licenciamiento de Plugins y Complementos:** Para cualquier plugin, extensión o software complementario ("Plugin") proporcionado por el Licenciante, se aplican los siguientes términos adicionales:
 
-a. **Core Software Requirement:** A Plugin is strictly an extension and requires a valid, actively licensed, and installed instance of the core GDPlayer Software to function. A Plugin cannot operate standalone.
+* **a. Requisito del Software Principal:** Un Plugin es estrictamente una extensión y requiere una instancia válida, activamente licenciada e instalada del Software principal GDPlayer para funcionar. Un Plugin no puede operar de forma independiente.
+* **b. Período Inicial de Soporte y Actualizaciones:** La compra inicial de una licencia de Plugin incluye un (1) año de acceso a nuevas versiones, corrección de errores, actualizaciones y soporte de instalación para ese Plugin específico a partir de la fecha de compra.
+* **c. Renovación Anual para Actualizaciones:** Después de que expire el período inicial de un año, el acceso continuo a las actualizaciones del Plugin y al soporte técnico requiere el pago de una tarifa de renovación anual. El monto exacto varía según el Plugin específico (generalmente a partir de aproximadamente **$35 USD** por año).
+* **d. Uso Perpetuo (Sin Actualizaciones):** Si el Licenciatario decide no pagar la tarifa de renovación anual, el Plugin no será desactivado. El Licenciatario podrá seguir utilizando la versión instalada del Plugin de forma indefinida (siempre que la licencia principal de GDPlayer siga siendo válida); sin embargo, perderá inmediatamente el acceso a todas las futuras actualizaciones, parches de compatibilidad y soporte técnico hasta que se pague la tarifa de renovación.
 
-b. **Initial Support & Update Period:** The initial purchase of a Plugin license includes one (1) year of access to new versions, bug fixes, updates, and installation support for that specific Plugin from the date of purchase.
+---
 
-c. **Annual Renewal for Updates:** After the initial one-year period expires, continued access to Plugin updates and technical support requires the payment of an annual renewal fee. The exact renewal fee varies depending on the specific Plugin (typically starting at approximately $35 USD per year).
+### 2. RESTRICCIONES GENERALES
 
-d. **Perpetual Use (Without Updates):** If the Licensee chooses not to pay the annual renewal fee, the Plugin will not be deactivated. The Licensee may continue to use the installed version of the Plugin indefinitely (provided the core GDPlayer license remains valid); however, the Licensee will immediately lose access to all future Plugin updates, compatibility patches, and technical support until the renewal fee is paid.
+El Licenciatario acepta estrictamente **NO** realizar, ni permitir que ningún tercero realice, las siguientes acciones:
 
-### 2. GENERAL RESTRICTIONS
+**2.1** Redistribuir, arrendar, alquilar, sublicenciar, vender o ceder el Software, su código fuente o sus claves de activación a terceros en cualquier forma.
 
-Licensee strictly agrees **NOT** to, and shall not permit any third party to:
+**2.2** Realizar ingeniería inversa, descompilar, desensamblar o intentar obtener el código fuente, los algoritmos subyacentes o la estructura del Software, excepto en la medida en que lo permita explícitamente la ley aplicable.
 
-2.1 Redistribute, lease, rent, sublicense, sell, or assign the Software, its source code, or its activation keys to any third party in any form.
+**2.3** Modificar, eludir, deshabilitar o eliminar cualquier mecanismo de protección, sistema de validación de licencias, integración DRM o aviso de derechos de autor dentro del Software.
 
-2.2 Reverse engineer, decompile, disassemble, or attempt to derive the source code, underlying algorithms, or structure of the Software, except to the extent explicitly permitted by applicable law.
+---
 
-2.3 Modify, bypass, disable, or remove any protection mechanisms, license validation systems, DRM integrations, or copyright notices within the Software.
+### 3. CONTENIDO DE VIDEO Y CUMPLIMIENTO DE DERECHOS DE AUTOR
 
-### 3. VIDEO CONTENT & COPYRIGHT COMPLIANCE
+**3.1 Infracción de Derechos de Autor:** El Software no deberá utilizarse para alojar, transmitir (*stream*), almacenar en caché, enlazar caché ni distribuir contenido pirateado, copias no autorizadas de obras protegidas por derechos de autor ni ningún material que infrinja los derechos de propiedad intelectual a nivel mundial.
 
-3.1 **Copyright Infringement:** The Software shall not be used to host, stream, cache, cache-link, or distribute pirated content, unauthorized copies of copyrighted works, or any material that infringes upon global intellectual property rights.
+**3.2 Cumplimiento de Contenido Legal:** Se prohíbe al Licenciatario procesar, transmitir o alojar contenido ilegal, incluyendo, entre otros, contenido pornográfico ilícito, material de explotación de menores o contenido que viole las regulaciones locales y las leyes internacionales (como la Ley de Información y Transacciones Electrónicas de Indonesia / UU ITE, la DMCA y legislaciones locales equivalentes).
 
-3.2 **Legal Content Compliance:** Licensee is prohibited from processing, streaming, or hosting content that is illegal, including but not limited to illicit pornographic content, material exploiting minors, or content that violates local regulations and international laws (such as the Indonesian Electronic Information and Transactions Law / UU ITE, DMCA, and equivalent local legislations).
+**3.3 Obligaciones DMCA y de Retirada:** El Licenciatario debe implementar un mecanismo visible y efectivo de notificación y retirada por infracción de derechos de autor digitales (por ejemplo, un proceso de retirada DMCA) en cualquier plataforma impulsada por el Software.
 
-3.3 **DMCA & Takedown Obligations:** Licensee must implement a prominent and effective digital copyright infringement reporting and takedown mechanism (e.g., DMCA takedown process) on any platform powered by the Software.
+---
 
-### 4. REVERSE PROXY & CONTENT SCRAPING TERMS
+### 4. TÉRMINOS DE PROXY INVERSO Y EXTRACCIÓN DE CONTENIDO (*SCRAPING*)
 
-If the Software is utilized for proxying, caching, or traffic routing, the Licensee shall:
+Si el Software se utiliza para proxy, almacenamiento en caché o enrutamiento de tráfico, el Licenciatario deberá:
 
-4.1 Not use the Software to circumvent, bypass, or defeat geographical restrictions (geo-blocking) on paid or premium content without explicit permission from the original content provider.
+**4.1** No utilizar el Software para eludir, sortear o vulnerar restricciones geográficas (*geo-blocking*) en contenido de pago o premium sin el permiso explícito del proveedor de contenido original.
 
-4.2 Not utilize the Software to scrape, harvest, or extract premium streaming content or metadata in violation of the target website's Terms of Service or `robots.txt` configurations.
+**4.2** No utilizar el Software para rastrear (*scrape*), recolectar o extraer contenido de transmisión premium o metadatos en violación de los Términos de Servicio del sitio web de destino o de las configuraciones de `robots.txt`.
 
-4.3 Respect and comply with the API limits, Terms of Service, and access policies of any third-party websites or platforms targeted by the proxy mechanism.
+**4.3** Respetar y cumplir con los límites de API, los Términos de Servicio y las políticas de acceso de cualquier sitio web o plataforma de terceros a la que apunte el mecanismo de proxy.
 
-### 5. DATA PRIVACY AND SECURITY
+---
 
-5.1 **Privacy Regulations:** Licensee must comply with all applicable data protection laws, including but not limited to the General Data Protection Regulation (GDPR) and regional Personal Data Protection Acts (PDP/PPA).
+### 5. PRIVACIDAD Y SEGURIDAD DE LOS DATOS
 
-5.2 **User Consent:** Licensee shall not store, track, or process end-users' personally identifiable information (PII) or telemetry data via the Software without obtaining prior, explicit, and informed consent.
+**5.1 Regulaciones de Privacidad:** El Licenciatario debe cumplir con todas las leyes aplicables de protección de datos, incluyendo, entre otras, el Reglamento General de Protección de Datos (GDPR) y las Leyes regionales de Protección de Datos Personales (PDP/PPA).
 
-5.3 **Data Security:** Licensee is solely responsible for implementing adequate security measures to protect user video traffic, metadata, and user databases from unauthorized access or data breaches.
+**5.2 Consentimiento del Usuario:** El Licenciatario no deberá almacenar, rastrear ni procesar información de identificación personal (PII) o datos de telemetría de los usuarios finales a través del Software sin obtener su consentimiento previo, explícito e informado.
 
-### 6. RESOURCE USAGE & NETWORK INTEGRITY
+**5.3 Seguridad de los Datos:** El Licenciatario es el único responsable de implementar medidas de seguridad adecuadas para proteger el tráfico de video de los usuarios, los metadatos y las bases de datos contra el acceso no autorizado o las filtraciones de datos.
 
-6.1 **Malicious Activity:** The Software shall not be used to facilitate, coordinate, or execute Distributed Denial of Service (DDoS) attacks, network scanning, or unauthorized traffic amplification.
+---
 
-6.2 **Resource Exploitation:** Licensee shall not inject or execute background cryptocurrency mining algorithms (cryptojacking) using the Software or the server resources of the end-users.
+### 6. USO DE RECURSOS E INTEGRIDAD DE LA RED
 
-6.3 **Hosting Policies:** Licensee must ensure that the Software's bandwidth and server resource consumption strictly comply with the Fair Usage Policy (FUP) of their respective hosting or infrastructure providers.
+**6.1 Actividad Maliciosa:** El Software no deberá utilizarse para facilitar, coordinar o ejecutar ataques de denegación de servicio distribuido (DDoS), escaneo de redes o amplificación no autorizada de tráfico.
 
-### 7. GEOGRAPHICAL & GOVERNING LAW RESTRICTIONS
+**6.2 Explotación de Recursos:** El Licenciatario no deberá inyectar ni ejecutar algoritmos de minería de criptomonedas en segundo plano (*cryptojacking*) utilizando el Software o los recursos del servidor de los usuarios finales.
 
-7.1 **Local Jurisdictions:** Licensee must ensure compliance with the laws of the country where the server infrastructure is physically located and the countries where the content is consumed.
+**6.3 Políticas de Alojamiento (*Hosting*):** El Licenciatario debe asegurarse de que el consumo de ancho de banda y recursos del servidor del Software cumpla estrictamente con la Política de Uso Justo (FUP) de sus respectivos proveedores de alojamiento o infraestructura.
 
-7.2 **Censorship Circumvention:** The Software must not be used to illegally bypass or subvert legitimate government network censorship, national firewall systems, or court-ordered website blocks.
+---
 
-### 8. COMPLIANCE MONITORING & AUDIT
+### 7. RESTRICCIONES GEOGRÁFICAS Y DE LEGISLACIÓN APLICABLE
 
-8.1 **Due Diligence:** Licensee is fully responsible for performing continuous due diligence on the content and traffic flowing through their instances of the Software.
+**7.1 Jurisdicciones Locales:** El Licenciatario debe garantizar el cumplimiento de las leyes del país donde se encuentra físicamente la infraestructura del servidor y de los países donde se consume el contenido.
 
-8.2 **Licensor Rights:** Licensor reserves the right, but is not obligated, to investigate reports of Software misuse. If clear evidence of a violation of this Agreement is found, Licensor reserves the right to suspend or permanently deactivate the license key remotely without prior notice.
+**7.2 Evasión de Censura:** El Software no debe utilizarse para eludir o subvertir ilegalmente la censura gubernamental legítima de redes, los sistemas nacionales de cortafuegos (*firewall*) o los bloqueos de sitios web ordenados por tribunales.
 
-### 9. DISCLAIMER OF WARRANTIES & LIABILITY LIMITATION
+---
 
-9.1 **"AS IS" Delivery:** THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+### 8. MONITOREO DE CUMPLIMIENTO Y AUDITORÍA
 
-9.2 **No Third-Party Liability:** Licensor (GDPlayer Developer) SHALL NOT BE HELD LIABLE, under any circumstances, for:
+**8.1 Debida Diligencia:** El Licenciatario es plenamente responsable de realizar una debida diligencia continua sobre el contenido y el tráfico que fluye a través de sus instancias del Software.
 
-- Any content processed, cached, hosted, or streamed by the Licensee using the Software.
-- Any copyright infringements, legal claims, or lawsuits brought by third parties against the Licensee.
+**8.2 Derechos del Licenciante:** El Licenciante se reserva el derecho, pero no está obligado, a investigar informes sobre el uso indebido del Software. Si se encuentran pruebas claras de una violación de este Acuerdo, el Licenciante se reserva el derecho de suspender o desactivar permanentemente la clave de licencia de forma remota sin previo aviso.
 
-- Suspensions, bans, or account terminations imposed on the Licensee by server hosting, CDN, or cloud providers.
+---
 
-- Financial losses, data loss, or server downtime resulting from the use or inability to use the Software.
+### 9. EXENCIÓN DE GARANTÍAS Y LIMITACIÓN DE RESPONSABILIDAD
 
-### 10. TERMINATION
+**9.1 Entrega "TAL CUAL":** EL SOFTWARE SE PROPORCIONA "TAL CUAL" (*AS IS*) Y "SEGÚN DISPONIBILIDAD" (*AS AVAILABLE*), SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O IMPLÍCITA.
 
-10.1 **Automatic Termination:** This Agreement and Your license to use the Software terminate automatically, without judicial intervention, if You fail to comply with any terms of this Agreement.
+**9.2 Sin Responsabilidad frente a Terceros:** El Licenciante (GDPlayer Developer) NO SERÁ RESPONSABLE, bajo ninguna circunstancia, por:
 
-10.2 **No Refunds:** In the event of license termination due to policy violations (including illegal activities or license sharing), Licensee shall not be entitled to any refund of license fees.
+* Cualquier contenido procesado, almacenado en caché, alojado o transmitido por el Licenciatario mediante el Software.
+* Cualquier infracción de derechos de autor, reclamación legal o demanda presentada por terceros contra el Licenciatario.
+* Suspensiones, bloqueos o cancelaciones de cuentas impuestos al Licenciatario por proveedores de servidores, CDN o nube.
+* Pérdidas financieras, pérdida de datos o tiempo de inactividad del servidor resultantes del uso o la imposibilidad de usar el Software.
 
-10.3 **Blacklisting:** Upon termination, Licensor reserves the right to permanently blacklist the associated license keys, server domains, and serial numbers.
+---
 
-### 11. GOVERNING LAW & COPYRIGHT
+### 10. RESCISIÓN
 
-11.1 **Governing Law:** This Agreement shall be governed by and construed in accordance with the laws of the jurisdiction where the Licensor resides, without regard to conflict of law principles.
+**10.1 Rescisión Automática:** Este Acuerdo y su licencia para usar el Software terminarán automáticamente, sin intervención judicial, si Usted incumple cualquiera de los términos de este Acuerdo.
 
-11.2 **Copyright:** Copyright (c) 2020-2026 GDPlayer Developer (https://github.com/gdplayerto). All rights reserved. The Software is protected by copyright laws and international treaty provisions.
+**10.2 Sin Reembolsos:** En caso de rescisión de la licencia debido a violaciones de políticas (incluidas actividades ilegales o uso compartido de licencias), el Licenciatario no tendrá derecho a ningún reembolso de las tarifas de licencia.
+
+**10.3 Lista Negra (*Blacklisting*):** Tras la rescisión, el Licenciante se reserva el derecho de incluir permanentemente en la lista negra las claves de licencia, los dominios de servidor y los números de serie asociados.
+
+---
+
+### 11. LEY APLICABLE Y DERECHOS DE AUTOR
+
+**11.1 Ley Aplicable:** Este Acuerdo se regirá e interpretará de acuerdo con las leyes de la jurisdicción donde resida el Licenciante, sin tener en cuenta los principios de conflicto de leyes.
+
+**11.2 Derechos de Autor:** Copyright (c) 2020-2026 GDPlayer Developer (https://github.com/gdplayerto). Todos los derechos reservados. El Software está protegido por leyes de derechos de autor y disposiciones de tratados internacionales.
