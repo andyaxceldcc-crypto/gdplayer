@@ -1,14 +1,46 @@
 <?php
-/*   __________________________________________________
-    |  Obfuscated by YAK Pro - Php Obfuscator  2.0.17  |
-    |              on 2026-08-02 11:48:13              |
-    |    GitHub: https://github.com/pk-fr/yakpro-po    |
-    |__________________________________________________|
-*/
-/*
- * Project: GDPlayer
- * Version: 4.8.2
- * Author: GDPlayer Developer (https://t.me/gdplayerto)
- * Copyright 2020 - 2026 https://github.com/gdplayerto
-*/
- declare (strict_types=1); namespace GDPlayer\Ajax; use GDPlayer\External\GoogleDriveRestAPI; use GDPlayer\Model\GDriveMirror as mGDMirrors; use Psr\Http\Message\ServerRequestInterface; final class GDriveMirrorAjax extends \GDPlayer\Helper\AjaxHelper { private const MESSAGE_DELETE_FAIL = "\124\x68\x65\40\142\x61\x63\x6b\x75\x70\40\x66\x69\x6c\x65\40\146\x61\151\x6c\145\x64\40\164\157\40\144\145\x6c\145\x74\x65"; private const MESSAGE_DELETE_SUCCESS = "\x54\x68\x65\40\142\141\143\153\x75\x70\40\x66\x69\154\145\40\150\x61\x73\x20\x62\x65\x65\156\40\x73\x75\143\x63\145\163\x73\x66\165\154\x6c\x79\x20\x64\x65\154\x65\x74\145\144"; private GoogleDriveRestAPI $gdApi; private mGDMirrors $gdMirror; protected array $listColumns = ["\x69\x64", "\x67\144\x72\x69\166\145\x5f\151\x64", "\155\151\162\162\x6f\162\x5f\151\x64", "\155\151\162\x72\157\x72\x5f\145\x6d\141\x69\x6c", "\143\x72\145\x61\x74\x65\144"]; public function __construct(protected ServerRequestInterface $request) { goto EBV6pbQj; OmluOPlp: $this->gdApi = new GoogleDriveRestAPI(); goto LOOZY383; LOOZY383: $this->gdMirror = new mGDMirrors(); goto JaHhNbif; EBV6pbQj: parent::__construct($this->request); goto OmluOPlp; JaHhNbif: } public function __debugInfo(): array { return \GDPlayer\Config\App::info(); } protected function delete(): string { goto QrzgKRGt; tkRVp6dd: $deleted = $this->gdMirror->setCriteria("\x6d\x69\162\162\x6f\162\x5f\151\144", $data["\155\151\162\x72\x6f\162\137\151\x64"])->delete(); goto i6KPHzy5; vXFhwyeW: qsD2ZznE: goto gkFYc0QW; gkFYc0QW: $deleted = false; goto NFS1Yctc; FqcaTJ0F: $this->gdApi->setEmail($data["\155\151\x72\162\157\162\x5f\145\x6d\141\x69\154"])->setFileID($data["\155\151\162\162\157\x72\x5f\x69\144"])->delete(); goto tkRVp6dd; cBTvYJtu: return $this->toJson((int) $deleted, $deleted ? self::MESSAGE_DELETE_SUCCESS : self::MESSAGE_DELETE_FAIL); goto vBkDecWc; QrzgKRGt: if (!empty($this->data["\x69\144"])) { goto qsD2ZznE; } goto R_1oM6CV; i6KPHzy5: a1EOzU0c: goto cBTvYJtu; baynXCW9: if (!$data) { goto a1EOzU0c; } goto FqcaTJ0F; R_1oM6CV: return $this->toJson(0, self::MESSAGE_DELETE_FAIL); goto vXFhwyeW; NFS1Yctc: $data = $this->gdMirror->setCriteria("\151\x64", $this->data["\x69\x64"])->getOne(["\155\151\162\x72\157\x72\x5f\151\x64", "\x6d\151\162\162\157\162\137\145\x6d\x61\x69\154"]); goto baynXCW9; vBkDecWc: } public function list(): string { goto Cu5E0tfi; ETVxoD0Z: Me831Dvj: goto x_003WkL; IwbqOD85: $datatables = $this->gdMirror->datatables($qry, ["\147\x64\x72\151\166\145\137\151\144", "\155\x69\x72\162\x6f\x72\x5f\151\x64", "\155\151\162\162\157\x72\137\x65\x6d\x61\151\154"]); goto G1eqhQBb; Cu5E0tfi: if ($this->isAdmin) { goto Me831Dvj; } goto zFyR7bvL; zFyR7bvL: return $this->toDataTablesJson(); goto ETVxoD0Z; G1eqhQBb: return $this->createJsonResponse($this->toDataTablesJson($datatables["\x64\141\x74\x61"], $datatables["\x72\145\x63\x6f\162\144\x73\124\x6f\164\141\x6c"], $datatables["\162\x65\143\x6f\x72\144\163\106\x69\154\x74\x65\x72\x65\x64"])); goto Z2dfW1RF; x_003WkL: $qry = $this->extractDatatablesQry($this->data, $this->listColumns, "\155\x6f\x64\151\146\151\x65\144"); goto IwbqOD85; Z2dfW1RF: } public function response(): string { return $this->defaultResponse($this, true); } }
+
+
+declare(strict_types = 1) ;
+namespace GDPlayer\Ajax;
+use GDPlayer\External\GoogleDriveRestAPI;
+use GDPlayer\Model\GDriveMirror as mGDMirrors;
+use Psr\Http\Message\ServerRequestInterface;
+final class GDriveMirrorAjax extends\GDPlayer\Helper\AjaxHelper {
+    private const MESSAGE_DELETE_FAIL = 'The backup file failed to delete';
+    private const MESSAGE_DELETE_SUCCESS = 'The backup file has been successfully deleted';
+    private GoogleDriveRestAPI $gdApi;
+    private mGDMirrors $gdMirror;
+    protected array $listColumns = array('id', 'gdrive_id', 'mirror_id', 'mirror_email', 'created');
+    public function __construct(protected ServerRequestInterface $request) {
+        parent::__construct($this->request);
+        $this->gdApi = new GoogleDriveRestAPI();
+        $this->gdMirror = new mGDMirrors();
+    }
+    public function __debugInfo(): array {
+        return \GDPlayer\Config\App::info();
+    }
+    protected function delete(): string {
+        if (empty($this->data['id'])) {
+            return $this->toJson(0, self::MESSAGE_DELETE_FAIL);
+        }
+        $deleted = false;
+        $data = $this->gdMirror->setCriteria('id', $this->data['id'])->getOne(array('mirror_id', 'mirror_email'));
+        if ($data) {
+            $this->gdApi->setEmail($data['mirror_email'])->setFileID($data['mirror_id'])->delete();
+            $deleted = $this->gdMirror->setCriteria('mirror_id', $data['mirror_id'])->delete();
+        }
+        return $this->toJson((int)$deleted, $deleted ? self::MESSAGE_DELETE_SUCCESS : self::MESSAGE_DELETE_FAIL);
+    }
+    public function list(): string {
+        if (!($this->isAdmin)) {
+            return $this->toDataTablesJson();
+        }
+        $qry = $this->extractDatatablesQry($this->data, $this->listColumns, 'modified');
+        $datatables = $this->gdMirror->datatables($qry, array('gdrive_id', 'mirror_id', 'mirror_email'));
+        return $this->createJsonResponse($this->toDataTablesJson($datatables['data'], $datatables['recordsTotal'], $datatables['recordsFiltered']));
+    }
+    public function response(): string {
+        return $this->defaultResponse($this, true);
+    }
+}
