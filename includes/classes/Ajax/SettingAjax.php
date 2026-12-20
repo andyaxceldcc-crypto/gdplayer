@@ -1,14 +1,178 @@
 <?php
-/*   __________________________________________________
-    |  Obfuscated by YAK Pro - Php Obfuscator  2.0.17  |
-    |              on 2026-08-02 11:48:13              |
-    |    GitHub: https://github.com/pk-fr/yakpro-po    |
-    |__________________________________________________|
-*/
-/*
- * Project: GDPlayer
- * Version: 4.8.2
- * Author: GDPlayer Developer (https://t.me/gdplayerto)
- * Copyright 2020 - 2026 https://github.com/gdplayerto
-*/
- declare (strict_types=1); namespace GDPlayer\Ajax; use GDPlayer\Config\App; use GDPlayer\Model\TmpVideoSource; use GDPlayer\Model\Video; use GDPlayer\Model\VideoSource; use GDPlayer\Presentation\HTML; use GDPlayer\Service\Background; use GDPlayer\Service\HeadlessChrome; use GDPlayer\Service\InstanceCache; use Psr\Http\Message\ServerRequestInterface; final class SettingAjax extends \GDPlayer\Helper\AjaxHelper { private const MESSAGE_BLACKLIST_FAIL = "\124\x68\x65\40\142\x6c\x61\x63\x6b\x6c\151\163\164\x65\x64\40\x76\151\x64\145\157\163\x20\146\141\x69\x6c\x65\144\x20\x74\x6f\x20\x64\145\x61\143\164\x69\166\x61\x74\x65"; private const MESSAGE_BLACKLIST_SUCCESS = "\124\x68\145\40\142\154\x61\143\x6b\x6c\x69\x73\x74\145\144\x20\x76\x69\x64\x65\157\x73\x20\150\x61\166\145\40\142\145\x65\156\x20\x73\165\143\143\x65\x73\x73\x66\165\154\x6c\171\x20\x64\145\x61\143\x74\x69\x76\x61\x74\x65\144"; private const MESSAGE_CACHE_CLEAR_FAIL = "\x54\150\x65\x20\143\141\x63\150\x65\40\x66\141\151\x6c\x65\144\x20\x74\x6f\x20\x63\154\x65\141\162"; private const MESSAGE_CACHE_CLEAR_SUCCESS = "\x54\150\145\x20\x63\x61\143\150\x65\x20\x68\141\x73\40\x62\x65\145\x6e\40\143\x6c\x65\141\162\145\144\40\163\165\x63\x63\145\163\x73\146\x75\x6c\x6c\x79"; private const MESSAGE_DEPENDENCY_FAIL = "\123\x6f\155\145\x20\160\x68\x70\40\x66\x75\x6e\x63\164\151\x6f\x6e\163\x20\x61\156\x64\40\141\x70\x70\x6c\151\143\141\164\151\x6f\156\163\40\x61\x72\145\40\156\x6f\164\40\145\156\141\x62\154\145\x64\57\x69\156\163\x74\141\154\154\145\144\40\171\145\164"; private const MESSAGE_DEPENDENCY_SUCCESS = "\x53\165\160\x70\x6f\x72\x74\x65\144\x20\x70\150\160\40\146\x75\156\x63\x74\151\157\x6e\163\x20\141\156\144\x20\141\x70\x70\x6c\x69\143\141\x74\x69\x6f\x6e\x73\x20\x68\141\x76\145\x20\142\145\145\x6e\x20\x65\156\x61\x62\154\145\x64\57\151\x6e\x73\x74\141\154\154\x65\144"; private const MESSAGE_LICENSE_SAVE_FAIL = "\107\x44\120\154\141\171\145\x72\40\154\151\143\x65\156\163\x65\x20\x66\141\x69\x6c\145\144\40\x74\x6f\x20\163\141\166\145"; private const MESSAGE_LICENSE_SAVE_SUCCESS = "\x47\104\x50\x6c\141\x79\x65\x72\40\154\151\143\x65\x6e\163\x65\x20\150\141\x73\40\x62\145\x65\156\x20\x73\165\143\143\145\x73\x73\146\165\x6c\x6c\171\40\x73\141\x76\x65\144"; private const MESSAGE_RESET_FAIL = "\x54\x68\145\x20\x62\x79\160\x61\x73\x73\x65\144\40\150\x6f\x73\x74\x73\40\x66\x61\x69\x6c\x65\x64\x20\x74\157\40\x72\145\163\x65\164"; private const MESSAGE_RESET_SUCCESS = "\x54\x68\145\x20\x62\171\160\x61\x73\x73\145\144\x20\x68\157\163\164\163\40\150\141\166\145\x20\142\x65\x65\156\40\163\x75\x63\x63\145\x73\x73\146\x75\x6c\x6c\171\x20\162\145\x73\145\164"; private const MESSAGE_VAST_CREATE_FAIL = "\x56\x41\123\x54\x20\x61\144\x20\146\151\154\x65\40\146\141\x69\154\x65\144\40\164\x6f\x20\x67\x65\156\x65\162\141\164\145"; private const MESSAGE_VAST_CREATE_SUCCESS = "\x56\x41\x53\x54\40\141\144\40\146\x69\x6c\145\x20\x68\141\x73\40\x62\x65\x65\156\x20\147\x65\156\145\x72\x61\164\x65\x64\x20\x73\x75\143\143\x65\163\x73\146\x75\x6c\154\171"; private const MESSAGE_VAST_DELETE_FAIL = "\x54\150\145\x20\x56\x41\123\x54\x20\x61\144\40\146\x69\154\145\40\146\141\151\154\x65\x64\x20\164\x6f\x20\144\145\x6c\145\164\145"; private const MESSAGE_VAST_DELETE_SUCCESS = "\x54\x68\145\x20\x56\x41\x53\124\40\141\144\x20\x66\151\154\145\x20\x68\141\x73\x20\x62\145\145\x6e\x20\163\165\143\x63\145\163\x73\146\x75\154\154\x79\x20\x64\x65\154\145\x74\145\x64"; private const TRUNCATE_SOURCES = "\x54\122\x55\116\103\101\x54\x45\40\x60\x74\x62\137\x76\151\x64\145\x6f\x73\137\x73\157\165\162\143\145\163\x60\x3b"; private const TRUNCATE_TMP = "\124\122\125\x4e\103\x41\124\x45\40\x60\164\155\160\137\x76\x69\x64\145\x6f\x73\137\x73\157\165\162\x63\145\x73\140\x3b"; private Background $background; private TmpVideoSource $tmpVideos; private string $uploadsDir = ''; private VideoSource $vSources; private Video $videos; public function __construct(protected ServerRequestInterface $request) { goto S83HkdHN; YsT1VRhM: $this->uploadsDir = App::UPLOADS_PATH; goto ECOLx9Di; t_1H8IlF: $this->background = new Background(); goto WIEBxd_U; GnDiKbRF: $this->vSources = new VideoSource(); goto YsT1VRhM; WIEBxd_U: $this->tmpVideos = new TmpVideoSource(); goto rs7nBY1P; S83HkdHN: parent::__construct($this->request); goto t_1H8IlF; rs7nBY1P: $this->videos = new Video(); goto GnDiKbRF; ECOLx9Di: } public function __debugInfo(): array { return App::info(); } protected function clearAllCache(): string { return $this->toJson(1, self::MESSAGE_CACHE_CLEAR_SUCCESS, ["\x6b\x69\154\154\x5f\x62\141\x63\153\x67\162\157\165\x6e\x64\137\160\x72\157\143\145\x73\163" => $this->background->stopDownload(), "\x63\154\x65\x61\x72\x5f\x74\x6d\160\137\166\x69\x64\145\x6f\137\x73\157\165\162\x63\145\x73" => $this->tmpVideos->rawQuery(self::TRUNCATE_TMP), "\x63\x6c\145\x61\162\x5f\166\151\x64\145\x6f\x5f\163\157\165\162\143\145\163" => $this->vSources->rawQuery(self::TRUNCATE_SOURCES), "\x63\x6c\x65\141\x72\x5f\143\141\143\x68\145\x5f\146\x69\x6c\145\163" => $this->deleteDir(), "\143\x6c\x65\x61\x72\137\143\141\x63\150\x65\137\x64\x72\x69\166\x65\162" => InstanceCache::clear()]); } protected function clearLoadBalancer(): string { goto l2E_2QLd; P_cREc50: return $this->toJson(1, self::MESSAGE_CACHE_CLEAR_SUCCESS, ["\153\x69\154\154\x5f\142\141\x63\x6b\x67\x72\157\165\156\144\x5f\x70\162\157\x63\x65\x73\163" => $this->background->stopDownload(), "\x63\154\x65\141\x72\x5f\x76\x69\x64\x65\x6f\x5f\163\x6f\x75\x72\x63\x65\x73" => $this->vSources->setCriteria("\x73\151\x64", $this->data["\x69\144"])->delete()]); goto m3ungBC6; FGMjAzKo: HXtZn5G5: goto P_cREc50; l2E_2QLd: if (!empty($this->data["\151\x64"])) { goto HXtZn5G5; } goto n951BI7e; n951BI7e: return $this->toJson(0, self::MESSAGE_CACHE_CLEAR_FAIL, []); goto FGMjAzKo; m3ungBC6: } protected function clearSettingsCache(): string { return $this->toJson(1, self::MESSAGE_CACHE_CLEAR_SUCCESS, ["\143\x6c\x65\141\162\x5f\163\x65\164\164\x69\156\x67\163" => $this->config->clearCache(), "\x63\x6c\145\x61\162\x5f\x74\x6d\x70\x5f\146\x69\154\145\163" => \deleteTmpDir()]); } protected function clearVideosCache(): string { return $this->toJson(1, self::MESSAGE_CACHE_CLEAR_SUCCESS, ["\153\151\154\x6c\x5f\x62\141\143\153\147\x72\x6f\165\x6e\x64\137\160\162\157\143\x65\163\x73" => $this->background->stopDownload(), "\143\x6c\145\141\162\x5f\x74\155\x70\137\166\x69\x64\145\157\x5f\163\x6f\165\162\x63\x65\x73" => $this->tmpVideos->rawQuery(self::TRUNCATE_TMP), "\x63\154\145\141\x72\137\x76\151\x64\x65\157\x5f\x73\157\165\162\x63\x65\163" => $this->vSources->rawQuery(self::TRUNCATE_SOURCES), "\143\x6c\145\141\162\137\x76\x69\144\x65\x6f\137\160\x6c\x61\x79\145\x72" => InstanceCache::deleteItemsByTag("\146\x69\x6c\145\x73\x69\x7a\145"), "\x63\154\145\x61\x72\x5f\143\141\143\150\145\137\x66\151\154\145\163" => \deleteDir(App::CACHE_PATH . "\146\x69\154\x65\x73")]); } protected function clearVideosFiles(): string { return $this->toJson(1, self::MESSAGE_CACHE_CLEAR_SUCCESS, ["\x6b\x69\154\x6c\137\x62\141\143\153\x67\162\157\165\156\144\137\160\162\x6f\143\x65\163\163" => $this->background->stopDownload(), "\x63\x6c\x65\x61\162\137\151\155\x61\147\145\163\x5f\x66\151\154\x65\163" => \deleteDir(App::SUBTITLES_PATH . "\x74\155\x70"), "\143\154\x65\141\162\x5f\163\165\x62\x74\x69\x74\x6c\145\x73\137\146\x69\x6c\145\163" => \deleteDir(App::IMAGES_PATH . "\x74\x6d\x70"), "\143\x6c\x65\x61\162\x5f\x63\x61\143\150\145\x5f\x66\151\154\145\163" => \deleteDir(App::CACHE_PATH . "\146\151\154\x65\x73")]); } protected function createCustomVast(): string { goto hVanKEua; HvOIfv2P: $vastXml = BASE_URL . "\x75\160\x6c\157\141\x64\163\57" . $fileName; goto GkKcv8li; KZ2lOKVr: $fileName = \pathinfo($this->data["\x61\144\x46\x69\x6c\x65\156\141\x6d\x65"], \PATHINFO_FILENAME) . "\x2e\x78\x6d\x6c"; goto HvOIfv2P; v1h3TYdO: if (!\file_exists($vastFile)) { goto iHakOMXU; } goto lLhA31It; pdIGNAe2: $content = HTML::getTemplate(App::TEMPLATES_PATH . "\167\x69\144\x67\x65\164\x2f\x76\x61\x73\x74\56\164\167\x69\x67", ["\163\x69\x74\x65\116\141\x6d\x65" => $this->config->get("\163\151\x74\145\x5f\x6e\x61\x6d\145") ?? "\107\x44\120\154\x61\171\145\162", "\141\144\103\154\x69\x63\153\x54\x68\x72\x6f\165\x67\x68" => $this->data["\x61\x64\x43\x6c\151\x63\x6b\124\150\162\157\x75\x67\150"], "\x61\144\115\x65\x64\x69\x61\106\151\x6c\145" => $this->data["\x61\x64\x4d\x65\x64\x69\141\x46\x69\154\145"], "\141\144\124\151\164\x6c\x65" => $this->data["\141\x64\124\x69\x74\154\x65"], "\x61\x64\x44\165\x72\141\x74\x69\157\156" => $duration, "\141\144\x53\x6b\151\x70\117\x66\x66\163\x65\164" => "\163\x6b\x69\160\157\146\146\x73\x65\x74\x3d\x22" . $offset . "\x22"]); goto KZ2lOKVr; glZFrOLz: $vastFile = $this->uploadsDir . $fileName; goto v1h3TYdO; OlkwXHiN: $vastList = \customJsonDecode($this->config->get("\x63\x75\x73\x74\157\155\x5f\x76\141\x73\x74") ?? "\133\x5d"); goto wrOChpiz; wrOChpiz: $vastList[] = $fileName; goto pciPvIXl; MNSbAXUD: return $this->toJson(0, self::MESSAGE_VAST_CREATE_FAIL); goto Hc9ub3Us; Hc9ub3Us: TLOlKbCD: goto KDMiLt_L; WypLmZ6c: iHakOMXU: goto WUFHoz1u; h4CVcUTU: $duration = \convertToDurationTimeFormat((int) $this->data["\x61\x64\x44\165\x72\x61\x74\151\x6f\x6e"]); goto pdIGNAe2; pciPvIXl: $this->config->save("\143\x75\x73\164\x6f\x6d\x5f\x76\x61\x73\164", \json_encode($vastList) ?: "\x5b\135"); goto rSev_Zg5; VotSb9CZ: if (!$created) { goto bToNLdLw; } goto OlkwXHiN; I9_V7zP9: return $this->toJson(0, self::MESSAGE_VAST_CREATE_FAIL); goto DbvsFCAP; lLhA31It: \unlink($vastFile); goto WypLmZ6c; WUFHoz1u: $created = \createFile($vastFile, $content); goto VotSb9CZ; GkKcv8li: \createDir($this->uploadsDir); goto glZFrOLz; hVanKEua: if (!(empty($this->data["\141\144\x46\x69\x6c\x65\156\x61\x6d\145"]) || empty($this->data["\141\x64\103\154\151\143\153\124\150\162\x6f\x75\x67\150"]) || empty($this->data["\x61\144\115\145\x64\151\x61\x46\151\x6c\145"]))) { goto TLOlKbCD; } goto MNSbAXUD; CcTPzlQ4: bToNLdLw: goto I9_V7zP9; rSev_Zg5: return $this->toJson(1, self::MESSAGE_VAST_CREATE_SUCCESS, $vastXml); goto CcTPzlQ4; KDMiLt_L: $offset = \convertToDurationTimeFormat((int) $this->data["\x61\x64\x53\153\151\160\117\x66\146\x73\x65\x74"]); goto h4CVcUTU; DbvsFCAP: } protected function deleteCustomVast(): string { goto F0r8vGbN; H7qgN_rT: $updated = false; goto GYThVZkK; vkJkxbKc: $fileName = \basename($this->data["\146\151\154\x65\137\x6e\141\x6d\x65"]); goto mFCrnlmg; nw32Sfn5: return $this->toJson(0, self::MESSAGE_VAST_DELETE_FAIL); goto VECl4Nh5; F0r8vGbN: if (!empty($this->data["\x66\151\154\x65\x5f\156\x61\155\145"])) { goto PPpwHmMK; } goto nw32Sfn5; WGetSkhj: if (!\file_exists($vastFile)) { goto zmeKdqTW; } goto bbqj5rFS; GYThVZkK: if (!$deleted) { goto ejnbJAyf; } goto yVq0K9L2; s4w7X_ZW: return $this->toJson((int) $updated, $updated ? self::MESSAGE_VAST_DELETE_SUCCESS : self::MESSAGE_VAST_DELETE_FAIL); goto oyDDEqI0; VECl4Nh5: PPpwHmMK: goto U3XyDWNW; mFCrnlmg: $vastFile = $this->uploadsDir . $fileName; goto WGetSkhj; TxXwbuf4: ejnbJAyf: goto s4w7X_ZW; NG8la5DU: zmeKdqTW: goto H7qgN_rT; nQyB4tSZ: $updated = $this->config->save("\143\x75\163\164\157\x6d\137\166\x61\x73\x74", \json_encode($vastList)) ? true : false; goto TxXwbuf4; U3XyDWNW: $deleted = false; goto vkJkxbKc; yVq0K9L2: $vastList = \array_filter(\customJsonDecode($this->config->get("\143\165\163\164\x6f\155\137\166\x61\163\x74") ?? "\133\135"), fn($vast) => !\str_contains($vast, $fileName)); goto nQyB4tSZ; bbqj5rFS: $deleted = \unlink($vastFile); goto NG8la5DU; oyDDEqI0: } protected function deleteDir(): bool { goto Ou_BsHFH; Ou_BsHFH: $deleted = [\deleteTmpDir()]; goto clRVGrhP; clRVGrhP: $deleted[] = \deleteDir(App::CACHE_PATH); goto YKHiOr5m; TR9zQaLR: return \in_array(true, $deleted, true); goto h39NLfqJ; YKHiOr5m: $deleted[] = \deleteDir(App::UPLOADS_PATH . "\x69\x6d\141\147\145\163\x2f\164\155\x70"); goto J3jMY4je; J3jMY4je: $deleted[] = \deleteDir(App::UPLOADS_PATH . "\x73\x75\x62\164\x69\164\x6c\145\163\57\x74\x6d\x70"); goto TR9zQaLR; h39NLfqJ: } protected function disableBlacklistedVideos(): string { goto UPTAfH2p; BVUmTyrB: $updated = false; goto HKSLWFot; HKSLWFot: $multiCriteria = []; goto B5moY10V; cvA0dZOL: $list = \array_values(\array_unique(\array_filter(\explode("\12", \str_replace("\15\12", "\12", \strtolower($data)))))); goto BVUmTyrB; UPTAfH2p: $data = $this->config->get("\167\157\162\144\x5f\142\154\x61\x63\153\154\151\163\164\x65\144"); goto K8s58osf; TozP8g0L: $updated = $this->videos->setMultiCriteria($multiCriteria)->update(["\144\155\143\x61" => 1, "\163\164\x61\164\165\163" => 1]); goto Ut_4NR9u; B5moY10V: foreach ($list as $i => $row) { goto yVcLts5e; MvZqDERo: $multiCriteria[] = ["\164\151\x74\154\145", "{$row}\x25", "\114\x49\113\105", "\x4f\122"]; goto Iy0XBbEY; lp37aXuM: goto yRUqAcoz; goto fsqJ7tNe; I4uOW8G8: UJp1z9nJ: goto Jf121w4p; yMAT8rpD: $multiCriteria[] = ["\x74\x69\x74\154\145", "{$row}\x25", "\114\111\113\x45"]; goto lp37aXuM; yVcLts5e: if ($i > 0) { goto rVKNOdFl; } goto yMAT8rpD; Iy0XBbEY: yRUqAcoz: goto I4uOW8G8; fsqJ7tNe: rVKNOdFl: goto MvZqDERo; Jf121w4p: } goto BQCLbomI; FApMI6wp: foreach ($list as $row) { $this->vSources->setMultiCriteria([["\150\157\163\x74", $row["\x68\x6f\x73\164"]], ["\x68\x6f\x73\164\x5f\x69\x64", $row["\x68\157\163\x74\x5f\151\144"], "\x3d", "\101\x4e\104"]])->delete(); y4GrJyhO: } goto Q9svODbO; Q9svODbO: Gfk8Nr2P: goto d7rf_8Z8; zeBmXV8h: ga9T7E7_: goto cvA0dZOL; Ut_4NR9u: $list = $this->videos->setMultiCriteria($multiCriteria)->get("\150\x6f\163\x74\x2c\150\x6f\x73\164\x5f\x69\x64"); goto FApMI6wp; K8s58osf: if (!(!\is_string($data) || empty($data))) { goto ga9T7E7_; } goto nxFQ_ypm; d7rf_8Z8: return $this->toJson((int) $updated, $updated ? self::MESSAGE_BLACKLIST_SUCCESS : self::MESSAGE_BLACKLIST_FAIL); goto JcJHtw7q; nxFQ_ypm: return $this->toJson(1, self::MESSAGE_BLACKLIST_SUCCESS); goto zeBmXV8h; BQCLbomI: BmIoBSJB: goto TozP8g0L; JcJHtw7q: } protected function getDependencies(): string { goto oWOEUMV9; Al_MBaXj: $ext["\x70\x75\164\x65\156\166"] = \function_exists("\160\165\x74\x65\156\x76"); goto IjbbosXi; bM07h26w: $ext["\x73\x68\145\154\154\x5f\145\x78\145\x63"] = \function_exists("\x73\x68\145\x6c\x6c\x5f\145\170\x65\143"); goto Al_MBaXj; zKTOJb7V: $ext["\x70\x63\x6c\x6f\x73\x65"] = \function_exists("\x70\x63\x6c\157\x73\x65"); goto afVPJ3S0; tCV4onQX: $ext["\163\x79\155\x6c\x69\x6e\153"] = \function_exists("\163\x79\155\x6c\x69\156\x6b"); goto KgVD8V6U; KgVD8V6U: $ext["\x70\x6f\x70\145\x6e"] = \function_exists("\x70\157\160\x65\156"); goto zKTOJb7V; g0G6nTUS: $loaded = \in_array(false, \array_values($ext), true) ? false : true; goto M25plcmI; oWOEUMV9: $ext["\x69\157\156\x63\x75\142\145"] = \extension_loaded("\151\157\156\103\x75\x62\145\40\x4c\x6f\141\x64\x65\162"); goto tCV4onQX; evQT4v6S: $ext["\160\162\157\143\x5f\x67\145\164\x5f\163\164\x61\164\x75\163"] = \function_exists("\x70\162\x6f\143\x5f\147\x65\164\137\x73\164\x61\x74\165\163"); goto sAewohe3; IjbbosXi: $ext["\160\x72\x6f\x63\137\x6f\x70\x65\x6e"] = \function_exists("\x70\x72\x6f\143\x5f\x6f\x70\x65\156"); goto XjX5Xwbv; M25plcmI: return $this->toJson((int) $loaded, $loaded ? self::MESSAGE_DEPENDENCY_SUCCESS : self::MESSAGE_DEPENDENCY_FAIL, $ext); goto kmy7XFDo; sAewohe3: $ext["\143\150\x72\x6f\155\x65"] = (new HeadlessChrome())->getInstance(); goto g0G6nTUS; afVPJ3S0: $ext["\x65\x78\145\143"] = \function_exists("\145\170\145\x63"); goto bM07h26w; XjX5Xwbv: $ext["\160\x72\x6f\143\x5f\143\x6c\x6f\163\x65"] = \function_exists("\160\162\x6f\143\137\x63\x6c\157\163\x65"); goto evQT4v6S; kmy7XFDo: } protected function hideExtDialog(): string { InstanceCache::setItem("\x68\151\x64\145\55\x65\170\x74\55\144\x69\x61\x6c\157\147", true, 30 * 24 * 3600); return $this->toJson(1, self::MESSAGE_DEPENDENCY_SUCCESS); } protected function resetHosts(): string { goto mDTfFF23; bu_rOV2K: $updated = $this->config->save("\142\x79\x70\141\x73\x73\137\150\x6f\163\x74", $hosts); goto FlsgnJ0q; FlsgnJ0q: return $this->toJson(1, $updated ? self::MESSAGE_RESET_SUCCESS : self::MESSAGE_RESET_FAIL, $hosts); goto e56h2bqo; mDTfFF23: $hosts = $this->binConfig->getBypassedHosts(true); goto bu_rOV2K; e56h2bqo: } protected function saveLicense(): string { goto stcCbKxP; exyoiVXV: if (!$saved) { goto FDnLGdgz; } goto dWl8wrbG; FE50k3g1: return \json_encode(["\163\164\x61\x74\165\163" => "\146\x61\x69\x6c", "\x6d\145\x73\x73\141\x67\145" => self::MESSAGE_LICENSE_SAVE_FAIL], \JSON_UNESCAPED_UNICODE) ?: "\x7b\175"; goto ZYlckmSe; ZYlckmSe: hk0a3YUF: goto yezVJWgA; S01REaxC: $status = "\x66\x61\x69\x6c"; goto L9Eam0jG; L9Eam0jG: $message = self::MESSAGE_LICENSE_SAVE_FAIL; goto exyoiVXV; wMWtGc3T: $message = self::MESSAGE_LICENSE_SAVE_SUCCESS; goto VT1AbTTG; fGiACxJI: return \json_encode(["\x73\164\x61\x74\165\163" => $status, "\155\x65\163\x73\x61\x67\x65" => $message], \JSON_UNESCAPED_UNICODE) ?: "\x7b\x7d"; goto IpYvcozN; stcCbKxP: if (!(\trim($this->data["\x67\x64\160\154\x61\x79\x65\x72\x5f\154\x69\x63\x65\156\x73\x65"]) === '')) { goto hk0a3YUF; } goto FE50k3g1; dWl8wrbG: $status = "\x6f\x6b"; goto wMWtGc3T; VT1AbTTG: FDnLGdgz: goto fGiACxJI; yezVJWgA: $saved = $this->config->save("\x67\x64\160\154\141\x79\x65\x72\137\154\x69\143\145\156\163\x65", $this->data["\x67\x64\x70\154\141\x79\x65\x72\137\154\151\x63\145\156\x73\145"]); goto S01REaxC; IpYvcozN: } public function response(): string { return $this->defaultResponse($this, true); } }
+/* Deobfuscated with Pyxsoft Anti Malware - https://www.pyxsoft.com */
+
+declare(strict_types = 1) ;
+namespace GDPlayer\Ajax;
+use GDPlayer\Config\App;
+use GDPlayer\Model\TmpVideoSource;
+use GDPlayer\Model\Video;
+use GDPlayer\Model\VideoSource;
+use GDPlayer\Presentation\HTML;
+use GDPlayer\Service\Background;
+use GDPlayer\Service\HeadlessChrome;
+use GDPlayer\Service\InstanceCache;
+use Psr\Http\Message\ServerRequestInterface;
+final class SettingAjax extends\GDPlayer\Helper\AjaxHelper {
+    private const MESSAGE_BLACKLIST_FAIL = 'The blacklisted videos failed to deactivate';
+    private const MESSAGE_BLACKLIST_SUCCESS = 'The blacklisted videos have been successfully deactivated';
+    private const MESSAGE_CACHE_CLEAR_FAIL = 'The cache failed to clear';
+    private const MESSAGE_CACHE_CLEAR_SUCCESS = 'The cache has been cleared successfully';
+    private const MESSAGE_DEPENDENCY_FAIL = 'Some php functions and applications are not enabled/installed yet';
+    private const MESSAGE_DEPENDENCY_SUCCESS = 'Supported php functions and applications have been enabled/installed';
+    private const MESSAGE_LICENSE_SAVE_FAIL = 'GDPlayer license failed to save';
+    private const MESSAGE_LICENSE_SAVE_SUCCESS = 'GDPlayer license has been successfully saved';
+    private const MESSAGE_RESET_FAIL = 'The bypassed hosts failed to reset';
+    private const MESSAGE_RESET_SUCCESS = 'The bypassed hosts have been successfully reset';
+    private const MESSAGE_VAST_CREATE_FAIL = 'VAST ad file failed to generate';
+    private const MESSAGE_VAST_CREATE_SUCCESS = 'VAST ad file has been generated successfully';
+    private const MESSAGE_VAST_DELETE_FAIL = 'The VAST ad file failed to delete';
+    private const MESSAGE_VAST_DELETE_SUCCESS = 'The VAST ad file has been successfully deleted';
+    private const TRUNCATE_SOURCES = 'TRUNCATE `tb_videos_sources`;';
+    private const TRUNCATE_TMP = 'TRUNCATE `tmp_videos_sources`;';
+    private Background $background;
+    private TmpVideoSource $tmpVideos;
+    private string $uploadsDir = '';
+    private VideoSource $vSources;
+    private Video $videos;
+    public function __construct(protected ServerRequestInterface $request) {
+        parent::__construct($this->request);
+        $this->background = new Background();
+        $this->tmpVideos = new TmpVideoSource();
+        $this->videos = new Video();
+        $this->vSources = new VideoSource();
+        $this->uploadsDir = App::UPLOADS_PATH;
+    }
+    public function __debugInfo(): array {
+        return App::info();
+    }
+    protected function clearAllCache(): string {
+        return $this->toJson(1, self::MESSAGE_CACHE_CLEAR_SUCCESS, array('kill_background_process' => $this->background->stopDownload(), 'clear_tmp_video_sources' => $this->tmpVideos->rawQuery(self::TRUNCATE_TMP), 'clear_video_sources' => $this->vSources->rawQuery(self::TRUNCATE_SOURCES), 'clear_cache_files' => $this->deleteDir(), 'clear_cache_driver' => InstanceCache::clear()));
+    }
+    protected function clearLoadBalancer(): string {
+        if (!empty($this->data['id'])) {
+            return $this->toJson(1, self::MESSAGE_CACHE_CLEAR_SUCCESS, array('kill_background_process' => $this->background->stopDownload(), 'clear_video_sources' => $this->vSources->setCriteria('sid', $this->data['id'])->delete()));
+        }
+        return $this->toJson(0, self::MESSAGE_CACHE_CLEAR_FAIL, array());
+    }
+    protected function clearSettingsCache(): string {
+        return $this->toJson(1, self::MESSAGE_CACHE_CLEAR_SUCCESS, array('clear_settings' => $this->config->clearCache(), 'clear_tmp_files' => \deleteTmpDir()));
+    }
+    protected function clearVideosCache(): string {
+        return $this->toJson(1, self::MESSAGE_CACHE_CLEAR_SUCCESS, array('kill_background_process' => $this->background->stopDownload(), 'clear_tmp_video_sources' => $this->tmpVideos->rawQuery(self::TRUNCATE_TMP), 'clear_video_sources' => $this->vSources->rawQuery(self::TRUNCATE_SOURCES), 'clear_video_player' => InstanceCache::deleteItemsByTag('filesize'), 'clear_cache_files' => \deleteDir(App::CACHE_PATH . 'files')));
+    }
+    protected function clearVideosFiles(): string {
+        return $this->toJson(1, self::MESSAGE_CACHE_CLEAR_SUCCESS, array('kill_background_process' => $this->background->stopDownload(), 'clear_images_files' => \deleteDir(App::SUBTITLES_PATH . 'tmp'), 'clear_subtitles_files' => \deleteDir(App::IMAGES_PATH . 'tmp'), 'clear_cache_files' => \deleteDir(App::CACHE_PATH . 'files')));
+    }
+    protected function createCustomVast(): string {
+        if (empty($this->data['adFilename']) || empty($this->data['adClickThrough']) || empty($this->data['adMediaFile'])) {
+            return $this->toJson(0, self::MESSAGE_VAST_CREATE_FAIL);
+        }
+        $offset = \convertToDurationTimeFormat((int)$this->data['adSkipOffset']);
+        $duration = \convertToDurationTimeFormat((int)$this->data['adDuration']);
+        $content = HTML::getTemplate(App::TEMPLATES_PATH . 'widget/vast.twig', array('siteName' => $this->config->get('site_name') ?? 'GDPlayer', 'adClickThrough' => $this->data['adClickThrough'], 'adMediaFile' => $this->data['adMediaFile'], 'adTitle' => $this->data['adTitle'], 'adDuration' => $duration, 'adSkipOffset' => 'skipoffset="' . $offset . '"'));
+        $fileName = \pathinfo($this->data['adFilename'], \PATHINFO_FILENAME) . '.xml';
+        $vastXml = BASE_URL . 'uploads/' . $fileName;
+        \createDir($this->uploadsDir);
+        $vastFile = $this->uploadsDir . $fileName;
+        if (\file_exists($vastFile)) {
+            \unlink($vastFile);
+        }
+        $created = \createFile($vastFile, $content);
+        if (!$created) {
+            return $this->toJson(0, self::MESSAGE_VAST_CREATE_FAIL);
+        }
+        $vastList = \customJsonDecode($this->config->get('custom_vast') ?? '[]');
+        $vastList[] = $fileName;
+        $this->config->save('custom_vast', \json_encode($vastList) ?: '[]');
+        return $this->toJson(1, self::MESSAGE_VAST_CREATE_SUCCESS, $vastXml);
+    }
+    protected function deleteCustomVast(): string {
+        if (empty($this->data['file_name'])) {
+            return $this->toJson(0, self::MESSAGE_VAST_DELETE_FAIL);
+        }
+        $deleted = false;
+        $fileName = \basename($this->data['file_name']);
+        $vastFile = $this->uploadsDir . $fileName;
+        if (\file_exists($vastFile)) {
+            $deleted = \unlink($vastFile);
+        }
+        $updated = false;
+        if ($deleted) {
+            $vastList = \array_filter(\customJsonDecode($this->config->get('custom_vast') ?? '[]'), fn($vast) => !\str_contains($vast, $fileName));
+            $updated = $this->config->save('custom_vast', \json_encode($vastList)) ? true : false;
+        }
+        return $this->toJson((int)$updated, $updated ? self::MESSAGE_VAST_DELETE_SUCCESS : self::MESSAGE_VAST_DELETE_FAIL);
+    }
+    protected function deleteDir(): bool {
+        $deleted = array(\deleteTmpDir());
+        $deleted[] = \deleteDir(App::CACHE_PATH);
+        $deleted[] = \deleteDir(App::UPLOADS_PATH . 'images/tmp');
+        $deleted[] = \deleteDir(App::UPLOADS_PATH . 'subtitles/tmp');
+        return \in_array(true, $deleted, true);
+    }
+    protected function disableBlacklistedVideos(): string {
+        $data = $this->config->get('word_blacklisted');
+        if (!\is_string($data) || empty($data)) {
+            return $this->toJson(1, self::MESSAGE_BLACKLIST_SUCCESS);
+        }
+        $list = \array_values(\array_unique(\array_filter(\explode('
+', \str_replace('
+', '
+', \strtolower($data))))));
+        $updated = false;
+        $multiCriteria = array();
+        foreach($list as $i => $row) {
+            if ($i > 0) {
+                $multiCriteria[] = array('title', "{$row}%", 'LIKE', 'OR');
+            } else {
+                $multiCriteria[] = array('title', "{$row}%", 'LIKE');
+            }
+        }
+        $updated = $this->videos->setMultiCriteria($multiCriteria)->update(array('dmca' => 1, 'status' => 1));
+        $list = $this->videos->setMultiCriteria($multiCriteria)->get('host,host_id');
+        foreach($list as $row) {
+            $this->vSources->setMultiCriteria(array(array('host', $row['host']), array('host_id', $row['host_id'], '=', 'AND')))->delete();
+        }
+        return $this->toJson((int)$updated, $updated ? self::MESSAGE_BLACKLIST_SUCCESS : self::MESSAGE_BLACKLIST_FAIL);
+    }
+    protected function getDependencies(): string {
+        $ext['ioncube'] = \extension_loaded('ionCube Loader');
+        $ext['symlink'] = \function_exists('symlink');
+        $ext['popen'] = \function_exists('popen');
+        $ext['pclose'] = \function_exists('pclose');
+        $ext['exec'] = \function_exists('exec');
+        $ext['shell_exec'] = \function_exists('shell_exec');
+        $ext['putenv'] = \function_exists('putenv');
+        $ext['proc_open'] = \function_exists('proc_open');
+        $ext['proc_close'] = \function_exists('proc_close');
+        $ext['proc_get_status'] = \function_exists('proc_get_status');
+        $ext['chrome'] = (new HeadlessChrome())->getInstance();
+        $loaded = \in_array(false, \array_values($ext), true) ? false : true;
+        return $this->toJson((int)$loaded, $loaded ? self::MESSAGE_DEPENDENCY_SUCCESS : self::MESSAGE_DEPENDENCY_FAIL, $ext);
+    }
+    protected function hideExtDialog(): string {
+        InstanceCache::setItem('hide-ext-dialog', true, 2592000);
+        return $this->toJson(1, self::MESSAGE_DEPENDENCY_SUCCESS);
+    }
+    protected function resetHosts(): string {
+        $hosts = $this->binConfig->getBypassedHosts(true);
+        $updated = $this->config->save('bypass_host', $hosts);
+        return $this->toJson(1, $updated ? self::MESSAGE_RESET_SUCCESS : self::MESSAGE_RESET_FAIL, $hosts);
+    }
+    protected function saveLicense(): string {
+        if (\trim($this->data['gdplayer_license']) === '') {
+            return \json_encode(array('status' => 'fail', 'message' => self::MESSAGE_LICENSE_SAVE_FAIL), \JSON_UNESCAPED_UNICODE) ?: '{}';
+        }
+        $saved = $this->config->save('gdplayer_license', $this->data['gdplayer_license']);
+        $status = 'fail';
+        $message = self::MESSAGE_LICENSE_SAVE_FAIL;
+        if ($saved) {
+            $status = 'ok';
+            $message = self::MESSAGE_LICENSE_SAVE_SUCCESS;
+        }
+        return \json_encode(array('status' => $status, 'message' => $message), \JSON_UNESCAPED_UNICODE) ?: '{}';
+    }
+    public function response(): string {
+        return $this->defaultResponse($this, true);
+    }
+}
