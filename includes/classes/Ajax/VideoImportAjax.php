@@ -1,14 +1,255 @@
 <?php
-/*   __________________________________________________
-    |  Obfuscated by YAK Pro - Php Obfuscator  2.0.17  |
-    |              on 2026-08-02 11:48:13              |
-    |    GitHub: https://github.com/pk-fr/yakpro-po    |
-    |__________________________________________________|
-*/
-/*
- * Project: GDPlayer
- * Version: 4.8.2
- * Author: GDPlayer Developer (https://t.me/gdplayerto)
- * Copyright 2020 - 2026 https://github.com/gdplayerto
-*/
- declare (strict_types=1); namespace GDPlayer\Ajax; use GDPlayer\Config\App; use GDPlayer\Core\Hosting; use GDPlayer\Helper\MiscHelper; use GDPlayer\Logging\Logger; use GDPlayer\Model\Subtitle; use GDPlayer\Model\Video; use GDPlayer\Model\VideoAlternative; use Psr\Http\Message\ServerRequestInterface; final class VideoImportAjax extends \GDPlayer\Helper\AjaxHelper { private const BATCH_FLUSH_SIZE = 250; private const MESSAGE_VIDEO_IMPORT_FAIL = "\x4e\145\x77\40\166\151\x64\145\x6f\40\x6c\151\163\164\x20\x66\x61\x69\x6c\145\144\40\164\x6f\x20\x69\x6d\160\x6f\162\164"; private const MESSAGE_VIDEO_IMPORT_SUCCESS = "\124\x68\145\40\156\145\167\40\x76\151\x64\145\x6f\x20\x6c\151\163\x74\x20\150\141\163\40\142\145\x65\x6e\40\163\165\143\x63\145\163\x73\146\x75\154\154\171\40\151\x6d\x70\x6f\x72\164\x65\x64"; private Hosting $hosting; private Subtitle $sub; private VideoAlternative $vAlt; private Video $videos; public function __construct(protected ServerRequestInterface $request) { goto hsI641Al; io8pCyxP: $this->videos = new Video(); goto bkoLmyHZ; X9ZzVKSg: $this->sub = new Subtitle(); goto io8pCyxP; jMKEJO_Z: $this->hosting = new Hosting(); goto X9ZzVKSg; bkoLmyHZ: $this->vAlt = new VideoAlternative(); goto z7uYUYfj; hsI641Al: parent::__construct($this->request); goto jMKEJO_Z; z7uYUYfj: } public function __debugInfo(): array { return App::info(); } private static function csvExtractSubtitles(array $row = [], array $subtitleUrlIndexes = [], array $subtitleLabelIndexes = []): array { goto iMqDZsNH; rq71GRUi: v5rz2Ll9: goto F9veB68r; FcogVV4j: foreach ($subtitleUrlIndexes as $index => $urlIndex) { goto RcSLSraA; r4QHyZe9: $subtitles[$index]["\x75\x72\154"] = $row[$urlIndex]; goto YCLBjNbq; RcSLSraA: if (empty($row[$index])) { goto SEcEXDjb; } goto r4QHyZe9; vRmBQsXi: Dd9faSa_: goto xUATR4xa; YCLBjNbq: SEcEXDjb: goto vRmBQsXi; xUATR4xa: } goto Wl5M3q_M; FgHtFTEl: foreach ($subtitleLabelIndexes as $index => $labelIndex) { goto xZs3p0Sz; VRZqIMcS: RIMDvb5G: goto DfbPOmoh; jY41CLSK: $subtitles[$index]["\154\141\x62\145\x6c"] = !empty($row[$labelIndex]) ? $row[$labelIndex] : "\125\156\153\156\157\167\156\x20\103\x43"; goto hbZNuax_; hbZNuax_: LlpuBEEP: goto VRZqIMcS; xZs3p0Sz: if (empty($subtitles[$index]["\x75\x72\154"])) { goto LlpuBEEP; } goto jY41CLSK; DfbPOmoh: } goto rq71GRUi; iMqDZsNH: $subtitles = []; goto FcogVV4j; Wl5M3q_M: Xh7w7Bhs: goto FgHtFTEl; F9veB68r: return \array_values(\array_filter($subtitles, fn($v) => !empty($v["\165\x72\154"]))); goto ugZuSCXl; ugZuSCXl: } private static function csvExtractVideos(array $row = [], array $videosUrlIndexes = []): array { goto dQjjZ0pH; dQjjZ0pH: $videos = []; goto HaenJERX; HaenJERX: foreach ($videosUrlIndexes as $index => $videoIndex) { goto uK7j4dGu; Ds8V7cIL: bpIGQF2D: goto Jlevbp1j; uK7j4dGu: if (empty($row[$index])) { goto gkOj_2Ch; } goto DcTQqgCJ; SUNAXTmr: gkOj_2Ch: goto Ds8V7cIL; DcTQqgCJ: $videos[$index] = $row[$videoIndex]; goto SUNAXTmr; Jlevbp1j: } goto l24gnn0Q; l24gnn0Q: IdF2bMC9: goto VCYyqerX; VCYyqerX: return \array_values(\array_filter($videos)); goto xmqGa90D; xmqGa90D: } private static function csvExtractor(string $filename = ''): \Generator { goto FO9bDBGp; vD064gjK: return; goto UAL4wKiO; suzN0EjV: \stream_set_read_buffer($fp, 0); goto rG5pE2cg; uL8jNb0n: return; goto qxFU9Kb7; r2nqT33Q: return; goto upmaVDA8; XBCaYOiC: $cHeaders = \count($headers); goto mScYCyo6; CCdaCSH_: $subtitles = self::csvExtractSubtitles($row, $subtitleUrlIndexes, $subtitleLabelIndexes); goto xvFrZYeq; SJVaEG0M: goto CTzqMUsr; goto yXa0k_Lr; zuMm8265: foreach ($headers as $index => $value) { goto k5CeiuKE; nbIMIQmj: X6yT5DaN: goto VUtrWPx0; aUwbaLes: Ly96sdH3: goto KeXTawsK; UtSNlr4J: goto ihodeB40; goto vt9txetW; wW26kNNh: if ($value === "\163\x75\142\x74\x69\164\154\x65\x5f\x6c\141\142\x65\x6c") { goto UeY6GNgg; } goto J0Bkc8My; PbxAcMmX: goto ihodeB40; goto aUwbaLes; NuaJKMHG: NQhTglHf: goto x40kE_XA; k5CeiuKE: if ($value === "\x76\151\144\145\x6f\x5f\x75\x72\x6c") { goto NQhTglHf; } goto wW26kNNh; PZl8gBnG: ihodeB40: goto nbIMIQmj; lb2z3QS4: $subtitleLabelIndexes[] = (int) $index; goto PbxAcMmX; x40kE_XA: $videosUrlIndexes[] = (int) $index; goto UtSNlr4J; fxLdaYiC: goto ihodeB40; goto NuaJKMHG; KeXTawsK: $subtitleUrlIndexes[] = (int) $index; goto PZl8gBnG; vt9txetW: UeY6GNgg: goto lb2z3QS4; J0Bkc8My: if ($value === "\x73\x75\142\164\151\x74\x6c\145\x5f\x75\162\x6c") { goto Ly96sdH3; } goto fxLdaYiC; VUtrWPx0: } goto GX_7PyL3; rG5pE2cg: \stream_set_chunk_size($fp, SMALL_BUFFER_SIZE); goto ts0cDCJI; H7cs9PD7: $videos = self::csvExtractVideos($row, $videosUrlIndexes); goto CCdaCSH_; egPmckpY: $row = \array_pad($row, $cHeaders, ''); goto RdfJhtYM; obPnzZO5: if (!empty($videosUrlIndexes)) { goto sQVR0PhN; } goto mZ4RG7UF; C89mzeIT: if (!(($row = \fgetcsv($fp)) !== false)) { goto vrNkBZO2; } goto H7cs9PD7; GX_7PyL3: mt4tzJlL: goto obPnzZO5; j_LpOFd_: \fclose($fp); goto bnM5ySvd; yXa0k_Lr: vrNkBZO2: goto j_LpOFd_; yFf61vMR: ttOJ2264: goto SJVaEG0M; mZ4RG7UF: \fclose($fp); goto vD064gjK; i6aGcht5: $subtitleUrlIndexes = []; goto MiZTXBNq; RdfJhtYM: bqjoU6ny: goto Qfo4h5yy; Y2qS25BQ: yield $assoc; goto yFf61vMR; jillx9fc: $assoc["\x76\x69\144\x65\157\163"] = $videos; goto Uf2xUJg0; Qfo4h5yy: $assoc = \array_combine($headers, $row); goto k1sqFOs6; v1IDhlcL: \stream_set_blocking($fp, false); goto suzN0EjV; xvFrZYeq: if (!(\count($row) < $cHeaders)) { goto bqjoU6ny; } goto egPmckpY; coZRq4mV: $subtitleLabelIndexes = []; goto i6aGcht5; UAL4wKiO: sQVR0PhN: goto XBCaYOiC; JVnAOsFT: unset($assoc["\x76\x69\144\145\x6f\137\x75\162\x6c"], $assoc["\163\x75\x62\164\151\164\154\145\137\x6c\x61\x62\145\x6c"], $assoc["\163\x75\142\164\151\164\154\x65\x5f\165\x72\154"]); goto jillx9fc; FO9bDBGp: $fp = @\fopen($filename, "\162"); goto reSIGzGw; CakvTq_H: \fclose($fp); goto r2nqT33Q; upmaVDA8: jgBnRck3: goto o5V5L5fW; qxFU9Kb7: wnlNzs84: goto v1IDhlcL; reSIGzGw: if ($fp) { goto wnlNzs84; } goto uL8jNb0n; vCkn22UY: if ($headers) { goto jgBnRck3; } goto CakvTq_H; MiZTXBNq: $videosUrlIndexes = []; goto zuMm8265; o5V5L5fW: $headers = \array_map(fn($v) => (string) ($v ?? ''), $headers); goto coZRq4mV; Uf2xUJg0: $assoc["\x73\165\x62\164\151\x74\x6c\x65\x73"] = $subtitles; goto Y2qS25BQ; ts0cDCJI: $headers = \fgetcsv($fp); goto vCkn22UY; mScYCyo6: CTzqMUsr: goto C89mzeIT; k1sqFOs6: if (empty($videos)) { goto ttOJ2264; } goto JVnAOsFT; bnM5ySvd: } private function importAlternativeVideos(int $vid = 0, array $videoUrls = []): int { goto dZnL0LUi; Bu9e8ClB: kjSTkoTD: goto wFzdqqrv; xeKUvV69: YPBhoeWn: goto Hj1QkjCr; wFzdqqrv: return $result; goto WSxv75Q1; BNmu3uId: return 0; goto xeKUvV69; g6Je6BfU: foreach ($videoUrls as $i => $url) { goto J9_2NbO3; vEGy01MJ: StDl0G0Z: goto nHUj3KG_; xNTyc0oJ: WvEDPD0N: goto vEGy01MJ; DzDi1l47: if (!$saved) { goto WvEDPD0N; } goto UXfZVVB3; J9_2NbO3: $this->hosting->setURL($url); goto NtwMU61U; NtwMU61U: $saved = $this->vAlt->insert(["\150\x6f\163\164" => $this->hosting->getHost(), "\150\x6f\x73\164\x5f\151\x64" => $this->hosting->getID(), "\166\151\144" => $vid, "\157\162\144\145\162" => $i]); goto DzDi1l47; UXfZVVB3: $result++; goto xNTyc0oJ; nHUj3KG_: } goto Bu9e8ClB; dZnL0LUi: if (!(empty($vid) || empty($videoUrls))) { goto YPBhoeWn; } goto BNmu3uId; Hj1QkjCr: $result = 0; goto g6Je6BfU; WSxv75Q1: } private function importProcess(string $file = ''): array { goto oqglvT6B; dD0hidQM: $batchTempFile = @\tempnam(\sys_get_temp_dir(), "\147\x64\x70\x5f\151\155\160\157\162\164\x5f"); goto m82otTQ9; oZeeIePn: goto N3AUx04u; goto EGmp_qAN; bd04Qau7: $result[] = $decoded; goto DrD6kE9K; K6F4pZml: if (!\file_exists((string) $batchTempFile)) { goto uYTGjFMh; } goto sic1ZBMW; j2h_Kenh: return []; goto MIq7JMbQ; JVUPaHl8: $time = \time(); goto bPSxIdmQ; UW2DXRtu: JDrqPfI1: goto K6F4pZml; k9XNmiGe: if (!($batchFp !== false)) { goto eA84S6Wp; } goto Gk7kYSxL; EgldIJBz: $result = []; goto ZeNU3fLn; EGmp_qAN: ay9uA7eO: goto LNVRjBKk; cdwtxk08: if (!\is_array($decoded)) { goto Gk_mbz4M; } goto bd04Qau7; fQ9zTOs8: $readFp = @\fopen((string) $batchTempFile, "\162"); goto DNH6QCsg; MlG4EiEh: return $result; goto fXFn8x0E; LNVRjBKk: \fclose($readFp); goto UW2DXRtu; h1nh7sMD: \ignore_user_abort(true); goto vNHDozzD; ZeNU3fLn: \gc_collect_cycles(); goto fQ9zTOs8; W13M_Opw: uYTGjFMh: goto GDImqh2V; I3U6KTGg: N3AUx04u: goto L34QDpvU; fAANGOlX: vPYMXuv1: goto oZeeIePn; MIq7JMbQ: OoHHW_NG: goto h1nh7sMD; bqW0kEfP: foreach (self::csvExtractor($file) as $row) { goto yXPVyvvq; b7Z8LXvq: $result = []; goto awajGdLX; UuEzk6u4: $data["\x68\157\x73\x74"] = $this->hosting->getHost(); goto IWbNroqC; eo2PdvP5: $embedUrl = "{$mainSiteUrl}\x65\57{$data["\x73\x6c\165\x67"]}"; goto GniNM1MN; FNN_QVYs: $vid = $this->videos->insert(["\x74\x69\x74\154\x65" => $data["\164\x69\164\154\145"], "\x68\x6f\163\x74" => $data["\150\x6f\163\x74"], "\x68\x6f\x73\x74\x5f\x69\x64" => $data["\x68\x6f\x73\164\137\x69\x64"], "\165\151\144" => $this->currentUser["\151\x64"] ?? "\x30", "\143\162\x65\141\164\145\144" => $time, "\x75\x70\x64\x61\x74\x65\x64" => $time, "\x70\157\163\164\145\162" => $data["\x70\x6f\x73\x74\x65\x72"], "\163\x74\x61\x74\165\x73" => 0, "\166\x69\145\x77\x73" => 0, "\144\155\143\x61" => 0, "\x73\x6c\x75\x67" => $data["\x73\x6c\165\147"]]); goto qCzmNFGp; bBtbsN_P: $result[] = ["\164\x69\164\x6c\145" => $data["\x74\x69\x74\x6c\x65"], "\150\157\163\x74" => $data["\x68\157\x73\x74"], "\150\141\x73\x5f\x61\154\x74" => $this->importAlternativeVideos((int) $vid, $row["\166\x69\144\145\157\x73"]) > 0, "\x68\141\x73\137\x73\165\x62" => $this->importSubtitles((int) $vid, $row["\x73\x75\x62\164\151\164\154\145\x73"]) + $jsonSubs > 0, "\x6c\151\x6e\x6b" => $mainVideoUrl, "\x69\144" => $vid, "\143\162\145\x61\164\x65\144" => $time, "\x73\164\141\164\x75\163" => 0, "\141\143\x74\x69\157\x6e\x73" => ["\145\155\x62\x65\x64" => $embedUrl, "\x64\157\x77\x6e\x6c\157\141\144" => "{$mainSiteUrl}\144\57{$data["\x73\x6c\165\147"]}", "\x65\155\x62\x65\144\x5f\143\157\x64\145" => \htmlentities(\createIframe($embedUrl, $data["\164\151\164\x6c\145"]))]]; goto q52nSj_9; aFE_3egy: ukD9PCEl: goto WKc1XRx4; yXPVyvvq: $data = []; goto lCakyZPr; rYa4gpJa: $data["\160\x6f\x73\164\x65\162"] = $row["\160\x6f\163\x74\145\x72"] ?? ''; goto O2RY_xpJ; WGUemdAf: $data["\163\154\165\x67"] = \createSlug(5, \slugify($row["\163\154\165\147"])); goto FNN_QVYs; n7dFliMt: Y6IyuQuD: goto aFE_3egy; l2dqwgKC: unset($row["\166\151\144\x65\157\x73"][0]); goto KC51tO72; CEJDVhLp: v_KL0ZpW: goto n7dFliMt; O2RY_xpJ: $data["\x74\x69\164\x6c\145"] = $row["\164\151\x74\x6c\145"] ?? ''; goto WGUemdAf; qCzmNFGp: if (!$vid) { goto Y6IyuQuD; } goto eo2PdvP5; GniNM1MN: $jsonSubs = $this->importSubtitleJson((int) $vid, $row["\x73\165\142\164\151\164\154\145\137\152\x73\x6f\156"] ?? ''); goto bBtbsN_P; uAf0iG0f: IMSz_SIZ: goto b7Z8LXvq; c_T2Hurz: foreach ($result as $batchItem) { \fwrite($batchFp, \json_encode($batchItem, \JSON_UNESCAPED_UNICODE) . "\12"); PdisXOx8: } goto uAf0iG0f; qdhof5bv: \gc_collect_cycles(); goto CEJDVhLp; b7a45NFJ: if (!($batchFp !== false && $batchCounter >= self::BATCH_FLUSH_SIZE)) { goto v_KL0ZpW; } goto c_T2Hurz; IWbNroqC: $data["\x68\157\x73\164\137\x69\x64"] = $this->hosting->getID(); goto rYa4gpJa; q52nSj_9: $batchCounter++; goto b7a45NFJ; lCakyZPr: $mainVideoUrl = $row["\x76\x69\x64\x65\157\x73"][0]; goto l2dqwgKC; KC51tO72: $this->hosting->setURL($mainVideoUrl); goto UuEzk6u4; awajGdLX: $batchCounter = 0; goto qdhof5bv; WKc1XRx4: } goto CrUd1e1f; DrD6kE9K: Gk_mbz4M: goto fAANGOlX; iri_ZpRM: if (!($batchLine !== '')) { goto vPYMXuv1; } goto fwNpQirX; YhREMbZP: x_uNQa0f: goto PbOekBRa; L34QDpvU: if (!(($batchLine = \fgets($readFp)) !== false)) { goto ay9uA7eO; } goto lsm4Nx1_; DSDUmF9B: $batchCounter = 0; goto bqW0kEfP; m82otTQ9: $batchFp = $batchTempFile !== false ? @\fopen($batchTempFile, "\x77") : false; goto DSDUmF9B; sic1ZBMW: @\unlink((string) $batchTempFile); goto W13M_Opw; GDImqh2V: eA84S6Wp: goto MlG4EiEh; DNH6QCsg: if (!($readFp !== false)) { goto JDrqPfI1; } goto I3U6KTGg; lsm4Nx1_: $batchLine = \trim($batchLine); goto iri_ZpRM; vNHDozzD: \ini_set("\155\141\x78\x5f\x65\170\145\x63\165\x74\x69\x6f\x6e\x5f\x74\x69\x6d\145", 0); goto HY92yJYb; v1COxfuc: $result = []; goto JVUPaHl8; fwNpQirX: $decoded = \json_decode($batchLine, true); goto cdwtxk08; Gk7kYSxL: foreach ($result as $batchItem) { \fwrite($batchFp, \json_encode($batchItem, \JSON_UNESCAPED_UNICODE) . "\xa"); lmrtcnf3: } goto YhREMbZP; PbOekBRa: \fclose($batchFp); goto EgldIJBz; bPSxIdmQ: $mainSiteUrl = $this->config->get("\155\141\x69\156\137\163\151\164\145") ?? BASE_URL; goto dD0hidQM; CrUd1e1f: V0_2z5jt: goto k9XNmiGe; oqglvT6B: if (!(empty($file) || !\file_exists($file) || !\is_readable($file))) { goto OoHHW_NG; } goto j2h_Kenh; HY92yJYb: \set_time_limit(0); goto v1COxfuc; fXFn8x0E: } private function importSubtitleJson(int $vid = 0, string $url = ''): int { goto NhzP0mEE; JdxYhvCe: $response = \curl_exec($ch); goto hkKKwQAS; PfzVk_kg: return 0; goto i2pZHu0J; NhzP0mEE: if (!(empty($vid) || empty($url))) { goto Pfr_O_rG; } goto PfzVk_kg; i2pZHu0J: Pfr_O_rG: goto j894fkeN; j894fkeN: $result = 0; goto Cabhy8it; BuNRRPbo: return $result; goto jqcCVSw1; hkKKwQAS: $status = \curl_getinfo($ch, \CURLINFO_RESPONSE_CODE); goto LcDINE7w; LcDINE7w: $err = \curl_error($ch); goto biCFVVww; Po_FO0__: $subtitles = \customJsonDecode($response); goto rRnOyc0j; Zh20NiTg: if ($status >= 200 && $status < 400) { goto vL8e7CCA; } goto fFKQacYp; r5ShjRW1: vL8e7CCA: goto Po_FO0__; Cabhy8it: $ch = MiscHelper::getCurlDefaultConfig(\curl_init()); goto iXkL5SJ1; tSpKlPI1: v7EzbXex: goto BuNRRPbo; biCFVVww: unset($ch); goto Zh20NiTg; fFKQacYp: Logger::log($err, ["\x69\x64" => $vid, "\165\x72\x6c" => $url, "\x68\164\x74\160\x5f\x63\x6f\144\x65" => $status]); goto W98tmf6B; bE_TXJgw: \curl_setopt($ch, \CURLOPT_USERAGENT, USER_AGENT); goto JdxYhvCe; W98tmf6B: goto v7EzbXex; goto r5ShjRW1; atr0BD6W: foreach ($subtitles as $i => $sub) { goto RBlEFtA9; lbzIZnkk: yqt2F1do: goto uervyDFn; RBlEFtA9: $subSaved = $this->sub->insert(["\154\141\x6e\147\165\x61\147\x65" => $sub["\x6c\x61\142\145\x6c"], "\x6c\x69\x6e\x6b" => $sub["\x66\x69\154\145"], "\166\x69\144" => $vid, "\x63\162\x65\x61\x74\x65\x64" => $time, "\x75\160\x64\141\x74\x65\x64" => $time, "\x75\x69\144" => $this->currentUser["\151\x64"] ?? "\60", "\157\162\144\x65\x72" => $i]); goto eJlsbXdo; ZOSMbD09: $result++; goto xryIbfMN; xryIbfMN: KDBLG3ug: goto lbzIZnkk; eJlsbXdo: if (!$subSaved) { goto KDBLG3ug; } goto ZOSMbD09; uervyDFn: } goto PPWQyKWd; PPWQyKWd: UddJ9OEk: goto tSpKlPI1; iXkL5SJ1: \curl_setopt($ch, \CURLOPT_URL, $url); goto ArI4YG5_; rRnOyc0j: $time = \time(); goto atr0BD6W; ArI4YG5_: \curl_setopt($ch, \CURLOPT_CUSTOMREQUEST, "\107\105\124"); goto bE_TXJgw; jqcCVSw1: } private function importSubtitles(int $vid = 0, array $subtitles = []): int { goto hY3ks1p6; xUrlXJF_: I24EZ0u8: goto rt6YQpZZ; MEebrfCa: return 0; goto xUrlXJF_; V6bXWNgK: return $result; goto Z9uHxFu1; q6XSrLPs: $time = \time(); goto cTHuqQV3; cTHuqQV3: foreach ($subtitles as $i => $sub) { goto LeuRp86k; HFAkjHih: ueSu61BI: goto kIGkQez5; LeuRp86k: $subSaved = $this->sub->insert(["\x6c\x61\156\147\x75\x61\147\x65" => $sub["\x6c\x61\x62\145\x6c"], "\154\x69\156\x6b" => $sub["\165\162\154"], "\166\x69\x64" => $vid, "\x63\162\145\x61\x74\x65\144" => $time, "\x75\x70\x64\x61\164\145\144" => $time, "\165\151\144" => $this->currentUser["\151\144"] ?? "\60", "\157\162\x64\145\x72" => $i]); goto QESi2u5z; QESi2u5z: if (!$subSaved) { goto Lpu5x1Dg; } goto GOU1sNkX; I8xtnbtY: Lpu5x1Dg: goto HFAkjHih; GOU1sNkX: $result++; goto I8xtnbtY; kIGkQez5: } goto Cx5EuPQ0; hY3ks1p6: if (!(empty($vid) || empty($subtitles))) { goto I24EZ0u8; } goto MEebrfCa; rt6YQpZZ: $result = 0; goto q6XSrLPs; Cx5EuPQ0: r8GKtiRr: goto V6bXWNgK; Z9uHxFu1: } protected function importVideos(): string { goto EvY70NLV; FW92Tv_e: $newFilename = \sprintf("\x25\144\x2d\x25\163\55\x25\x73", $this->currentUser["\x69\144"] ?? "\x30", \randomString(6), \basename($file["\156\x61\155\145"])); goto bvnu5pYx; kayy0RkT: cw5DoahS: goto vKsDCwVj; ZMR5lKuu: $importDir = App::UPLOADS_PATH . "\151\155\x70\157\x72\x74\57"; goto LRxPxLz2; bvnu5pYx: $newFile = $importDir . $newFilename; goto Ne6RAP2J; uJ4IhtPY: if (!\file_exists($newFile)) { goto rIA2YKCR; } goto d88jYVMf; rkHwdIUZ: rIA2YKCR: goto l1iuOzdL; oxgrJRRs: N0uWp81g: goto Q3ESxhx1; Ne6RAP2J: $uploaded = \move_uploaded_file($file["\164\155\160\x5f\156\x61\x6d\145"], $newFile); goto V4ude7gP; W0JDVxhb: if (!($file["\x65\162\x72\157\x72"] === 0 && \str_contains($file["\164\171\x70\145"], "\x63\x73\x76") && $file["\x73\151\x7a\145"] < $maxFilesize)) { goto Q9xywhW1; } goto ZMR5lKuu; vKsDCwVj: bBwkMenr: goto uJ4IhtPY; EvY70NLV: $result = $this->toJson(0, self::MESSAGE_VIDEO_IMPORT_FAIL); goto pvn36tP8; ddW3xw8Y: $list = $this->importProcess($newFile); goto XZanhSlr; XZanhSlr: if (!empty($list)) { goto N0uWp81g; } goto ikFEOxr8; LRxPxLz2: \createDir($importDir); goto FW92Tv_e; NVDNjjDX: WpbNypd2: goto p4XhfENf; UuSKHy0H: $file = $this->files["\151\x6d\160\157\x72\x74\126\x69\144\145\157\163"]; goto W0JDVxhb; itLcJQxi: goto cw5DoahS; goto oxgrJRRs; gsW4V3nk: return $result; goto HeJDlAkv; V4ude7gP: if (!$uploaded) { goto bBwkMenr; } goto ddW3xw8Y; p4XhfENf: $configMaxSize = (int) $this->config->get("\151\155\x70\x6f\x72\x74\137\x66\151\x6c\145\163\x69\172\x65"); goto x9I0P_1M; Q3ESxhx1: $result = $this->toJson(1, self::MESSAGE_VIDEO_IMPORT_SUCCESS, $list); goto kayy0RkT; l1iuOzdL: Q9xywhW1: goto gsW4V3nk; d88jYVMf: \unlink($newFile); goto rkHwdIUZ; ikFEOxr8: $result = $this->toJson(0, self::MESSAGE_VIDEO_IMPORT_FAIL, $list); goto itLcJQxi; x9I0P_1M: $maxFilesize = ($configMaxSize > 0 ? $configMaxSize : 1024) * App::KILOBYTES; goto UuSKHy0H; L6kMppmu: return $result; goto NVDNjjDX; pvn36tP8: if (!empty($this->files["\x69\x6d\x70\157\162\x74\x56\x69\x64\145\157\163"])) { goto WpbNypd2; } goto L6kMppmu; HeJDlAkv: } public function response(): string { return $this->defaultResponse($this); } }
+/* Deobfuscated with Pyxsoft Anti Malware - https://www.pyxsoft.com */
+
+declare(strict_types = 1) ;
+namespace GDPlayer\Ajax;
+use GDPlayer\Config\App;
+use GDPlayer\Core\Hosting;
+use GDPlayer\Helper\MiscHelper;
+use GDPlayer\Logging\Logger;
+use GDPlayer\Model\Subtitle;
+use GDPlayer\Model\Video;
+use GDPlayer\Model\VideoAlternative;
+use Psr\Http\Message\ServerRequestInterface;
+final class VideoImportAjax extends\GDPlayer\Helper\AjaxHelper {
+    private const BATCH_FLUSH_SIZE = 250;
+    private const MESSAGE_VIDEO_IMPORT_FAIL = 'New video list failed to import';
+    private const MESSAGE_VIDEO_IMPORT_SUCCESS = 'The new video list has been successfully imported';
+    private Hosting $hosting;
+    private Subtitle $sub;
+    private VideoAlternative $vAlt;
+    private Video $videos;
+    public function __construct(protected ServerRequestInterface $request) {
+        parent::__construct($this->request);
+        $this->hosting = new Hosting();
+        $this->sub = new Subtitle();
+        $this->videos = new Video();
+        $this->vAlt = new VideoAlternative();
+    }
+    public function __debugInfo(): array {
+        return App::info();
+    }
+    private static function csvExtractSubtitles(array $row = array(), array $subtitleUrlIndexes = array(), array $subtitleLabelIndexes = array()): array {
+        $subtitles = array();
+        foreach($subtitleUrlIndexes as $index => $urlIndex) {
+            if (!empty($row[$index])) {
+                $subtitles[$index]['url'] = $row[$urlIndex];
+            }
+        }
+        foreach($subtitleLabelIndexes as $index => $labelIndex) {
+            if (!empty($subtitles[$index]['url'])) {
+                $subtitles[$index]['label'] = !empty($row[$labelIndex]) ? $row[$labelIndex] : 'Unknown CC';
+            }
+        }
+        return \array_values(\array_filter($subtitles, fn($v) => !empty($v['url'])));
+    }
+    private static function csvExtractVideos(array $row = array(), array $videosUrlIndexes = array()): array {
+        $videos = array();
+        foreach($videosUrlIndexes as $index => $videoIndex) {
+            if (!empty($row[$index])) {
+                $videos[$index] = $row[$videoIndex];
+            }
+        }
+        return \array_values(\array_filter($videos));
+    }
+    private static function csvExtractor(string $filename = ''): \Generator {
+        $fp = @\fopen($filename, 'r');
+        if (!$fp) {
+            return;
+        }
+        \stream_set_blocking($fp, false);
+        \stream_set_read_buffer($fp, 0);
+        \stream_set_chunk_size($fp, SMALL_BUFFER_SIZE);
+        $headers = \fgetcsv($fp);
+        if (!$headers) {
+            \fclose($fp);
+            return;
+        }
+        $headers = \array_map(fn($v) => (string)($v ?? ''), $headers);
+        $subtitleLabelIndexes = array();
+        $subtitleUrlIndexes = array();
+        $videosUrlIndexes = array();
+        foreach($headers as $index => $value) {
+            if ($value === 'video_url') {
+                $videosUrlIndexes[] = (int)$index;
+            } elseif($value === 'subtitle_label') {
+                $subtitleLabelIndexes[] = (int)$index;
+            } elseif($value === 'subtitle_url') {
+                $subtitleUrlIndexes[] = (int)$index;
+            }
+        }
+        if (empty($videosUrlIndexes)) {
+            \fclose($fp);
+            return;
+        }
+        $cHeaders = \count($headers);
+        while(($row = \fgetcsv($fp)) !== false) {
+            $videos = self::csvExtractVideos($row, $videosUrlIndexes);
+            $subtitles = self::csvExtractSubtitles($row, $subtitleUrlIndexes, $subtitleLabelIndexes);
+            if (\count($row) < $cHeaders) {
+                $row = \array_pad($row, $cHeaders, '');
+            }
+            $assoc = \array_combine($headers, $row);
+            if (!empty($videos)) {
+                unset($assoc['video_url'], $assoc['subtitle_label'], $assoc['subtitle_url']);
+                $assoc['videos'] = $videos;
+                $assoc['subtitles'] = $subtitles;
+                yield $assoc;
+            }
+        }
+        \fclose($fp);
+    }
+    private function importAlternativeVideos(int $vid = 0, array $videoUrls = array()): int {
+        if (empty($vid) || empty($videoUrls)) {
+            return 0;
+        }
+        $result = 0;
+        foreach($videoUrls as $i => $url) {
+            $this->hosting->setURL($url);
+            $saved = $this->vAlt->insert(array('host' => $this->hosting->getHost(), 'host_id' => $this->hosting->getID(), 'vid' => $vid, 'order' => $i));
+            if ($saved) {
+                $result++;
+            }
+        }
+        return $result;
+    }
+    private function importProcess(string $file = ''): array {
+        if (empty($file) || !\file_exists($file) || !\is_readable($file)) {
+            return array();
+        }
+        \ignore_user_abort(true);
+        \ini_set('max_execution_time', 0);
+        \set_time_limit(0);
+        $result = array();
+        $time = \time();
+        $mainSiteUrl = $this->config->get('main_site') ?? BASE_URL;
+        $batchTempFile = @\tempnam(\sys_get_temp_dir(), 'gdp_import_');
+        $batchFp = $batchTempFile !== false ? @\fopen($batchTempFile, 'w') : false;
+        $batchCounter = 0;
+        foreach(self::csvExtractor($file) as $row) {
+            $data = array();
+            $mainVideoUrl = $row['videos'][0];
+            unset($row['videos'][0]);
+            $this->hosting->setURL($mainVideoUrl);
+            $data['host'] = $this->hosting->getHost();
+            $data['host_id'] = $this->hosting->getID();
+            $data['poster'] = $row['poster'] ?? '';
+            $data['title'] = $row['title'] ?? '';
+            $data['slug'] = \createSlug(5, \slugify($row['slug']));
+            $vid = $this->videos->insert(array('title' => $data['title'], 'host' => $data['host'], 'host_id' => $data['host_id'], 'uid' => $this->currentUser['id'] ?? '0', 'created' => $time, 'updated' => $time, 'poster' => $data['poster'], 'status' => 0, 'views' => 0, 'dmca' => 0, 'slug' => $data['slug']));
+            if ($vid) {
+                $embedUrl = "{$mainSiteUrl}e/{$data['slug']}";
+                $jsonSubs = $this->importSubtitleJson((int)$vid, $row['subtitle_json'] ?? '');
+                $result[] = array('title' => $data['title'], 'host' => $data['host'], 'has_alt' => $this->importAlternativeVideos((int)$vid, $row['videos']) > 0, 'has_sub' => $this->importSubtitles((int)$vid, $row['subtitles']) + $jsonSubs > 0, 'link' => $mainVideoUrl, 'id' => $vid, 'created' => $time, 'status' => 0, 'actions' => array('embed' => $embedUrl, 'download' => "{$mainSiteUrl}d/{$data['slug']}", 'embed_code' => \htmlentities(\createIframe($embedUrl, $data['title']))));
+                $batchCounter++;
+                if ($batchFp !== false && $batchCounter >= self::BATCH_FLUSH_SIZE) {
+                    foreach($result as $batchItem) {
+                        \fwrite($batchFp, \json_encode($batchItem, \JSON_UNESCAPED_UNICODE) . '
+');
+                    }
+                    $result = array();
+                    $batchCounter = 0;
+                    \gc_collect_cycles();
+                }
+            }
+        }
+        if ($batchFp !== false) {
+            foreach($result as $batchItem) {
+                \fwrite($batchFp, \json_encode($batchItem, \JSON_UNESCAPED_UNICODE) . '
+');
+            }
+            \fclose($batchFp);
+            $result = array();
+            \gc_collect_cycles();
+            $readFp = @\fopen((string)$batchTempFile, 'r');
+            if ($readFp !== false) {
+                while(($batchLine = \fgets($readFp)) !== false) {
+                    $batchLine = \trim($batchLine);
+                    if ($batchLine !== '') {
+                        $decoded = \json_decode($batchLine, true);
+                        if (\is_array($decoded)) {
+                            $result[] = $decoded;
+                        }
+                    }
+                }
+                \fclose($readFp);
+            }
+            if (\file_exists((string)$batchTempFile)) {
+                @\unlink((string)$batchTempFile);
+            }
+        }
+        return $result;
+    }
+    private function importSubtitleJson(int $vid = 0, string $url = ''): int {
+        if (empty($vid) || empty($url)) {
+            return 0;
+        }
+        $result = 0;
+        $ch = MiscHelper::getCurlDefaultConfig(\curl_init());
+        \curl_setopt($ch, \CURLOPT_URL, $url);
+        \curl_setopt($ch, \CURLOPT_CUSTOMREQUEST, 'GET');
+        \curl_setopt($ch, \CURLOPT_USERAGENT, USER_AGENT);
+        $response = \curl_exec($ch);
+        $status = \curl_getinfo($ch, \CURLINFO_RESPONSE_CODE);
+        $err = \curl_error($ch);
+        unset($ch);
+        if ($status >= 200 && $status < 400) {
+            $subtitles = \customJsonDecode($response);
+            $time = \time();
+            foreach($subtitles as $i => $sub) {
+                $subSaved = $this->sub->insert(array('language' => $sub['label'], 'link' => $sub['file'], 'vid' => $vid, 'created' => $time, 'updated' => $time, 'uid' => $this->currentUser['id'] ?? '0', 'order' => $i));
+                if ($subSaved) {
+                    $result++;
+                }
+            }
+        } else {
+            Logger::log($err, array('id' => $vid, 'url' => $url, 'http_code' => $status));
+        }
+        return $result;
+    }
+    private function importSubtitles(int $vid = 0, array $subtitles = array()): int {
+        if (empty($vid) || empty($subtitles)) {
+            return 0;
+        }
+        $result = 0;
+        $time = \time();
+        foreach($subtitles as $i => $sub) {
+            $subSaved = $this->sub->insert(array('language' => $sub['label'], 'link' => $sub['url'], 'vid' => $vid, 'created' => $time, 'updated' => $time, 'uid' => $this->currentUser['id'] ?? '0', 'order' => $i));
+            if ($subSaved) {
+                $result++;
+            }
+        }
+        return $result;
+    }
+    protected function importVideos(): string {
+        $result = $this->toJson(0, self::MESSAGE_VIDEO_IMPORT_FAIL);
+        if (empty($this->files['importVideos'])) {
+            return $result;
+        }
+        $configMaxSize = (int)$this->config->get('import_filesize');
+        $maxFilesize = ($configMaxSize > 0 ? $configMaxSize : 1024) * App::KILOBYTES;
+        $file = $this->files['importVideos'];
+        if ($file['error'] === 0 && \str_contains($file['type'], 'csv') && $file['size'] < $maxFilesize) {
+            $importDir = App::UPLOADS_PATH . 'import/';
+            \createDir($importDir);
+            $newFilename = \sprintf('%d-%s-%s', $this->currentUser['id'] ?? '0', \randomString(6), \basename($file['name']));
+            $newFile = $importDir . $newFilename;
+            $uploaded = \move_uploaded_file($file['tmp_name'], $newFile);
+            if ($uploaded) {
+                $list = $this->importProcess($newFile);
+                if (empty($list)) {
+                    $result = $this->toJson(0, self::MESSAGE_VIDEO_IMPORT_FAIL, $list);
+                } else {
+                    $result = $this->toJson(1, self::MESSAGE_VIDEO_IMPORT_SUCCESS, $list);
+                }
+            }
+            if (\file_exists($newFile)) {
+                \unlink($newFile);
+            }
+        }
+        return $result;
+    }
+    public function response(): string {
+        return $this->defaultResponse($this);
+    }
+}
