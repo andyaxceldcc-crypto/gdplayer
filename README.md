@@ -1,72 +1,60 @@
-# 🎬 GDPlayer — PHP Video Player Proxy & Re-streaming API
+# 🎬 AndyAxcel — Proxy de Video en PHP y API de Re-streaming
 
 [![PHP](https://img.shields.io/badge/PHP-%3E%3D8.1-blue.svg?style=flat&logo=php)](https://www.php.net/)
 [![Composer](https://img.shields.io/badge/Composer-Autoload-orange.svg)](https://getcomposer.org/)
-[![Made with cURL](https://img.shields.io/badge/Made%20with-cURL-blue.svg?logo=curl)](https://curl.se/)
+[![Hecho con cURL](https://img.shields.io/badge/Hecho%20con-cURL-blue.svg?logo=curl)](https://curl.se/)
 ![Strict Types](https://img.shields.io/badge/strict__types-1-8892BF?logo=php)
 [![PHPStan Level](https://img.shields.io/badge/PHPStan-level%206-red)](https://phpstan.org/)
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)
+[![Licencia](https://img.shields.io/badge/Licencia-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
-🚀 A self-hosted, modular, and secure PHP proxy for video playback from remote sources like Google Drive, Google Photos, TikTok, and more.
+🚀 Un proxy de video en PHP autoalojado, modular y seguro para reproducir contenido desde fuentes remotas como Google Drive, Google Photos, TikTok y más.
 
-## 📖 Overview
+## 📖 Descripción general
 
-**GDPlayer** is a **PHP cURL-based video re-streaming system** that functions as a **video proxy** for various video hosting platforms (Google Drive, Google Photos, TikTok, etc.).
-Its main purpose is to allow videos to be played directly on your website **without direct hot-linking**, protecting privacy and avoiding bandwidth limits from the original source.
+**AndyAxcel** es un sistema de re-streaming y proxy de video basado en PHP y cURL, pensado para reproducir contenido desde fuentes remotas en tu web sin hacer *hot-linking* directo, protegiendo la privacidad y evitando límites de ancho de banda del origen.
 
-The project is designed without framework but supports a **plugin and theme system**, allowing you to extend functionality without modifying the core.
+* **Requisitos y base técnica:** PHP ≥ 8.1 con `declare(strict_types=1)`, autoloading por Composer (PSR-4), cURL y calidad verificada con PHPStan nivel 6.
+* **Arquitectura:** Sin framework, con soporte de plugins y temas para extender funciones sin tocar el núcleo.
+* **Base de datos:** Constructor de consultas orientado a PDO con bindings y soporte automático de comillas invertidas en identificadores.
 
-## 🧩 Key Features
+## 🧩 Funciones principales
 
-- 🔁 **Video Proxy & Re-streaming** from:
-    - Google Drive (`drive.google.com`)
-    - Google Photos (`photos.google.com`)
-    - TikTok (`tiktok.com`)
-    - MediaFire, Dropbox, and other sources that support direct streaming
+* **Proxy y re-streaming desde:**
+  * Google Drive (`drive.google.com`)
+  * Google Photos (`photos.google.com`)
+  * TikTok (`tiktok.com`)
+  * MediaFire, Dropbox y otros orígenes con streaming directo
+* **Sistema de plugins y temas:** agrega nuevas funciones manteniendo la separación con el código base y usando namespaces PSR-4.
+* **Seguridad y PDO:** consultas preparadas con bindings para prevenir inyección SQL.
+* **Proxy cURL dinámico:** cabeceras personalizadas, peticiones por rangos (*byte-range*) y paso de `Content-Type`, compatible como backend para reproductores como **JW Player** o **Plyr**.
 
-- 🔌 **Plugin & Theme System**
-    - Add new features without touching the core codebase
-    - PSR-4–based namespace support (`GDPlayer\`, `GDPlayer\Plugin\`, `GDPlayer\Theme\`)
+## ⚡ Cómo funciona el proxy
 
-- 🔒 **Secure & PDO Ready**
-    - Safe query builder with PDO bindings
-    - SQL injection prevention with automatic backtick support on identifiers
+1. El usuario abre el reproductor mediante una ruta como `/embed/` o `/download/`.
+2. PHP usa cURL para **obtener los datos del video** desde la fuente externa.
+3. El script devuelve las **cabeceras de transmisión** (`Content-Type`, `Range`, etc.) según lo que pida el cliente.
+4. El reproductor recibe y muestra el video como si estuviera alojado localmente.
 
-- 🌍 **Dynamic cURL Proxy**
-    - Supports custom headers, range requests, and content-type passthrough
-    - Can be used as a backend for players like **JW Player** or **Plyr**
+## 🔒 Seguridad
 
-## ⚡ How the Proxy Works
+* Sin caché de video por defecto.
+* Opción para limitar el acceso del proxy a dominios específicos.
+* Limpieza de cabeceras `Referer` para evitar que el sitio de origen detecte tu dominio.
+* Compatible con HTTPS y reproducción parcial por rangos (*byte-range*).
 
-1. A user opens the player → accessing an endpoint like `/embed/` or `/download/`
-2. PHP uses cURL to **fetch video data** from the external source
-3. The script returns **stream headers (Content-Type, Range, etc.)** according to the client’s request
-4. The player receives and displays the video as if hosted locally
+## 🧠 Hoja de ruta
 
-## 🔒 Security
+* [ ] Soporte para extractores de YouTube y Vimeo
+* [ ] Compatibilidad con tasa de bits adaptativa (HLS/DASH)
+* [ ] Middleware de autenticación para endpoints del proxy
+* [ ] Integración de caché en Redis para tokens de transmisión
 
-- No video caching by default
-- Option to restrict proxy access to specific domains
-- Removes referrer headers so the source site cannot detect your domain
-- HTTPS-safe and supports partial (byte-range) streaming
+## 👥 Contribuir
 
-## 🧠 Roadmap
+Haz un *fork* del repositorio, crea una rama nueva y envía un *Pull Request*. Asegúrate de que tu código siga los estándares **PSR-12** y **PSR-4**.
 
-- [ ] Add YouTube & Vimeo extractor support
-- [ ] Support for adaptive bitrate (HLS/DASH)
-- [ ] Authentication middleware for proxy endpoints
-- [ ] Redis caching integration for stream tokens
+## 📝 Licencia
 
-## 👥 Contribution
+Este proyecto es software de código abierto bajo la licencia **Apache License 2.0**.
 
-Fork the repository, create a new branch, and submit a Pull Request.
-Make sure your code adheres to **PSR-12** and **PSR-4** standards.
-
-## 📝 License
-
-This project is open-source software licensed under the **Apache License 2.0**.
-
-Please note that the name **GDPlayer** and its logos are protected trademarks. If you modify, fork, or redistribute this software, you are strictly required to follow our [Branding & Trademark Guidelines](BRANDING_GUIDELINES.md) and use a completely different product name.
-
-Copyright © 2020 - 2026 [GDPlayer Developer](https://github.com/gdplayerto). All rights reserved.
+*Proyecto adaptado bajo el nombre **AndyAxcel**.*
