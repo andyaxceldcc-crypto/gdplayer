@@ -1,14 +1,350 @@
 <?php
-/*   __________________________________________________
-    |  Obfuscated by YAK Pro - Php Obfuscator  2.0.17  |
-    |              on 2026-08-02 11:48:13              |
-    |    GitHub: https://github.com/pk-fr/yakpro-po    |
-    |__________________________________________________|
-*/
-/*
- * Project: GDPlayer
- * Version: 4.8.2
- * Author: GDPlayer Developer (https://t.me/gdplayerto)
- * Copyright 2020 - 2026 https://github.com/gdplayerto
-*/
- declare (strict_types=1); namespace GDPlayer\Ajax; use GDPlayer\Config\App; use GDPlayer\Core\Hosting; use GDPlayer\Model\GDriveAuth; use GDPlayer\Model\LoadBalancer; use GDPlayer\Model\Stat; use GDPlayer\Model\Video; use GDPlayer\Model\VideoSource; use GDPlayer\Service\InstanceCache; use Psr\Http\Message\ServerRequestInterface; use UAParser\Parser; final class DashboardAjax extends \GDPlayer\Helper\AjaxHelper { private LoadBalancer $balancer; private string $baseUrl = ''; private array $createdSql = []; private string $filter = "\164\157\144\141\x79"; private Hosting $hosting; private string $slugDownload = ''; private string $slugEmbed = ''; private Stat $stat; private string $userTimezone = "\125\124\103"; private VideoSource $vSources; private Video $videos; public function __construct(protected ServerRequestInterface $request) { goto fLFJM4qd; Px9G_clM: $this->stat = new Stat(); goto sSCjsTxi; sCJJm52m: $this->balancer = new LoadBalancer(); goto Px9G_clM; T7WEkIBq: $last3months = $dateTime->modify("\x66\151\162\x73\x74\x20\x64\141\171\x20\x6f\146\40\55\63\40\x6d\157\x6e\164\150\x73")->setTime(0, 0)->getTimestamp(); goto JDDqTC8y; pfYPipxm: [$startDate, $endDate] = \array_pad(\explode("\x20\55\40", $this->filter), 2, ''); goto g6BkNZr2; h3x9xriF: $last60days = $dateTime->modify("\x2d\x36\60\x20\144\141\x79\x73")->setTime(0, 0)->getTimestamp(); goto T7WEkIBq; dvM_tXct: $last7days = $dateTime->modify("\55\x37\40\x64\141\171\x73")->setTime(0, 0)->getTimestamp(); goto Jkh8xLMA; bXTZcRdg: $config = $this->config->getMulti(["\155\x61\x69\x6e\x5f\x73\x69\164\145", "\x73\154\165\147\137\x65\x6d\142\145\x64", "\x73\154\x75\x67\137\144\157\167\156\154\157\141\x64", "\166\x77\137\x76\151\x65\167\163\x5f\166\x65\x72\x73\151\157\x6e"]); goto nXXU8_az; RB6gM6IS: $this->hosting = new Hosting(); goto sCJJm52m; M20mhj_e: $lastSaturday = $dateTime->modify("\154\141\x73\x74\40\x73\141\164\x75\162\x64\141\x79")->setTime(0, 0)->getTimestamp(); goto qFCBfZ_L; PXWbxq8J: VRmku2nN: goto ZHpFkeFc; n5B7leNw: if (!\str_contains($this->filter, "\x20\x2d\x20")) { goto oCcErrSf; } goto pfYPipxm; L0T7B2d0: $thisMonth = \strtotime(\date("\131\x2d\x6d") . "\55\60\x31\40\x30\60\x3a\x30\x30\x3a\x30\60"); goto SVlcH0Vu; Jkh8xLMA: $last30days = $dateTime->modify("\x2d\x33\60\40\144\x61\171\x73")->setTime(0, 0)->getTimestamp(); goto h3x9xriF; pddLo6CD: $this->filter = $this->data["\146\x69\x6c\164\x65\x72"] ?? "\164\x6f\144\x61\171"; goto n5B7leNw; fhlFOkNf: $range = "\x73\x2e\140\143\162\145\x61\x74\145\x64\x60\x20\x42\x45\124\x57\105\105\x4e\40{$startRange}\x20\x41\116\x44\40{$endRange}"; goto qInPPLJ6; g6BkNZr2: $startRange = \strtotime($startDate . "\x20\x30\60\x3a\60\60\72\x30\60"); goto HK0fAsNz; CX7VzzFp: $appTimezone = $this->config->get("\164\x69\x6d\x65\172\157\156\x65") ?? "\125\124\103"; goto kkOVo4Y1; qFCBfZ_L: $lastSunday = $dateTime->modify("\154\141\163\164\40\163\x75\x6e\144\141\171")->setTime(0, 0)->getTimestamp(); goto LUdV997U; CGwff9OI: $today = $dateTime->modify("\x74\157\144\x61\x79")->setTime(0, 0)->getTimestamp(); goto jX1GOXG2; sSCjsTxi: $this->videos = new Video(); goto Ej3gFMtr; Ej3gFMtr: $this->vSources = new VideoSource(); goto bXTZcRdg; Supd_J8A: $this->slugEmbed = !empty($config["\163\x6c\165\x67\x5f\x65\x6d\x62\145\144"]) ? $config["\163\154\165\x67\137\145\155\142\x65\144"] : "\145"; goto CX7VzzFp; HCO0BKO3: $lastDayLastMonth = $dateTime->modify("\154\141\x73\x74\40\x64\141\x79\x20\x6f\146\x20\x6c\x61\163\x74\x20\x6d\157\x6e\x74\150")->setTime(0, 0)->getTimestamp(); goto dvM_tXct; aIHLZiOO: $this->slugDownload = !empty($config["\x73\154\x75\147\137\144\157\x77\156\154\157\141\144"]) ? $config["\163\154\165\x67\137\144\157\x77\x6e\x6c\x6f\x61\144"] : "\144"; goto Supd_J8A; rcBVl98N: $this->createdSql[$this->filter] = $range; goto PXWbxq8J; Ci8VBcsp: $dateTime = new \DateTimeImmutable(); goto CGwff9OI; SVlcH0Vu: $thisYear = \strtotime(\date("\x59") . "\x2d\60\61\x2d\60\61\x20\60\60\x3a\60\60\72\60\60"); goto M20mhj_e; JDDqTC8y: $last6months = $dateTime->modify("\146\x69\162\163\x74\40\144\141\171\x20\x6f\146\40\55\x36\40\155\x6f\x6e\164\x68\163")->setTime(0, 0)->getTimestamp(); goto mK_kSZbl; ZHpFkeFc: \date_default_timezone_set("\x55\124\103"); goto x3iOlFW2; LUdV997U: $lastMonth = $dateTime->modify("\146\x69\162\x73\164\x20\144\x61\171\40\x6f\146\x20\154\x61\163\x74\40\x6d\157\x6e\164\x68")->setTime(0, 0)->getTimestamp(); goto HCO0BKO3; fLFJM4qd: parent::__construct($this->request); goto RB6gM6IS; nleKa28r: $this->createdSql = ["\164\157\x64\141\171" => "\163\56\x60\143\x72\x65\141\x74\145\x64\x60\x20\76\x3d\40{$today}", "\x79\145\x73\x74\x65\x72\x64\141\171" => "\x73\x2e\x60\143\x72\x65\x61\164\145\x64\x60\40\102\105\x54\x57\105\105\116\x20{$yesterday}\40\x41\116\x44\40{$today}", "\164\150\x69\163\137\155\157\x6e\x74\x68" => "\x73\x2e\140\x63\162\x65\141\164\145\x64\x60\40\76\x3d\40{$thisMonth}", "\164\150\151\163\137\x79\145\x61\x72" => "\163\x2e\x60\143\x72\145\141\164\x65\x64\x60\40\76\75\40{$thisYear}", "\154\x61\x73\164\x5f\x77\145\x65\x6b\145\x6e\144" => "\x73\x2e\x60\143\x72\145\141\164\145\x64\x60\x20\102\x45\x54\127\x45\105\116\40{$lastSaturday}\40\x41\116\104\x20{$lastSunday}", "\154\141\163\x74\x5f\155\x6f\156\164\150" => "\x73\56\140\x63\162\145\x61\164\145\144\x60\x20\102\x45\124\x57\x45\105\x4e\x20{$lastMonth}\x20\x41\116\104\40{$lastDayLastMonth}", "\67\137\x64\141\171\x73" => "\x73\x2e\140\143\162\145\141\164\145\x64\140\x20\x3e\x3d\x20{$last7days}", "\x33\60\137\x64\x61\171\x73" => "\163\x2e\x60\x63\162\145\141\164\145\x64\140\40\x3e\75\40{$last30days}", "\x36\60\x5f\144\141\171\163" => "\x73\56\140\x63\162\x65\x61\x74\x65\144\x60\40\76\x3d\x20{$last60days}", "\63\137\x6d\157\x6e\x74\x68\163" => "\163\x2e\140\x63\162\x65\x61\164\x65\144\x60\40\x3e\75\x20{$last3months}", "\x36\x5f\155\157\156\164\150\x73" => "\x73\x2e\x60\x63\x72\x65\141\x74\145\144\x60\40\76\75\x20{$last6months}", "\154\x61\163\x74\137\171\x65\x61\x72" => "\x73\56\140\143\162\145\141\164\145\x64\140\x20\x42\105\x54\x57\105\x45\116\x20{$lastYear}\40\x41\116\x44\40{$thisYear}"]; goto wx9n7G7m; jX1GOXG2: $yesterday = $dateTime->modify("\171\145\x73\164\145\162\x64\x61\171")->setTime(0, 0)->getTimestamp(); goto L0T7B2d0; HK0fAsNz: $endRange = !empty($endDate) ? \strtotime($endDate . "\40\62\x33\72\x35\71\x3a\65\x39") : \strtotime($startDate . "\40\62\63\x3a\65\x39\72\65\71"); goto fhlFOkNf; sa9vXxeI: if (empty($range)) { goto VRmku2nN; } goto rcBVl98N; ByKayrSJ: \date_default_timezone_set($this->userTimezone); goto Ci8VBcsp; nXXU8_az: $this->baseUrl = !empty($config["\155\141\x69\156\x5f\x73\x69\x74\x65"]) ? $config["\x6d\x61\151\x6e\x5f\x73\151\164\145"] : BASE_URL; goto aIHLZiOO; kkOVo4Y1: $this->userTimezone = !empty($this->data["\164\x69\x6d\145\172\157\156\145"]) ? $this->data["\164\x69\x6d\145\172\157\156\x65"] : $appTimezone; goto ByKayrSJ; wx9n7G7m: $range = ''; goto pddLo6CD; qInPPLJ6: oCcErrSf: goto sa9vXxeI; mK_kSZbl: $lastYear = $dateTime->modify("\x66\151\x72\163\x74\40\x64\141\x79\40\157\146\x20\x4a\x61\156\x75\141\x72\171\40\x6c\x61\x73\164\40\171\145\x61\162")->setTime(0, 0)->getTimestamp(); goto nleKa28r; x3iOlFW2: } public function __debugInfo(): array { return App::info(); } private static function createCacheKey(string $tag, string $sql, ?array $params = null): string { return $tag . \createHash(["\161\162\171" => $sql, "\x70\x61\x72\141\x6d\x73" => $params]); } private function createStatSqlWhereWithParams(): array { goto TM0v0vyD; lJcdC249: $sql .= "\x20\101\x4e\104\40\x76\56\x60\165\151\x64\x60\40\x3d\40\x3f"; goto Q2q5XpGv; Ty65VW94: TbOTGDhh: goto U2S6iohe; I2bzDNxY: return ["\163\x71\154" => $sql, "\160\x61\162\141\x6d\163" => $params]; goto LvQFvhAa; Q2q5XpGv: $params[] = (int) $this->data["\x75\151\144"]; goto rswDx5B1; TM0v0vyD: if (isset($this->createdSql[$this->filter])) { goto TbOTGDhh; } goto wbI3dkmp; oLIRrBrC: $params = []; goto spc03R1x; O0QIr8d8: $params[] = $this->currentUser["\151\144"] ?? "\60"; goto Q1AlKd2q; rswDx5B1: goto jLkGhm7w; goto pq5XJUMz; caXAa0Ml: if ($this->isUserShowTheirData) { goto GkdMuOSP; } goto hn7F5mWq; WpBQgivy: $sql .= "\40\x41\116\x44\40\166\56\x60\x75\x69\x64\140\x20\x3d\x20\77"; goto O0QIr8d8; spc03R1x: if ($this->isAdminShowUserData) { goto TPSTMQmm; } goto caXAa0Ml; pq5XJUMz: GkdMuOSP: goto WpBQgivy; EzmDNXW5: goto qF1SlePv; goto Ty65VW94; U2S6iohe: $sql = $this->createdSql[$this->filter]; goto XB6yp40h; Q7I3ggzL: TPSTMQmm: goto lJcdC249; wbI3dkmp: $sql = $this->createdSql["\164\157\144\141\171"]; goto EzmDNXW5; XB6yp40h: qF1SlePv: goto oLIRrBrC; hn7F5mWq: goto jLkGhm7w; goto Q7I3ggzL; Q1AlKd2q: jLkGhm7w: goto I2bzDNxY; LvQFvhAa: } private function getPopularData(string $sql, array $params, string $tag): array { goto HQCo5V2u; UENWwy6h: InstanceCache::save($cache); goto gpax5VRB; wC9lDlxw: if ($cache?->isHit()) { goto mcivb_38; } goto j2CG6LC6; Tm30THJk: if (!$stmt) { goto oJFwX3dU; } goto iY7_11dg; yUom6OU_: oJFwX3dU: goto Vj3qPE7A; IMGp8Ofi: $cache?->set($list)->expiresAfter(DB_CACHE_TIMEOUT); goto UENWwy6h; Vj3qPE7A: $stmt = null; goto IMGp8Ofi; gpax5VRB: goto FjRSXuqn; goto oEYX3uqu; R6NT9O2p: $stmt->closeCursor(); goto yUom6OU_; iY7_11dg: $list = $stmt->fetchAll(); goto R6NT9O2p; FZDWluj1: $cache = InstanceCache::getItem($cacheKey); goto wC9lDlxw; oEYX3uqu: mcivb_38: goto fI552T6d; l2UZZjqa: FjRSXuqn: goto UdO52O2B; fI552T6d: $list = $cache->get(); goto l2UZZjqa; o3tiz4eE: $cacheKey = self::createCacheKey("\x70\x6f\x70\165\154\x61\162\55{$tag}\x5f\144\x61\x74\141\137", $sql, $params); goto FZDWluj1; UdO52O2B: return $list; goto JnkDemmx; j2CG6LC6: $stmt = $this->stat->rawSelect($sql, $params); goto Tm30THJk; HQCo5V2u: $list = []; goto o3tiz4eE; JnkDemmx: } private function getRecordsTotal(string $tag): int { goto POJiUqOy; iuQnE2d0: $recordsTotal = (int) $stmt->fetchColumn(); goto CrVPoQzM; ywlAqfA2: if (!$stmt) { goto jaJIpWWM; } goto iuQnE2d0; tMqq26yW: $stmt = null; goto DwudXaao; FC9uDvYQ: $cache = InstanceCache::getItem($cacheKey); goto knZ7599d; yfinXpGs: RB0LzAYL: goto kdWScyi1; acbaakcZ: InstanceCache::save($cache); goto ZmjT9Mp6; ooM5StuJ: $stmt = $this->stat->rawSelect($sqlTotal); goto ywlAqfA2; ThOYkwDG: return $recordsTotal; goto h87pxoUx; knZ7599d: if ($cache?->isHit()) { goto RB0LzAYL; } goto ooM5StuJ; CrVPoQzM: $stmt->closeCursor(); goto H1ZXU6Or; POJiUqOy: $recordsTotal = 0; goto mOh4cbma; H1ZXU6Or: jaJIpWWM: goto tMqq26yW; uD1lERkC: KRnIEIZ7: goto ThOYkwDG; mOh4cbma: $sqlTotal = \sprintf("\x53\x45\114\105\x43\x54\x20\x43\117\125\x4e\124\50\61\x29\x20\106\122\x4f\115\x20\x28\xa\40\40\x20\x20\40\40\x20\40\x20\40\x20\x20\123\x45\114\x45\x43\x54\40\163\56\x60\x25\163\x60\x2c\x20\103\117\x55\x4e\x54\x28\x31\x29\40\x41\123\40\166\x69\x65\167\x73\40\106\122\117\x4d\x20\x60\x74\142\x5f\163\164\141\x74\163\x60\40\163\x20\x57\x48\x45\x52\x45\x20\x25\x73\x20\x47\122\117\x55\120\40\102\131\40\163\56\x60\45\x73\x60\12\40\40\40\x20\40\40\40\40\40\40\40\x20\x29\x20\x41\x53\x20\x72\145\143\x6f\x72\144\163\124\x6f\164\x61\x6c", $tag, $this->createdSql[$this->filter], $tag); goto F8GDIDaQ; F8GDIDaQ: $cacheKey = self::createCacheKey("\x70\157\x70\165\154\141\162\x2d{$tag}\x5f\162\x65\x63\x6f\162\144\x73\124\x6f\164\x61\154\x5f", $sqlTotal); goto FC9uDvYQ; ZmjT9Mp6: goto KRnIEIZ7; goto yfinXpGs; kdWScyi1: $recordsTotal = (int) $cache->get(); goto uD1lERkC; DwudXaao: $cache?->set($recordsTotal)->expiresAfter(DB_CACHE_TIMEOUT); goto acbaakcZ; h87pxoUx: } private function getVideoList(string $sql, ?array $params, string $tag): array { goto mVmaj2WP; P4lWUdVs: $cache?->set($data)->expiresAfter(DB_CACHE_TIMEOUT); goto ImCLU1uv; mVmaj2WP: $cacheKey = self::createCacheKey("{$tag}\55\166\151\144\145\157\x73\137", $sql, $params); goto pTG8XhyM; pTG8XhyM: $cache = InstanceCache::getItem($cacheKey); goto LIn3toqv; hqMQB8nA: return $cache->get(); goto jOf1Q79w; ImCLU1uv: InstanceCache::save($cache); goto omWSeBAB; LIn3toqv: if (!$cache?->isHit()) { goto y69zy86E; } goto hqMQB8nA; omWSeBAB: return $data; goto z5uJOIt2; jOf1Q79w: y69zy86E: goto D12BDLge; D12BDLge: $data = $this->getVideoListFromDB($sql, $params); goto P4lWUdVs; z5uJOIt2: } private function getVideoListFromDB(string $sql, ?array $params): array { goto f8e4cAsd; wNc8E3L6: IaADwBzN: goto j3cVpfq_; j3cVpfq_: return $data; goto oUSYOM1_; DePpknhj: $stmt = $model->rawSelect($sql, $params); goto b4Ip1U6T; RyvCl_n4: $list = $stmt->fetchAll(); goto Kr7gPJTc; UShuNz72: $stmt = null; goto MedXJXut; MedXJXut: foreach ($list as $row) { goto FjEO26_O; GLl47Wcj: BSJxrjoH: goto ARcqL_AR; zdpzTQg_: $dt["\150\141\x73\x5f\x61\154\164"] = ($row["\150\141\x73\x5f\x61\154\x74"] ?? 0) > 0; goto SgeN584z; tJ9iNtbM: $data[] = $dt; goto GLl47Wcj; SgeN584z: $dt["\150\141\x73\137\163\x75\x62"] = ($row["\x68\x61\163\137\163\165\142"] ?? 0) > 0; goto EWzWp8Vt; FjEO26_O: $dt = $row; goto zdpzTQg_; R2D_Iez0: $embedUrl = $this->baseUrl . $this->slugEmbed . App::SLASH . $row["\x73\154\x75\147"]; goto ggopmLFZ; ggopmLFZ: $dt["\x61\143\164\151\x6f\x6e\x73"] = ["\x65\x6d\x62\x65\x64" => \sanitizeUrl($embedUrl), "\x64\x6f\x77\156\x6c\x6f\141\144" => \sanitizeUrl($this->baseUrl . $this->slugDownload . App::SLASH . $row["\163\154\x75\147"]), "\x65\155\142\145\144\137\143\x6f\144\x65" => \sanitizeHtml(\createIframe($embedUrl, $dt["\164\151\164\x6c\x65"]))]; goto tJ9iNtbM; EWzWp8Vt: $dt["\154\151\x6e\x6b"] = $this->hosting->setHost($row["\150\x6f\163\x74"])->setID($row["\150\x6f\163\164\x5f\x69\144"])->getDownloadLink(); goto R2D_Iez0; ARcqL_AR: } goto wNc8E3L6; f8e4cAsd: $data = []; goto vKf1WY_W; mNYTH5ee: if (!$stmt) { goto ihJSWnt7; } goto RyvCl_n4; b4Ip1U6T: $list = []; goto mNYTH5ee; rWNsfJgE: ihJSWnt7: goto UShuNz72; Kr7gPJTc: $stmt->closeCursor(); goto rWNsfJgE; vKf1WY_W: $model = \str_contains($sql, "\106\x52\117\x4d\x20\140\166\167\x5f\166\151\144\x65\x6f\163\140") ? $this->videos : $this->stat; goto DePpknhj; oUSYOM1_: } private function statsHelper(): array { goto Q1INij20; siNMr_In: return ["\163\161\x6c\x57\150\145\x72\x65" => $sqlWhere, "\163\161\154\120\x61\162\141\x6d\163" => $params, "\x73\x71\x6c\117\x72\x64\145\x72" => $sqlOrder]; goto VpgKBFIN; Q1INij20: $whereHelper = $this->createStatSqlWhereWithParams(); goto Z74_LhnB; G7clSuv5: $start = (int) ($this->data["\163\x74\141\162\164"] ?? 0); goto H9v1Y5CW; kCPbeEnh: $params = $whereHelper["\160\141\162\141\155\163"]; goto G7clSuv5; Z74_LhnB: $sqlWhere = "\x57\x48\105\122\105\40{$whereHelper["\163\161\x6c"]}"; goto kCPbeEnh; H9v1Y5CW: $sqlOrder = "\x20\117\x52\x44\x45\122\40\x42\131\x20\166\151\145\x77\163\x20\104\105\123\103\x20\114\111\x4d\111\124\40{$start}\x2c\x20\61\x30"; goto siNMr_In; VpgKBFIN: } protected function popularASN(): string { goto Ho1msXED; LFJYj5ot: $sqlGroup = "\x20\x47\122\117\x55\x50\40\102\x59\40\163\x2e\x60\141\163\156\140\40\110\101\x56\x49\116\107\40\x43\x4f\125\116\x54\x28\x2a\51\40\x3e\40\60"; goto DsGPvRMV; i_MSc7ZJ: $recordsTotal = $this->getRecordsTotal("\x61\163\x6e"); goto vM6U1Y29; ebsKco0o: $sql = "\x53\x45\x4c\105\x43\124\x20\163\56\140\x61\x73\x6e\x60\x20\101\123\40\x69\x64\54\40\141\56\x60\x6e\x61\x6d\145\x60\40\x41\x53\x20\140\x6e\x61\155\145\x60\x2c\40\103\x4f\125\x4e\124\x28\61\x29\x20\101\123\x20\x76\x69\145\x77\x73\40\106\x52\117\115\x20\140\x74\x62\137\x73\164\x61\x74\163\x60\40\163\x20" . $sqlJoin . $helper["\163\x71\x6c\127\x68\x65\x72\x65"] . $sqlGroup . $helper["\163\161\x6c\x4f\x72\x64\x65\x72"]; goto SqQqF17s; SqQqF17s: $data = $this->getPopularData($sql, $helper["\x73\x71\154\120\141\x72\141\155\163"], "\x61\x73\156"); goto i_MSc7ZJ; DsGPvRMV: $helper = $this->statsHelper(); goto ebsKco0o; Ho1msXED: $sqlJoin = "\x4c\105\106\x54\40\x4a\117\111\x4e\40\x60\x74\x62\x5f\155\x61\x78\x6d\x69\156\144\x5f\141\163\x6e\140\40\141\x20\117\x4e\x20\x61\x2e\x60\x69\144\140\40\75\40\x73\x2e\140\141\163\x6e\x60\40"; goto LFJYj5ot; vM6U1Y29: return $this->createJsonResponse($this->toDataTablesJson($data, $recordsTotal, $recordsTotal)); goto PaL0rfrB; PaL0rfrB: } protected function popularBrowsers(): string { goto cj6UEmlc; Dv6gNUQ_: $parser = Parser::create(); goto sHr3d0M0; BdLRu0hI: $sqlGroup = "\x20\x47\x52\x4f\x55\120\40\102\x59\40\163\x2e\140\x75\141\140\x20\110\101\x56\111\x4e\107\x20\x43\x4f\125\x4e\124\50\x2a\51\x20\76\40\x30"; goto XWYCvPJF; IpSU9Fzw: $data = []; goto JyQBO9yb; KZRsqEzo: $sql = "\123\x45\x4c\105\x43\x54\x20\165\141\56\x60\x75\x61\140\40\x41\123\x20\x75\x61\x5f\x6e\141\x6d\145\54\40\x43\117\x55\116\x54\50\x31\51\x20\x41\123\x20\x76\151\145\167\163\x20\106\122\x4f\115\x20\140\x74\142\x5f\x73\x74\141\164\x73\x60\x20\x73\40" . $sqlJoin . $helper["\163\161\x6c\127\x68\x65\162\x65"] . $sqlGroup . $helper["\x73\x71\x6c\117\x72\x64\x65\x72"]; goto IpSU9Fzw; WebP4t6M: return $this->createJsonResponse($this->toDataTablesJson($data, $recordsTotal, $recordsTotal)); goto max16bYJ; ehsthn0O: wVNe0eo5: goto o7N2DSl2; o7N2DSl2: $recordsTotal = $this->getRecordsTotal("\165\141"); goto WebP4t6M; cj6UEmlc: $sqlJoin = "\114\x45\106\124\x20\112\117\x49\x4e\x20\140\164\x62\x5f\x73\x74\x61\164\163\137\x75\141\140\40\x75\x61\40\117\116\40\x75\x61\x2e\x60\x69\144\x60\x20\x3d\40\163\x2e\x60\x75\x61\x60\40"; goto BdLRu0hI; JyQBO9yb: $list = $this->getPopularData($sql, $helper["\x73\x71\x6c\x50\141\162\x61\155\x73"], "\x62\x72\157\x77\x73\x65\x72\163"); goto Dv6gNUQ_; XWYCvPJF: $helper = $this->statsHelper(); goto KZRsqEzo; sHr3d0M0: foreach ($list as $row) { goto le_zCYVj; uqCCA8kb: $data[] = ["\165\141\x5f\156\x61\x6d\145" => $row["\x75\x61\x5f\156\x61\x6d\x65"], "\166\151\145\167\163" => (int) $row["\166\x69\145\167\163"], "\x6e\x61\155\145" => $uaInfo->ua->toString(), "\144\145\x76\x69\143\x65" => $uaInfo->device->toString(), "\157\x73" => $uaInfo->os->family]; goto f9yct9Vr; f9yct9Vr: m_UoTHP0: goto pfU8NPof; le_zCYVj: $uaInfo = $parser->parse($row["\165\141\x5f\156\x61\155\x65"]); goto uqCCA8kb; pfU8NPof: } goto ehsthn0O; max16bYJ: } protected function popularCountries(): string { goto WXWLs1Z4; iquCO_jI: $data = $this->getPopularData($sql, $helper["\163\x71\154\x50\141\x72\x61\155\163"], "\143\157\165\x6e\x74\162\x69\145\x73"); goto cnUDMcLh; cnUDMcLh: $recordsTotal = $this->getRecordsTotal("\x63\x6f\x75\x6e\x74\162\x79"); goto KIz3rbzN; WMB9DqsQ: $sql = "\x53\105\114\105\x43\x54\x20\x73\x2e\x60\143\157\x75\x6e\164\162\x79\x60\40\101\123\x20\x60\156\141\x6d\x65\140\54\x20\x43\x4f\125\116\x54\50\x31\x29\40\101\123\x20\166\151\145\x77\163\x20\x46\122\117\x4d\40\140\x74\x62\137\163\x74\x61\x74\163\x60\x20\163\x20" . $helper["\163\161\154\127\150\145\x72\x65"] . $sqlGroup . $helper["\163\x71\x6c\x4f\162\x64\145\x72"]; goto iquCO_jI; WXWLs1Z4: $sqlGroup = "\40\107\122\117\125\x50\40\x42\131\40\163\56\x60\143\x6f\x75\156\164\x72\171\140\40\110\101\x56\111\116\x47\x20\x43\x4f\x55\116\x54\50\x2a\x29\40\76\x20\x30"; goto OhllKkGv; OhllKkGv: $helper = $this->statsHelper(); goto WMB9DqsQ; KIz3rbzN: return $this->createJsonResponse($this->toDataTablesJson($data, $recordsTotal, $recordsTotal)); goto i82C2kvP; i82C2kvP: } protected function popularVideos(): string { goto qi35vnhX; eC8g52oF: $sql .= $whereHelper["\163\x71\x6c"]; goto pGOoT1yK; pGOoT1yK: $params = $whereHelper["\160\141\x72\141\155\163"]; goto jBQek961; lCYEuApp: $sql .= "\103\117\x55\116\124\50\x31\51\40\x41\123\x20\x76\151\x65\x77\x73\40\x46\x52\x4f\115\x20\140\x74\142\137\x73\x74\141\164\x73\140\x20\x73\40\114\105\106\x54\x20\x4a\x4f\111\x4e\40\x60\166\167\x5f\166\151\144\145\157\x73\140\x20\x76\40\x4f\x4e\x20\166\56\x60\x69\144\x60\40\75\40\163\x2e\140\166\151\x64\140\x20\127\110\x45\x52\105\x20"; goto fHD6acSw; JPIs9Us4: return $this->createJsonResponse($this->toDataTablesJson($data, $recordsTotal, $recordsTotal)); goto mzyG2Z_V; CXkIoArS: $sql .= "\x20\117\122\104\x45\x52\x20\102\x59\x20\x76\151\x65\167\163\x20\104\105\x53\103\x20\x4c\111\x4d\111\124\40\61\60\x3b"; goto haFKhvsG; qi35vnhX: $sql = "\123\x45\114\105\103\124\x20\x76\56\140\x69\x64\x60\54\x76\x2e\x60\164\x69\x74\154\x65\140\54\x76\56\x60\150\157\x73\x74\140\54\166\56\x60\150\157\163\164\137\x69\x64\x60\54\x76\x2e\140\x73\154\x75\147\x60\54\166\56\140\156\x61\155\x65\140\54\166\x2e\140\143\x72\145\x61\164\x65\x64\140\54\x76\x2e\140\x68\141\x73\x5f\141\154\164\x60\54"; goto lCYEuApp; haFKhvsG: $data = $this->getVideoList($sql, $params, "\160\x6f\160\x75\x6c\141\x72"); goto wZTvDrb8; wZTvDrb8: $recordsTotal = \count($data); goto JPIs9Us4; jBQek961: $sql .= "\40\x47\x52\x4f\125\120\40\x42\131\x20\163\x2e\140\166\x69\144\x60\54\x76\56\140\x69\x64\x60\x2c\166\x2e\140\164\x69\x74\154\145\x60\x2c\x76\x2e\x60\x68\x6f\x73\x74\x60\x2c\x76\56\x60\x68\157\x73\164\x5f\x69\144\140\54\166\x2e\140\163\154\165\x67\140\x2c\x76\x2e\140\156\141\x6d\145\x60\54\166\x2e\140\143\162\145\x61\x74\x65\x64\x60\54\x20\x76\x2e\150\x61\x73\137\141\154\164"; goto CXkIoArS; fHD6acSw: $whereHelper = $this->createStatSqlWhereWithParams(); goto eC8g52oF; mzyG2Z_V: } protected function recentVideos(): string { goto pvrmgSKt; e_AnSI3c: goto sU9jOX6d; goto OHemakEL; kLC3kTzQ: $sql .= "\x20\x57\x48\105\x52\x45\x20\x60\x75\x69\x64\140\40\x3d\40\77"; goto D0m2l6fg; UAIZGN46: goto sU9jOX6d; goto P7QhNjJY; G3JpqNB6: sU9jOX6d: goto JATlJldk; OHemakEL: KeAi20tt: goto I7Z7lAj7; OXIIe2S7: return $this->createJsonResponse($this->toDataTablesJson($data, $recordsTotal, $recordsTotal)); goto HlhzKXox; KGhQ0_3S: $params[] = (int) $this->data["\165\151\x64"]; goto UAIZGN46; TClNWwDj: $recordsTotal = \count($data); goto OXIIe2S7; TwbdYdJE: $params = []; goto qjPtrf03; qjPtrf03: if ($this->isAdminShowUserData) { goto KeAi20tt; } goto EVVMehA2; D0m2l6fg: $params[] = $this->currentUser["\x69\144"] ?? "\x30"; goto G3JpqNB6; I7Z7lAj7: $sql .= "\x20\x57\110\x45\122\105\40\x60\165\x69\x64\140\40\x3d\x20\77"; goto KGhQ0_3S; EVVMehA2: if ($this->isUserShowTheirData) { goto P_ueZksG; } goto e_AnSI3c; P7QhNjJY: P_ueZksG: goto kLC3kTzQ; pvrmgSKt: $sql = "\123\x45\x4c\105\103\x54\40\x60\151\x64\140\x2c\12\40\40\x20\x20\40\x20\x20\40\40\x20\x20\x20\140\164\151\164\x6c\145\140\54\12\40\40\x20\x20\x20\x20\x20\x20\40\40\x20\x20\140\150\157\163\x74\140\54\12\40\x20\40\x20\40\x20\x20\x20\40\40\40\x20\x60\150\x6f\x73\x74\x5f\151\144\140\x2c\12\x20\40\40\x20\x20\x20\x20\40\40\40\x20\x20\x60\163\x6c\x75\x67\140\54\12\x20\40\x20\x20\x20\40\x20\x20\x20\x20\40\40\x60\x6e\141\155\145\140\x2c\12\40\40\x20\x20\40\40\40\x20\x20\40\x20\x20\140\x63\x72\145\141\x74\x65\x64\140\x2c\xa\40\40\40\40\x20\x20\x20\40\40\x20\40\x20\x60\166\151\145\x77\163\140\x2c\12\x20\x20\x20\x20\40\40\x20\x20\40\x20\40\x20\140\x73\154\165\147\x60\x2c\xa\x20\40\x20\x20\x20\40\x20\40\40\40\x20\40\145\170\x69\163\164\x73\12\40\x20\x20\x20\x20\40\40\x20\50\123\105\114\105\103\x54\40\x31\12\x20\40\x20\x20\x20\x20\x20\40\106\x52\x4f\x4d\x20\x60\x74\x62\x5f\166\x69\x64\145\157\163\137\x61\154\164\x65\162\x6e\141\164\151\x76\x65\163\140\x20\140\x61\154\164\140\12\40\x20\40\40\40\40\40\x20\127\x48\105\x52\105\x20\50\x60\141\x6c\x74\x60\x2e\140\166\151\144\140\x20\x3d\x20\x60\x76\x77\137\166\x69\x64\145\x6f\163\140\x2e\140\x69\144\x60\51\51\40\x41\123\40\140\x68\141\x73\137\x61\154\x74\140\12\40\x20\x20\40\40\x20\40\40\106\122\117\x4d\12\x20\40\x20\40\40\x20\x20\x20\50\x53\105\x4c\105\x43\x54\x20\140\166\140\x2e\140\151\144\140\54\12\40\x20\40\x20\x20\40\40\40\40\40\40\40\x20\x20\x20\40\140\166\140\x2e\x60\164\151\164\154\145\x60\x2c\12\x20\x20\x20\40\x20\x20\x20\x20\x20\x20\40\x20\x20\x20\x20\40\140\x76\x60\56\x60\150\157\x73\164\x60\54\12\40\x20\40\x20\40\40\x20\40\x20\x20\40\x20\x20\40\40\40\140\x76\140\x2e\140\x68\157\163\164\x5f\151\x64\x60\x2c\12\40\40\x20\40\x20\40\x20\40\40\x20\40\x20\x20\40\x20\40\140\166\140\x2e\140\x73\x6c\165\x67\140\x2c\xa\x20\x20\40\x20\x20\40\x20\40\x20\40\x20\40\40\40\40\x20\x60\x76\x60\x2e\140\x63\162\145\x61\164\x65\x64\140\54\12\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\40\40\40\40\x20\x60\166\x60\56\140\166\151\x65\167\x73\x60\x2c\xa\40\40\40\x20\40\40\40\x20\x20\x20\40\40\x20\40\40\40\140\x76\140\x2e\x60\x75\151\144\140\54\xa\x20\40\40\x20\x20\x20\40\x20\x20\x20\40\40\x20\40\40\40\140\165\x60\56\x60\156\x61\155\145\140\12\x20\x20\x20\40\x20\x20\40\x20\x46\122\x4f\115\40\x60\x74\142\x5f\166\x69\144\x65\x6f\x73\x60\x20\140\x76\x60\xa\x20\x20\40\x20\x20\x20\x20\40\112\x4f\111\116\x20\140\x74\x62\x5f\165\x73\145\x72\x73\x60\x20\x60\x75\x60\40\x4f\x4e\40\140\165\x60\56\x60\151\144\x60\x20\x3d\x20\140\x76\x60\x2e\x60\x75\151\144\x60\51\x20\x60\x76\167\137\166\151\144\x65\x6f\x73\x60"; goto TwbdYdJE; JATlJldk: $sql .= "\40\x4f\122\x44\105\x52\x20\x42\131\x20\140\x63\162\145\141\x74\x65\x64\140\x20\104\x45\123\103\x20\x4c\x49\115\x49\x54\40\x31\x30\73"; goto kShqD5Q2; kShqD5Q2: $data = $this->getVideoList($sql, $params, "\162\x65\143\x65\156\164"); goto TClNWwDj; HlhzKXox: } protected function serversStatus(): string { goto I0oFoUph; NH7DSTl_: return $this->toJson(1, '', $result); goto NkixorRC; HMz37GV8: db1u2fbn: goto NH7DSTl_; I0oFoUph: if (!$this->isAdmin) { goto aGTyIfyL; } goto qyvgej7X; sZXtXqtG: $list = $this->balancer->setCriteria("\163\164\141\x74\165\x73", 1)->get(["\151\x64", "\x6e\x61\x6d\x65"]); goto jDA2sTYX; NkixorRC: aGTyIfyL: goto Mzynbhzg; Mzynbhzg: return $this->notAuthorize(); goto PZgjetYr; jDA2sTYX: foreach ($list as $dt) { $result[$dt["\x6e\141\155\x65"]] = $this->vSources->setCriteria("\x73\151\x64", $dt["\x69\144"])->getNumRows(); g2HVsUbL: } goto HMz37GV8; qyvgej7X: $result = []; goto SzLRMl8e; SzLRMl8e: $result["\x4d\141\x69\x6e\x20\123\x65\162\x76\x65\162"] = $this->vSources->setCriteria("\x73\151\144", 0)->setCriteria("\163\x69\x64", null, "\75", "\x4f\122")->getNumRows(); goto sZXtXqtG; PZgjetYr: } protected function videosStatus(): string { goto owJtZlIw; jIO1U3bQ: if (empty($data)) { goto aAkzQECh; } goto waJ4MpXT; dXHt_hcK: aAkzQECh: goto n0PSUeUD; FIcVDt2O: $result["\164\x6f\x74\141\154\x5f\x67\x64\162\x69\166\145\163"] = (new GDriveAuth())->getTotalRows(); goto oHUnhXlF; kuOqVNO9: $warning = 0; goto xjKZvq0y; Cqzm2jyO: if ($cache?->isHit()) { goto jBQnlayk; } goto RrfWgrhv; jVnIzsvL: $result = []; goto MxyXymmb; hRavt2mf: TdNTclEY: goto tTE4I1_X; teuCB4NP: $sqlParams[] = $this->currentUser["\151\144"] ?? "\60"; goto JacB5TQ2; FFHTYcmR: $sqlParams[] = (int) $this->data["\165\151\144"]; goto d0Gl3MFK; B00GxQhL: $sql .= "\x20\x57\110\105\x52\105\40\x75\151\x64\x20\75\40\x3f\x3b"; goto FFHTYcmR; mwdJPEq5: $broken = 0; goto kuOqVNO9; EsXaB8_y: a8l8UH1b: goto M9xwIAQX; c9y3rTVi: $stmt = $this->videos->rawSelect($sql, $sqlParams); goto pKnFdWOj; mmex5twF: $result = $cache->get(); goto hRavt2mf; X1Y7kzyG: if ($this->isAdminShowUserData) { goto uy205Zmc; } goto xl164Tc4; Fd180naf: $stmt = null; goto jIO1U3bQ; XJxiuQi0: $good = $data["\147\157\157\144"]; goto L4gXQld4; hMf2OeXl: goto TdNTclEY; goto t9WsZOwg; waJ4MpXT: $data = \array_map(intval(...), $data); goto XJxiuQi0; KhO5E53o: $cache = InstanceCache::getItem($cacheKey); goto Cqzm2jyO; Y0SVwoZZ: goto ndzp7WX2; goto T0HmclCz; M9xwIAQX: $sql .= "\x20\127\x48\105\x52\x45\x20\165\x69\x64\40\x3d\x20\x3f\73"; goto teuCB4NP; RrfWgrhv: $good = 0; goto mwdJPEq5; t9WsZOwg: jBQnlayk: goto mmex5twF; MxyXymmb: $cacheKey = self::createCacheKey("\x76\x69\144\x65\157\163\55\163\164\141\x74\x75\x73\137", $sql, $sqlParams); goto KhO5E53o; oHUnhXlF: $result["\x67\x6f\157\144"] = $good; goto YUkaxyCq; pKnFdWOj: $data = []; goto iPCVYmDl; crlziwyu: $data = $stmt->fetch(); goto JT233A9T; x2zvYTBq: $total = $data["\x74\x6f\164\141\x6c"]; goto dXHt_hcK; pGT2JWLk: $sql .= "\x43\x4f\x55\116\x54\50\x43\101\x53\x45\x20\127\110\105\116\40\140\x69\x64\x60\40\76\40\60\40\124\x48\105\116\40\61\x20\x45\116\104\51\x20\x41\123\x20\164\157\164\x61\154\x20\x46\x52\x4f\115\x20\x60\x74\x62\x5f\x76\x69\144\145\x6f\163\140"; goto X1Y7kzyG; tTE4I1_X: return $this->toJson(1, '', $result); goto yZrvpZ2M; L4gXQld4: $broken = $data["\x62\162\157\153\145\156"]; goto cZlvOppr; xl164Tc4: if ($this->isUserShowTheirData) { goto a8l8UH1b; } goto Y0SVwoZZ; n0PSUeUD: $result["\164\x6f\164\x61\x6c\137\x76\151\144\x65\157\x73"] = $total; goto E1yqAK3u; xjKZvq0y: $total = 0; goto c9y3rTVi; owJtZlIw: $sqlParams = []; goto sjVfIyj3; E1yqAK3u: $result["\164\x6f\x74\x61\x6c\137\163\x65\x72\x76\x65\162\163"] = $this->balancer->getTotalRows(); goto FIcVDt2O; JT233A9T: $stmt->closeCursor(); goto HLytSK9o; kMwjTKz2: $cache?->set($result)->expiresAfter(DB_CACHE_TIMEOUT); goto iIWdsFsJ; iIWdsFsJ: InstanceCache::save($cache); goto hMf2OeXl; sjVfIyj3: $sql = "\x53\105\114\105\x43\x54\40\103\117\x55\116\124\50\x43\x41\123\x45\x20\x57\110\x45\116\x20\140\163\164\141\164\x75\x73\x60\40\75\x20\x30\40\124\x48\105\x4e\x20\61\40\x45\116\104\51\40\x41\123\40\147\x6f\157\144\x2c\40"; goto TYu1SC7J; Z6bEadDf: $sql .= "\x43\x4f\x55\116\124\50\x43\x41\x53\105\40\x57\x48\x45\x4e\40\140\x73\x74\x61\164\x75\163\140\40\75\x20\62\40\124\x48\x45\116\40\61\x20\105\x4e\104\51\x20\101\x53\x20\167\x61\162\156\x69\156\147\x2c\x20"; goto pGT2JWLk; TYu1SC7J: $sql .= "\103\117\125\x4e\x54\x28\103\x41\x53\105\x20\127\x48\105\116\40\x60\x73\x74\x61\x74\165\163\140\40\75\x20\x31\40\x54\110\105\x4e\40\x31\x20\105\116\x44\x29\x20\x41\x53\40\x62\x72\x6f\153\x65\x6e\54\40"; goto Z6bEadDf; T0HmclCz: uy205Zmc: goto B00GxQhL; HLytSK9o: zlEyVQjj: goto Fd180naf; cZlvOppr: $warning = $data["\167\x61\162\x6e\151\x6e\x67"]; goto x2zvYTBq; JacB5TQ2: ndzp7WX2: goto jVnIzsvL; rv47wXab: $result["\167\x61\162\156\151\156\147"] = $warning; goto kMwjTKz2; YUkaxyCq: $result["\x62\x72\157\153\x65\x6e"] = $broken; goto rv47wXab; iPCVYmDl: if (!$stmt) { goto zlEyVQjj; } goto crlziwyu; d0Gl3MFK: goto ndzp7WX2; goto EsXaB8_y; yZrvpZ2M: } protected function views(): string { goto G5kEDIyB; rRJ0QBjx: $result = \array_values($newList); goto S46y6ST4; XaXOmVyH: P1JguQSL: goto jKZwFLfa; BIUUXzcr: if (!$stmt) { goto P1JguQSL; } goto GGSGMp3U; QssBkAU7: $sql .= ''; goto RC4IjIko; n3tea31M: $stmt = $this->stat->rawSelect($sql, $params); goto ojbaMkqr; LZxrA3BX: \date_default_timezone_set($this->userTimezone); goto mPBk_ED1; jKZwFLfa: $stmt = null; goto Xe0AqpDG; v3KGfahm: InstanceCache::save($cache); goto s7zBnd_2; pBeKqaex: $sql .= "\40\x47\x52\117\x55\x50\x20\x42\131\x20\163\56\x60\x63\x72\145\141\x74\145\x64\x60"; goto Xyf2TLVH; TpCqw1WL: oAKhMZkf: goto LZxrA3BX; S46y6ST4: $cache?->set($result)->expiresAfter(DB_CACHE_TIMEOUT); goto v3KGfahm; OjITaF7P: return $this->toJson(1, "\x4f\113", $cache->get()); goto TpCqw1WL; YWSAZfyq: $cache = InstanceCache::getItem($cacheKey); goto SCgkG6bl; IQfaHIbu: return $this->toJson(1, "\117\x4b", $result); goto rWllJkLu; G5kEDIyB: $sql = "\123\x45\x4c\105\103\x54\x20\x43\x4f\125\116\124\x28\x31\51\40\101\x53\40\x60\x76\141\x6c\165\145\140\x2c\x20\163\56\x60\143\x72\145\x61\164\x65\x64\140\x20\106\x52\117\115\x20\140\164\x62\x5f\x73\164\141\x74\x73\x60\40\163\40"; goto QssBkAU7; Xe0AqpDG: foreach ($list as $row) { goto WUEEGYEO; u9lVCiOA: $extractHelper[$date] = $row["\166\x61\154\x75\x65"]; goto zK2hONLQ; zK2hONLQ: goto FzKTYWNY; goto JjGxjIk9; DFTHX2Jm: $extractHelper[$date] += $row["\166\141\154\165\x65"]; goto latsZaZL; IpvkrdYV: $newList[$date] = [\strtotime($date), $extractHelper[$date]]; goto Tiwfmnny; WUEEGYEO: $date = \date("\x59\x2d\155\x2d\144", $row["\143\x72\x65\x61\164\145\144"]); goto EgW3SUHS; latsZaZL: FzKTYWNY: goto IpvkrdYV; JjGxjIk9: e8IzEjMt: goto DFTHX2Jm; Tiwfmnny: l4onctpU: goto TUcxP0ns; EgW3SUHS: if (isset($extractHelper[$date])) { goto e8IzEjMt; } goto u9lVCiOA; TUcxP0ns: } goto f02x9bD5; VoJSeaDd: $sql .= "\x57\110\105\122\x45\x20{$whereHelper["\x73\x71\154"]}"; goto VdD_wK4a; g3EFSnkx: $stmt->closeCursor(); goto XaXOmVyH; RC4IjIko: $whereHelper = $this->createStatSqlWhereWithParams(); goto VoJSeaDd; GGSGMp3U: $list = $stmt->fetchAll(); goto g3EFSnkx; SCgkG6bl: if (!$cache?->isHit()) { goto oAKhMZkf; } goto OjITaF7P; VdD_wK4a: $params = $whereHelper["\160\141\162\x61\155\163"]; goto pBeKqaex; mPBk_ED1: $newList = []; goto ch39BWZ1; Xyf2TLVH: $cacheKey = self::createCacheKey("\x76\x69\x65\x77\163\137", $sql, $params); goto YWSAZfyq; ojbaMkqr: $list = []; goto BIUUXzcr; ch39BWZ1: $extractHelper = []; goto n3tea31M; s7zBnd_2: \date_default_timezone_set("\125\124\x43"); goto IQfaHIbu; f02x9bD5: rBg1v1k2: goto rRJ0QBjx; rWllJkLu: } public function response(): string { return $this->defaultResponse($this); } }
+/* By andyaxceldcc code 
+
+declare(strict_types = 1) ;
+namespace GDPlayer\Ajax;
+use GDPlayer\Config\App;
+use GDPlayer\Core\Hosting;
+use GDPlayer\Model\GDriveAuth;
+use GDPlayer\Model\LoadBalancer;
+use GDPlayer\Model\Stat;
+use GDPlayer\Model\Video;
+use GDPlayer\Model\VideoSource;
+use GDPlayer\Service\InstanceCache;
+use Psr\Http\Message\ServerRequestInterface;
+use UAParser\Parser;
+final class DashboardAjax extends\GDPlayer\Helper\AjaxHelper {
+    private LoadBalancer $balancer;
+    private string $baseUrl = '';
+    private array $createdSql = array();
+    private string $filter = 'today';
+    private Hosting $hosting;
+    private string $slugDownload = '';
+    private string $slugEmbed = '';
+    private Stat $stat;
+    private string $userTimezone = 'UTC';
+    private VideoSource $vSources;
+    private Video $videos;
+    public function __construct(protected ServerRequestInterface $request) {
+        parent::__construct($this->request);
+        $this->hosting = new Hosting();
+        $this->balancer = new LoadBalancer();
+        $this->stat = new Stat();
+        $this->videos = new Video();
+        $this->vSources = new VideoSource();
+        $config = $this->config->getMulti(array('main_site', 'slug_embed', 'slug_download', 'vw_views_version'));
+        $this->baseUrl = !empty($config['main_site']) ? $config['main_site'] : BASE_URL;
+        $this->slugDownload = !empty($config['slug_download']) ? $config['slug_download'] : 'd';
+        $this->slugEmbed = !empty($config['slug_embed']) ? $config['slug_embed'] : 'e';
+        $appTimezone = $this->config->get('timezone') ?? 'UTC';
+        $this->userTimezone = !empty($this->data['timezone']) ? $this->data['timezone'] : $appTimezone;
+        \date_default_timezone_set($this->userTimezone);
+        $dateTime = new \DateTimeImmutable();
+        $today = $dateTime->modify('today')->setTime(0, 0)->getTimestamp();
+        $yesterday = $dateTime->modify('yesterday')->setTime(0, 0)->getTimestamp();
+        $thisMonth = \strtotime(\date('Y-m') . '-01 00:00:00');
+        $thisYear = \strtotime(\date('Y') . '-01-01 00:00:00');
+        $lastSaturday = $dateTime->modify('last saturday')->setTime(0, 0)->getTimestamp();
+        $lastSunday = $dateTime->modify('last sunday')->setTime(0, 0)->getTimestamp();
+        $lastMonth = $dateTime->modify('first day of last month')->setTime(0, 0)->getTimestamp();
+        $lastDayLastMonth = $dateTime->modify('last day of last month')->setTime(0, 0)->getTimestamp();
+        $last7days = $dateTime->modify('-7 days')->setTime(0, 0)->getTimestamp();
+        $last30days = $dateTime->modify('-30 days')->setTime(0, 0)->getTimestamp();
+        $last60days = $dateTime->modify('-60 days')->setTime(0, 0)->getTimestamp();
+        $last3months = $dateTime->modify('first day of -3 months')->setTime(0, 0)->getTimestamp();
+        $last6months = $dateTime->modify('first day of -6 months')->setTime(0, 0)->getTimestamp();
+        $lastYear = $dateTime->modify('first day of January last year')->setTime(0, 0)->getTimestamp();
+        $this->createdSql = array('today' => "s.`created` >= {$today}", 'yesterday' => "s.`created` BETWEEN {$yesterday} AND {$today}", 'this_month' => "s.`created` >= {$thisMonth}", 'this_year' => "s.`created` >= {$thisYear}", 'last_weekend' => "s.`created` BETWEEN {$lastSaturday} AND {$lastSunday}", 'last_month' => "s.`created` BETWEEN {$lastMonth} AND {$lastDayLastMonth}", '7_days' => "s.`created` >= {$last7days}", '30_days' => "s.`created` >= {$last30days}", '60_days' => "s.`created` >= {$last60days}", '3_months' => "s.`created` >= {$last3months}", '6_months' => "s.`created` >= {$last6months}", 'last_year' => "s.`created` BETWEEN {$lastYear} AND {$thisYear}");
+        $range = '';
+        $this->filter = $this->data['filter'] ?? 'today';
+        if (\str_contains($this->filter, ' - ')) {
+            list($startDate, $endDate) = \array_pad(\explode(' - ', $this->filter), 2, '');
+            $startRange = \strtotime($startDate . ' 00:00:00');
+            $endRange = !empty($endDate) ? \strtotime($endDate . ' 23:59:59') : \strtotime($startDate . ' 23:59:59');
+            $range = "s.`created` BETWEEN {$startRange} AND {$endRange}";
+        }
+        if (!empty($range)) {
+            $this->createdSql[$this->filter] = $range;
+        }
+        \date_default_timezone_set('UTC');
+    }
+    public function __debugInfo(): array {
+        return App::info();
+    }
+    private static function createCacheKey(string $tag, string $sql, ?array $params = null): string {
+        return $tag . \createHash(array('qry' => $sql, 'params' => $params));
+    }
+    private function createStatSqlWhereWithParams(): array {
+        if (isset($this->createdSql[$this->filter])) {
+            $sql = $this->createdSql[$this->filter];
+        } else {
+            $sql = $this->createdSql['today'];
+        }
+        $params = array();
+        if ($this->isAdminShowUserData) {
+            $sql .= ' AND v.`uid` = ?';
+            $params[] = (int)$this->data['uid'];
+        } elseif($this->isUserShowTheirData) {
+            $sql .= ' AND v.`uid` = ?';
+            $params[] = $this->currentUser['id'] ?? '0';
+        }
+        return array('sql' => $sql, 'params' => $params);
+    }
+    private function getPopularData(string $sql, array $params, string $tag): array {
+        $list = array();
+        $cacheKey = self::createCacheKey("popular-{$tag}_data_", $sql, $params);
+        $cache = InstanceCache::getItem($cacheKey);
+        if ($cache?->isHit()) {
+            $list = $cache->get();
+        } else {
+            $stmt = $this->stat->rawSelect($sql, $params);
+            if ($stmt) {
+                $list = $stmt->fetchAll();
+                $stmt->closeCursor();
+            }
+            $stmt = null;
+            $cache?->set($list)->expiresAfter(DB_CACHE_TIMEOUT);
+            InstanceCache::save($cache);
+        }
+        return $list;
+    }
+    private function getRecordsTotal(string $tag): int {
+        $recordsTotal = 0;
+        $sqlTotal = \sprintf('SELECT COUNT(1) FROM (
+            SELECT s.`%s`, COUNT(1) AS views FROM `tb_stats` s WHERE %s GROUP BY s.`%s`
+            ) AS recordsTotal', $tag, $this->createdSql[$this->filter], $tag);
+        $cacheKey = self::createCacheKey("popular-{$tag}_recordsTotal_", $sqlTotal);
+        $cache = InstanceCache::getItem($cacheKey);
+        if ($cache?->isHit()) {
+            $recordsTotal = (int)$cache->get();
+        } else {
+            $stmt = $this->stat->rawSelect($sqlTotal);
+            if ($stmt) {
+                $recordsTotal = (int)$stmt->fetchColumn();
+                $stmt->closeCursor();
+            }
+            $stmt = null;
+            $cache?->set($recordsTotal)->expiresAfter(DB_CACHE_TIMEOUT);
+            InstanceCache::save($cache);
+        }
+        return $recordsTotal;
+    }
+    private function getVideoList(string $sql, ?array $params, string $tag): array {
+        $cacheKey = self::createCacheKey("{$tag}-videos_", $sql, $params);
+        $cache = InstanceCache::getItem($cacheKey);
+        if ($cache?->isHit()) {
+            return $cache->get();
+        }
+        $data = $this->getVideoListFromDB($sql, $params);
+        $cache?->set($data)->expiresAfter(DB_CACHE_TIMEOUT);
+        InstanceCache::save($cache);
+        return $data;
+    }
+    private function getVideoListFromDB(string $sql, ?array $params): array {
+        $data = array();
+        $model = \str_contains($sql, 'FROM `vw_videos`') ? $this->videos : $this->stat;
+        $stmt = $model->rawSelect($sql, $params);
+        $list = array();
+        if ($stmt) {
+            $list = $stmt->fetchAll();
+            $stmt->closeCursor();
+        }
+        $stmt = null;
+        foreach($list as $row) {
+            $dt = $row;
+            $dt['has_alt'] = ($row['has_alt'] ?? 0) > 0;
+            $dt['has_sub'] = ($row['has_sub'] ?? 0) > 0;
+            $dt['link'] = $this->hosting->setHost($row['host'])->setID($row['host_id'])->getDownloadLink();
+            $embedUrl = $this->baseUrl . $this->slugEmbed . App::SLASH . $row['slug'];
+            $dt['actions'] = array('embed' => \sanitizeUrl($embedUrl), 'download' => \sanitizeUrl($this->baseUrl . $this->slugDownload . App::SLASH . $row['slug']), 'embed_code' => \sanitizeHtml(\createIframe($embedUrl, $dt['title'])));
+            $data[] = $dt;
+        }
+        return $data;
+    }
+    private function statsHelper(): array {
+        $whereHelper = $this->createStatSqlWhereWithParams();
+        $sqlWhere = "WHERE {$whereHelper['sql']}";
+        $params = $whereHelper['params'];
+        $start = (int)($this->data['start'] ?? 0);
+        $sqlOrder = " ORDER BY views DESC LIMIT {$start}, 10";
+        return array('sqlWhere' => $sqlWhere, 'sqlParams' => $params, 'sqlOrder' => $sqlOrder);
+    }
+    protected function popularASN(): string {
+        $helper = $this->statsHelper();
+        $sql = 'SELECT s.`asn` AS id, a.`name` AS `name`, COUNT(1) AS views FROM `tb_stats` s LEFT JOIN `tb_maxmind_asn` a ON a.`id` = s.`asn` ' . $helper['sqlWhere'] . ' GROUP BY s.`asn` HAVING COUNT(*) > 0' . $helper['sqlOrder'];
+        $data = $this->getPopularData($sql, $helper['sqlParams'], 'asn');
+        $recordsTotal = $this->getRecordsTotal('asn');
+        return $this->createJsonResponse($this->toDataTablesJson($data, $recordsTotal, $recordsTotal));
+    }
+    protected function popularBrowsers(): string {
+        $helper = $this->statsHelper();
+        $sql = 'SELECT ua.`ua` AS ua_name, COUNT(1) AS views FROM `tb_stats` s LEFT JOIN `tb_stats_ua` ua ON ua.`id` = s.`ua` ' . $helper['sqlWhere'] . ' GROUP BY s.`ua` HAVING COUNT(*) > 0' . $helper['sqlOrder'];
+        $data = array();
+        $list = $this->getPopularData($sql, $helper['sqlParams'], 'browsers');
+        $parser = Parser::create();
+        foreach($list as $row) {
+            $uaInfo = $parser->parse($row['ua_name']);
+            $data[] = array('ua_name' => $row['ua_name'], 'views' => (int)$row['views'], 'name' => $uaInfo->ua->toString(), 'device' => $uaInfo->device->toString(), 'os' => $uaInfo->os->family);
+        }
+        $recordsTotal = $this->getRecordsTotal('ua');
+        return $this->createJsonResponse($this->toDataTablesJson($data, $recordsTotal, $recordsTotal));
+    }
+    protected function popularCountries(): string {
+        $helper = $this->statsHelper();
+        $sql = 'SELECT s.`country` AS `name`, COUNT(1) AS views FROM `tb_stats` s ' . $helper['sqlWhere'] . ' GROUP BY s.`country` HAVING COUNT(*) > 0' . $helper['sqlOrder'];
+        $data = $this->getPopularData($sql, $helper['sqlParams'], 'countries');
+        $recordsTotal = $this->getRecordsTotal('country');
+        return $this->createJsonResponse($this->toDataTablesJson($data, $recordsTotal, $recordsTotal));
+    }
+    protected function popularVideos(): string {
+        $sql = 'SELECT v.`id`,v.`title`,v.`host`,v.`host_id`,v.`slug`,v.`name`,v.`created`,v.`has_alt`,';
+        $sql .= 'COUNT(1) AS views FROM `tb_stats` s LEFT JOIN `vw_videos` v ON v.`id` = s.`vid` WHERE ';
+        $whereHelper = $this->createStatSqlWhereWithParams();
+        $sql .= $whereHelper['sql'];
+        $params = $whereHelper['params'];
+        $sql .= ' GROUP BY s.`vid`,v.`id`,v.`title`,v.`host`,v.`host_id`,v.`slug`,v.`name`,v.`created`, v.has_alt';
+        $sql .= ' ORDER BY views DESC LIMIT 10;';
+        $data = $this->getVideoList($sql, $params, 'popular');
+        $recordsTotal = \count($data);
+        return $this->createJsonResponse($this->toDataTablesJson($data, $recordsTotal, $recordsTotal));
+    }
+    protected function recentVideos(): string {
+        $sql = 'SELECT `id`,
+            `title`,
+            `host`,
+            `host_id`,
+            `slug`,
+            `name`,
+            `created`,
+            `views`,
+            `slug`,
+            exists
+        (SELECT 1
+        FROM `tb_videos_alternatives` `alt`
+        WHERE (`alt`.`vid` = `vw_videos`.`id`)) AS `has_alt`
+        FROM
+        (SELECT `v`.`id`,
+                `v`.`title`,
+                `v`.`host`,
+                `v`.`host_id`,
+                `v`.`slug`,
+                `v`.`created`,
+                `v`.`views`,
+                `v`.`uid`,
+                `u`.`name`
+        FROM `tb_videos` `v`
+        JOIN `tb_users` `u` ON `u`.`id` = `v`.`uid`) `vw_videos`';
+        $params = array();
+        if ($this->isAdminShowUserData) {
+            $sql .= ' WHERE `uid` = ?';
+            $params[] = (int)$this->data['uid'];
+        } elseif($this->isUserShowTheirData) {
+            $sql .= ' WHERE `uid` = ?';
+            $params[] = $this->currentUser['id'] ?? '0';
+        }
+        $sql .= ' ORDER BY `created` DESC LIMIT 10;';
+        $data = $this->getVideoList($sql, $params, 'recent');
+        $recordsTotal = \count($data);
+        return $this->createJsonResponse($this->toDataTablesJson($data, $recordsTotal, $recordsTotal));
+    }
+    protected function serversStatus(): string {
+        if (!$this->isAdmin) {
+            return $this->notAuthorize();
+        }
+        $result = array();
+        $result['Main Server'] = $this->vSources->setCriteria('sid', 0)->setCriteria('sid', null, '=', 'OR')->getNumRows();
+        $list = $this->balancer->setCriteria('status', 1)->get(array('id', 'name'));
+        foreach($list as $dt) {
+            $result[$dt['name']] = $this->vSources->setCriteria('sid', $dt['id'])->getNumRows();
+        }
+        return $this->toJson(1, '', $result);
+    }
+    protected function videosStatus(): string {
+        $sqlParams = array();
+        $sql = 'SELECT COUNT(CASE WHEN `status` = 0 THEN 1 END) AS good, ';
+        $sql .= 'COUNT(CASE WHEN `status` = 1 THEN 1 END) AS broken, ';
+        $sql .= 'COUNT(CASE WHEN `status` = 2 THEN 1 END) AS warning, ';
+        $sql .= 'COUNT(CASE WHEN `id` > 0 THEN 1 END) AS total FROM `tb_videos`';
+        if ($this->isAdminShowUserData) {
+            $sql .= ' WHERE uid = ?;';
+            $sqlParams[] = (int)$this->data['uid'];
+        } elseif($this->isUserShowTheirData) {
+            $sql .= ' WHERE uid = ?;';
+            $sqlParams[] = $this->currentUser['id'] ?? '0';
+        }
+        $result = array();
+        $cacheKey = self::createCacheKey('videos-status_', $sql, $sqlParams);
+        $cache = InstanceCache::getItem($cacheKey);
+        if ($cache?->isHit()) {
+            $result = $cache->get();
+        } else {
+            $good = 0;
+            $broken = 0;
+            $warning = 0;
+            $total = 0;
+            $stmt = $this->videos->rawSelect($sql, $sqlParams);
+            $data = array();
+            if ($stmt) {
+                $data = $stmt->fetch();
+                $stmt->closeCursor();
+            }
+            $stmt = null;
+            if (!empty($data)) {
+                $data = \array_map(intval(...), $data);
+                $good = $data['good'];
+                $broken = $data['broken'];
+                $warning = $data['warning'];
+                $total = $data['total'];
+            }
+            $result['total_videos'] = $total;
+            $result['total_servers'] = $this->balancer->getTotalRows();
+            $result['total_gdrives'] = (new GDriveAuth())->getTotalRows();
+            $result['good'] = $good;
+            $result['broken'] = $broken;
+            $result['warning'] = $warning;
+            $cache?->set($result)->expiresAfter(DB_CACHE_TIMEOUT);
+            InstanceCache::save($cache);
+        }
+        return $this->toJson(1, '', $result);
+    }
+    protected function views(): string {
+        $sql = 'SELECT COUNT(1) AS `value`, s.`created` FROM `tb_stats` s ';
+        $sql .= '';
+        $whereHelper = $this->createStatSqlWhereWithParams();
+        $sql .= "WHERE {$whereHelper['sql']}";
+        $params = $whereHelper['params'];
+        $sql .= ' GROUP BY s.`created`';
+        $cacheKey = self::createCacheKey('views_', $sql, $params);
+        $cache = InstanceCache::getItem($cacheKey);
+        if ($cache?->isHit()) {
+            return $this->toJson(1, 'OK', $cache->get());
+        }
+        \date_default_timezone_set($this->userTimezone);
+        $newList = array();
+        $extractHelper = array();
+        $stmt = $this->stat->rawSelect($sql, $params);
+        $list = array();
+        if ($stmt) {
+            $list = $stmt->fetchAll();
+            $stmt->closeCursor();
+        }
+        $stmt = null;
+        foreach($list as $row) {
+            $date = \date('Y-m-d', $row['created']);
+            if (isset($extractHelper[$date])) {
+                $extractHelper[$date] += $row['value'];
+            } else {
+                $extractHelper[$date] = $row['value'];
+            }
+            $newList[$date] = array(\strtotime($date), $extractHelper[$date]);
+        }
+        $result = \array_values($newList);
+        $cache?->set($result)->expiresAfter(DB_CACHE_TIMEOUT);
+        InstanceCache::save($cache);
+        \date_default_timezone_set('UTC');
+        return $this->toJson(1, 'OK', $result);
+    }
+    public function response(): string {
+        return $this->defaultResponse($this);
+    }
+}
