@@ -1,14 +1,93 @@
 <?php
-/*   __________________________________________________
-    |  Obfuscated by YAK Pro - Php Obfuscator  2.0.17  |
-    |              on 2026-08-02 11:48:13              |
-    |    GitHub: https://github.com/pk-fr/yakpro-po    |
-    |__________________________________________________|
-*/
-/*
- * Project: GDPlayer
- * Version: 4.8.2
- * Author: GDPlayer Developer (https://t.me/gdplayerto)
- * Copyright 2020 - 2026 https://github.com/gdplayerto
-*/
- declare (strict_types=1); namespace GDPlayer\Ajax; use GDPlayer\Config\App; use GDPlayer\Model\LoadBalancer; use GDPlayer\Model\Video; use GDPlayer\Model\VideoAlternative; use GDPlayer\Model\VideoSource; use GDPlayer\Service\InstanceCache; use GDPlayer\Service\SystemInfo; use Psr\Http\Message\ServerRequestInterface; final class PrivateAjax extends \GDPlayer\Helper\AjaxHelper { private const MESSAGE_CACHE_CLEAR_FAIL = "\x54\150\145\x20\143\x61\143\150\x65\x20\x66\141\151\x6c\x65\144\x20\164\157\x20\143\154\x65\x61\162\40\157\162\x20\144\x6f\145\x73\40\156\x6f\x74\40\145\x78\151\x73\164"; private const MESSAGE_CACHE_CLEAR_SUCCESS = "\x54\150\x65\40\143\x61\143\150\x65\40\150\141\x73\40\x62\145\145\156\x20\143\154\x65\x61\x72\145\x64\40\x73\165\x63\x63\145\163\x73\146\x75\x6c\x6c\x79"; private LoadBalancer $lb; private VideoAlternative $vAlt; private VideoSource $vSources; private Video $videos; public function __construct(protected ServerRequestInterface $request) { goto gbru5gR3; Aefkyn6R: $this->videos = new Video(); goto VSvLyztz; VSvLyztz: $this->vAlt = new VideoAlternative(); goto Zs05MG6H; Zs05MG6H: $this->vSources = new VideoSource(); goto KCtKQExz; gbru5gR3: parent::__construct($this->request); goto Aefkyn6R; KCtKQExz: $this->lb = new LoadBalancer(); goto N5yOERr1; N5yOERr1: } public function __debugInfo(): array { return App::info(); } protected function clearLoadBalancer(): string { goto BtHkhAyC; BtHkhAyC: if (\isLoadBalancer()) { goto AG0OloGG; } goto RDNCid3F; qTGwiI0S: AG0OloGG: goto EkYssv05; RDNCid3F: return $this->toJson(0, self::MESSAGE_CACHE_CLEAR_FAIL, []); goto qTGwiI0S; EkYssv05: $dataLB = $this->lb->setCriteria("\x6c\x69\156\x6b", BASE_URL)->getOne(["\151\144"]); goto mC8DLU0U; y7kMcceh: k5aWN_65: goto scSRQUp4; scSRQUp4: return $this->toJson(1, self::MESSAGE_CACHE_CLEAR_SUCCESS, ["\143\154\x65\141\x72\x5f\x76\151\144\x65\157\x5f\163\157\165\162\143\x65\x73" => $this->vSources->setCriteria("\163\x69\x64", $dataLB["\151\x64"])->delete(), "\143\x6c\x65\x61\x72\x5f\x76\x69\x64\145\157\x5f\146\x69\154\145\163" => \deleteDir(App::CACHE_PATH . "\x66\151\x6c\x65\x73\x2f")]); goto BlvKwwAR; QsLxoyuH: return $this->toJson(0, self::MESSAGE_CACHE_CLEAR_FAIL, []); goto y7kMcceh; mC8DLU0U: if (!empty($dataLB["\151\x64"])) { goto k5aWN_65; } goto QsLxoyuH; BlvKwwAR: } protected function clearVideoCache(): string { goto h25oxlSp; SiEbrQcx: return $this->toJson(0, self::MESSAGE_CACHE_CLEAR_FAIL); goto maCNJqB9; nwyrWSJf: d6us3e3j: goto B_wri3Xa; YJJRoiD_: $deleteAlt = []; goto QsZyvfs_; maCNJqB9: HrWH0x4s: goto AAUJmESc; FJFCoRM4: if (!empty($data)) { goto AFUSvHvd; } goto MvDoyMFD; h25oxlSp: if (!empty($this->data["\151\144"])) { goto HrWH0x4s; } goto SiEbrQcx; A0tHix0_: return $this->toJson(1, self::MESSAGE_CACHE_CLEAR_SUCCESS, $cleared); goto oxgNG_X2; PkWfAkji: $cleared = ["\x63\x6c\x65\141\x72\137\166\151\144\145\x6f\x5f\x73\157\165\162\x63\145\163" => $this->vSources->setMultiCriteria([["\150\157\163\164", $data["\150\x6f\x73\164"], "\75"], ["\x68\x6f\163\x74\x5f\151\144", $data["\150\157\163\x74\137\x69\x64"], "\x3d", "\x41\x4e\104"]])->delete(), "\143\x6c\145\x61\x72\137\x76\x69\x64\145\157\x5f\160\x6c\141\171\145\162" => InstanceCache::deleteItemsByTags([App::OPTIONS_TAG, App::PLAYER_CONFIG_TAG, "\146\151\154\145\163\151\172\x65"])]; goto YJJRoiD_; AAUJmESc: $data = $this->videos->setCriteria("\151\x64", $this->data["\151\x64"])->getOne(["\150\x6f\x73\x74", "\150\157\163\164\137\x69\144"]); goto FJFCoRM4; qrSFCpYI: foreach ($list as $dt) { $deleteAlt[] = $this->vSources->setMultiCriteria([["\x68\157\163\x74", $dt["\150\x6f\x73\x74"], "\75"], ["\150\157\163\x74\x5f\x69\x64", $dt["\x68\x6f\163\164\137\x69\144"], "\75", "\x41\116\104"]])->delete(); HNRrC0Y1: } goto nwyrWSJf; QsZyvfs_: $list = $this->vAlt->setCriteria("\x76\x69\144", $this->data["\151\x64"])->get(["\x68\157\x73\x74", "\150\157\x73\164\x5f\151\144"]); goto qrSFCpYI; B_wri3Xa: $cleared["\143\154\145\141\x72\x5f\141\154\x74\145\x72\156\x61\164\151\x76\x65\x5f\163\157\x75\162\143\x65\163"] = \in_array(true, $deleteAlt, true); goto A0tHix0_; MvDoyMFD: return $this->toJson(1, self::MESSAGE_CACHE_CLEAR_SUCCESS); goto H9JzNzEH; H9JzNzEH: AFUSvHvd: goto PkWfAkji; oxgNG_X2: } protected function serverStatus(): string { goto egS9UZxz; egS9UZxz: $group = (string) ($this->data["\147\x72\157\165\x70"] ?? ''); goto OMrxDbJB; mlYiJhya: InstanceCache::save($cache); goto Ewe1B2MI; qFznr1Tl: eG6BCrdv: goto cfmmDtb2; XH_WNq9O: wzEf3l6a: goto qFznr1Tl; WdHdClbP: return $this->toJson(1, '', $cache->get()); goto NTzU5cN0; NTzU5cN0: EhJxiayp: goto BMUTivgQ; cfmmDtb2: $cache?->set($data)->expiresAfter(DB_CACHE_TIMEOUT); goto mlYiJhya; BMUTivgQ: $sysInfo = new SystemInfo(); goto nmkEtlNM; nmkEtlNM: switch ($group) { case "\61": $data = $sysInfo->getOSInfo(); goto eG6BCrdv; case "\62": $data = ["\x72\x61\x6d" => $sysInfo->getRamUsage()]; goto eG6BCrdv; case "\x33": $data = ["\x64\151\x73\153" => $sysInfo->getDiskUsage()]; goto eG6BCrdv; case "\x34": $data = ["\163\145\x72\166\151\x63\145\163" => $sysInfo->getServices()]; goto eG6BCrdv; default: $data = []; goto eG6BCrdv; } goto XH_WNq9O; Ewe1B2MI: return $this->toJson(1, '', $data); goto A0nMWXFR; OMrxDbJB: $cacheKey = "\163\145\162\x76\x65\162\55\x73\x74\141\x74\x75\163\x2d\147\162\x6f\165\x70\55" . $group; goto Fa0N26Zm; Fa0N26Zm: $cache = InstanceCache::getItem($cacheKey); goto GMldbLug; GMldbLug: if (!$cache?->isHit()) { goto EhJxiayp; } goto WdHdClbP; A0nMWXFR: } public function response(): string { goto D6EaGIMx; D6EaGIMx: if ($this->isAdmin) { goto Nco8FvkC; } goto F0OVS00X; z9Ncb7w0: Nco8FvkC: goto gOLx8Qgx; F0OVS00X: return $this->createJsonResponse($this->notAuthorize()); goto z9Ncb7w0; gOLx8Qgx: return $this->createJsonResponse($this->loadAction($this)); goto avVDcw3H; avVDcw3H: } }
+
+
+declare(strict_types = 1) ;
+namespace GDPlayer\Ajax;
+use GDPlayer\Config\App;
+use GDPlayer\Model\LoadBalancer;
+use GDPlayer\Model\Video;
+use GDPlayer\Model\VideoAlternative;
+use GDPlayer\Model\VideoSource;
+use GDPlayer\Service\InstanceCache;
+use GDPlayer\Service\SystemInfo;
+use Psr\Http\Message\ServerRequestInterface;
+final class PrivateAjax extends\GDPlayer\Helper\AjaxHelper {
+    private const MESSAGE_CACHE_CLEAR_FAIL = 'The cache failed to clear or does not exist';
+    private const MESSAGE_CACHE_CLEAR_SUCCESS = 'The cache has been cleared successfully';
+    private LoadBalancer $lb;
+    private VideoAlternative $vAlt;
+    private VideoSource $vSources;
+    private Video $videos;
+    public function __construct(protected ServerRequestInterface $request) {
+        parent::__construct($this->request);
+        $this->videos = new Video();
+        $this->vAlt = new VideoAlternative();
+        $this->vSources = new VideoSource();
+        $this->lb = new LoadBalancer();
+    }
+    public function __debugInfo(): array {
+        return App::info();
+    }
+    protected function clearLoadBalancer(): string {
+        if (!\isLoadBalancer()) {
+            return $this->toJson(0, self::MESSAGE_CACHE_CLEAR_FAIL, array());
+        }
+        $dataLB = $this->lb->setCriteria('link', BASE_URL)->getOne(array('id'));
+        if (!empty($dataLB['id'])) {
+            return $this->toJson(1, self::MESSAGE_CACHE_CLEAR_SUCCESS, array('clear_video_sources' => $this->vSources->setCriteria('sid', $dataLB['id'])->delete(), 'clear_video_files' => \deleteDir(App::CACHE_PATH . 'files/')));
+        }
+        return $this->toJson(0, self::MESSAGE_CACHE_CLEAR_FAIL, array());
+    }
+    protected function clearVideoCache(): string {
+        if (empty($this->data['id'])) {
+            return $this->toJson(0, self::MESSAGE_CACHE_CLEAR_FAIL);
+        }
+        $data = $this->videos->setCriteria('id', $this->data['id'])->getOne(array('host', 'host_id'));
+        if (empty($data)) {
+            return $this->toJson(1, self::MESSAGE_CACHE_CLEAR_SUCCESS);
+        }
+        $cleared = array('clear_video_sources' => $this->vSources->setMultiCriteria(array(array('host', $data['host'], '='), array('host_id', $data['host_id'], '=', 'AND')))->delete(), 'clear_video_player' => InstanceCache::deleteItemsByTags(array(App::OPTIONS_TAG, App::PLAYER_CONFIG_TAG, 'filesize')));
+        $deleteAlt = array();
+        $list = $this->vAlt->setCriteria('vid', $this->data['id'])->get(array('host', 'host_id'));
+        foreach($list as $dt) {
+            $deleteAlt[] = $this->vSources->setMultiCriteria(array(array('host', $dt['host'], '='), array('host_id', $dt['host_id'], '=', 'AND')))->delete();
+        }
+        $cleared['clear_alternative_sources'] = \in_array(true, $deleteAlt, true);
+        return $this->toJson(1, self::MESSAGE_CACHE_CLEAR_SUCCESS, $cleared);
+    }
+    protected function serverStatus(): string {
+        $group = (string)($this->data['group'] ?? '');
+        $cacheKey = 'server-status-group-' . $group;
+        $cache = InstanceCache::getItem($cacheKey);
+        if ($cache?->isHit()) {
+            return $this->toJson(1, '', $cache->get());
+        }
+        $sysInfo = new SystemInfo();
+        switch($group) {
+            case '1':
+                $data = $sysInfo->getOSInfo();
+                break;
+            case '2':
+                $data = array('ram' => $sysInfo->getRamUsage());
+                break;
+            case '3':
+                $data = array('disk' => $sysInfo->getDiskUsage());
+                break;
+            case '4':
+                $data = array('services' => $sysInfo->getServices());
+                break;
+            default:
+                $data = array();
+                break;
+        }
+        $cache?->set($data)->expiresAfter(DB_CACHE_TIMEOUT);
+        InstanceCache::save($cache);
+        return $this->toJson(1, '', $data);
+    }
+    public function response(): string {
+        if ($this->isAdmin) {
+            return $this->createJsonResponse($this->loadAction($this));
+        }
+        return $this->createJsonResponse($this->notAuthorize());
+    }
+}
