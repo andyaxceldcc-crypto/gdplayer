@@ -1,14 +1,469 @@
 <?php
-/*   __________________________________________________
-    |  Obfuscated by YAK Pro - Php Obfuscator  2.0.17  |
-    |              on 2026-08-02 11:48:13              |
-    |    GitHub: https://github.com/pk-fr/yakpro-po    |
-    |__________________________________________________|
-*/
-/*
- * Project: GDPlayer
- * Version: 4.8.2
- * Author: GDPlayer Developer (https://t.me/gdplayerto)
- * Copyright 2020 - 2026 https://github.com/gdplayerto
-*/
- declare (strict_types=1); namespace GDPlayer\Ajax; use GDPlayer\Config\App; use GDPlayer\Core\Hosting; use GDPlayer\External\Maxmind; use GDPlayer\Helper\MiscHelper; use GDPlayer\Helper\SourceHelper; use GDPlayer\Model\Subtitle; use GDPlayer\Model\SubtitleManager; use GDPlayer\Model\Video; use GDPlayer\Model\VideoAlternative; use GDPlayer\Model\ViewVideo; use GDPlayer\Service\Upload; use Psr\Http\Message\ServerRequestInterface; final class VideoAjax extends \GDPlayer\Helper\AjaxHelper { private const MESSAGE_POSTER_REMOVE_FAIL = "\124\150\145\x20\160\157\x73\164\145\x72\x20\146\x61\x69\x6c\x65\x64\40\164\x6f\40\162\145\155\157\166\x65"; private const MESSAGE_POSTER_REMOVE_SUCCESS = "\124\150\x65\40\160\x6f\x73\x74\x65\x72\x20\150\x61\163\40\142\x65\x65\x6e\x20\x73\x75\143\x63\x65\x73\163\146\165\154\154\x79\40\x72\x65\x6d\x6f\x76\x65\x64"; private const MESSAGE_SUBTITLE_DELETE_FAIL = "\x54\x68\x65\x20\163\165\142\164\151\164\154\x65\40\x66\x61\151\x6c\145\144\40\x74\x6f\40\162\x65\155\157\166\x65"; private const MESSAGE_SUBTITLE_DELETE_SUCCESS = "\x54\x68\145\40\x73\165\x62\x74\151\164\x6c\145\40\150\x61\163\x20\142\145\145\156\x20\x73\165\143\143\145\x73\x73\x66\165\154\154\x79\x20\x72\145\x6d\x6f\166\145\x64"; private const MESSAGE_SUBTITLE_NOT_FOUND = "\x54\x68\145\x20\x73\165\x62\164\x69\164\x6c\x65\x20\167\x61\x73\40\156\x6f\164\x20\146\157\165\x6e\144"; private const MESSAGE_SUBTITLE_UPDATE_FAIL = "\x54\x68\x65\x20\163\165\142\164\151\x74\154\145\40\146\151\154\145\40\x66\141\151\x6c\145\144\x20\x74\x6f\40\x75\x70\x64\141\x74\145"; private const MESSAGE_SUBTITLE_UPDATE_SUCCESS = "\124\x68\x65\40\163\x75\142\x74\x69\x74\x6c\145\x20\146\x69\154\145\x20\150\x61\163\x20\x62\145\x65\156\x20\x73\x75\143\143\145\x73\163\x66\x75\154\154\171\40\165\160\144\x61\x74\x65\144"; private const MESSAGE_SUBTITLE_UPLOAD_FAIL = "\124\x68\145\x20\x73\x75\142\x74\151\x74\x6c\145\x20\x66\151\x6c\145\x20\x66\x61\151\154\145\x64\40\x74\157\40\x75\160\154\157\141\144"; private const MESSAGE_SUBTITLE_UPLOAD_SUCCESS = "\x54\x68\145\x20\163\x75\x62\164\151\x74\x6c\x65\40\146\151\154\x65\40\150\x61\x73\x20\142\145\145\156\x20\163\165\143\x63\x65\163\163\146\x75\154\154\171\x20\165\160\154\x6f\141\x64\145\x64"; private const MESSAGE_SUBTITLE_URL_INVALID = "\124\x68\x65\40\163\165\x62\x74\x69\164\154\x65\40\125\x52\114\40\x69\163\x20\151\x6e\166\141\x6c\x69\x64"; private const MESSAGE_VIDEO_DELETE_FAIL = "\x54\150\x65\x20\166\151\144\x65\x6f\40\146\141\151\154\145\x64\40\164\157\x20\144\145\154\x65\164\x65"; private const MESSAGE_VIDEO_DELETE_SUCCESS = "\x54\150\145\x20\166\x69\x64\145\x6f\x20\x68\141\x73\x20\142\x65\x65\156\x20\x73\165\x63\143\x65\163\x73\x66\x75\154\x6c\x79\x20\x64\x65\x6c\x65\x74\x65\144"; private const MESSAGE_VIDEO_NOT_FOUND = "\x54\x68\145\x20\x76\x69\144\x65\157\40\167\x61\x73\40\156\157\164\x20\x66\157\x75\x6e\144"; private const MESSAGE_VIDEO_RENAME_EMPTY = "\124\x68\x65\40\x76\151\x64\x65\157\40\164\151\x74\x6c\x65\x20\151\x73\40\151\156\x76\x61\154\x69\144"; private const MESSAGE_VIDEO_SAVE_FAIL = "\124\x68\145\40\x6e\145\167\40\x76\x69\x64\145\x6f\x20\146\141\x69\x6c\x65\144\x20\164\157\40\163\141\x76\x65"; private const MESSAGE_VIDEO_SAVE_SUCCESS = "\x54\150\145\40\x6e\145\167\x20\166\x69\x64\145\x6f\40\x68\141\x73\40\142\x65\145\x6e\40\x73\x61\x76\145\x64\x20\x73\165\143\x63\145\x73\163\146\165\154\x6c\x79"; private const MESSAGE_VIDEO_UPDATE_FAIL = "\124\x68\145\x20\x76\x69\x64\145\157\x20\x66\x61\x69\x6c\145\144\40\164\157\40\165\160\144\141\x74\145"; private const MESSAGE_VIDEO_UPDATE_SUCCESS = "\124\x68\x65\40\x76\x69\144\x65\x6f\40\x68\141\163\x20\142\145\145\156\40\x73\165\x63\x63\x65\163\x73\146\x75\154\154\x79\40\x75\x70\144\x61\164\145\144"; private Hosting $hosting; private Subtitle $sub; private SubtitleManager $subMan; private VideoAlternative $vAlt; private Video $videos; private ViewVideo $vwVideo; protected array $listColumns = ["\151\144", "\164\151\164\x6c\145", "\150\157\163\x74", "\163\154\x75\x67", "\x73\164\x61\x74\165\x73", "\144\155\143\141", "\x69\x64", "\x76\151\145\167\163", "\x6e\141\x6d\145", "\x63\162\x65\x61\x74\145\x64", "\165\x70\144\141\x74\x65\x64", "\160\x6f\163\x74\x65\x72", "\150\157\163\x74\137\x69\x64"]; public function __construct(protected ServerRequestInterface $request) { goto ra3U2bin; inhkk_gB: $this->sub = new Subtitle(); goto r1hWjxuq; aSTamm3P: $this->vAlt = new VideoAlternative(); goto vY3mzJ5Q; vY3mzJ5Q: $this->vwVideo = new ViewVideo(); goto zy9uzrWC; r1hWjxuq: $this->subMan = new SubtitleManager(); goto xCo1J5Ty; xCo1J5Ty: $this->videos = new Video(); goto aSTamm3P; ra3U2bin: parent::__construct($this->request); goto torey3lG; torey3lG: $this->hosting = new Hosting(); goto inhkk_gB; zy9uzrWC: } public function __debugInfo(): array { return App::info(); } private function createDataList(array $list = []): array { goto EwrfsZ3a; Dy22zIBw: return $result; goto axghR01E; QR9QT8Lc: if (!\is_string($i) || empty($i)) { goto ZiDjJSMe; } goto E1wrdC2p; l2Ga2g_q: return []; goto vNMJZQyF; Kw0duo0L: ZiDjJSMe: goto ENj1vpU_; EwrfsZ3a: if (!empty($list)) { goto rvbaB8qb; } goto l2Ga2g_q; SGTkcjwf: $e = BASE_URL . ($this->config->get("\x73\x6c\x75\x67\137\145\155\x62\145\x64") ?? "\145"); goto SgrxSBxb; GraPvCE5: goto jPLK1U3t; goto Kw0duo0L; SgrxSBxb: $d = BASE_URL . ($this->config->get("\x73\x6c\165\147\x5f\x64\157\167\156\x6c\157\x61\x64") ?? "\x64"); goto r5WiRgrN; gVCPjhg3: $iframe = \str_replace("\x7b\145\x6d\142\145\x64\x5f\165\162\154\x7d", "\45\x73", $iframe); goto ydzVnA_7; vNMJZQyF: rvbaB8qb: goto PEcNcjx8; PEcNcjx8: $result = []; goto SGTkcjwf; ydzVnA_7: foreach ($list as $dt) { goto t_cOwLgi; or6yFTq7: $slug = \createSlug(); goto D4pkGh2m; va7xvY7p: $result[] = $newData; goto Qhbytn3i; Qhbytn3i: sV8i0smJ: goto FJ4JP6c8; t_cOwLgi: $newData = $dt; goto Th2g1YaQ; Jqyb02Rh: $newData["\160\x6f\163\x74\x65\162"] = \rawurldecode($dt["\160\x6f\x73\x74\x65\162"]); goto Sx2GhCQK; gdIy0hau: $newData["\x74\x69\x74\x6c\x65"] = \sanitizeHtml($dt["\x74\x69\x74\x6c\x65"]); goto Jqyb02Rh; D4pkGh2m: $this->videos->setCriteria("\151\x64", $dt["\x69\x64"])->update(["\x73\154\x75\147" => $slug]); goto DIcZiZeB; roxKBAwM: $embedUrl = $e . App::SLASH . $slug; goto Y0wKtZag; Th2g1YaQ: $newData["\x44\x54\137\x52\x6f\167\111\144"] = $dt["\x69\144"]; goto gdIy0hau; lpAG4nFo: $newData["\163\x6c\165\x67"] = $slug; goto roxKBAwM; ZzkRU4Cx: $newData["\141\x63\x74\x69\157\156\x73"]["\145\155\142\145\144"] = $embedUrl; goto KEo6Yt7U; KEo6Yt7U: $newData["\141\143\x74\151\x6f\156\163"]["\145\155\x62\145\x64\x5f\x63\157\144\x65"] = \sanitizeHtml(\createIframe($embedUrl, $dt["\x74\151\x74\154\x65"])); goto va7xvY7p; Sx2GhCQK: $newData["\x70\x6f\163\x74\x65\x72\x5f\x75\x72\154"] = MiscHelper::posterParser($newData["\160\157\163\164\x65\162"]); goto oN2cGGm3; J2WHZhA7: $slug = $dt["\x73\154\165\147"]; goto xodLpVRV; DIcZiZeB: $newData["\163\x6c\165\147"] = $slug; goto QhxPDdIB; QhxPDdIB: NMD2oti2: goto lpAG4nFo; Y0wKtZag: $newData["\141\143\x74\x69\157\156\x73"]["\144\x6f\167\156\154\x6f\x61\x64"] = $d . App::SLASH . $slug; goto ZzkRU4Cx; xodLpVRV: if (!empty($dt["\163\154\x75\147"])) { goto NMD2oti2; } goto or6yFTq7; oN2cGGm3: $newData["\x6c\x69\156\x6b"] = $this->hosting->setHost($dt["\x68\157\x73\164"])->setID($dt["\150\157\163\164\137\x69\x64"])->getDownloadLink(); goto J2WHZhA7; FJ4JP6c8: } goto Nt0gGsDz; E1wrdC2p: $iframe = $i; goto GraPvCE5; r5WiRgrN: $i = $this->config->get("\151\x66\x72\x61\x6d\145\x5f\143\x6f\144\145"); goto QR9QT8Lc; Nt0gGsDz: qx0Jgh7R: goto Dy22zIBw; ENj1vpU_: $iframe = "\x3c\151\x66\162\141\x6d\145\40\x66\x72\x61\x6d\145\x62\x6f\162\144\145\162\x3d\42\60\42\x20\167\151\x64\x74\x68\75\x22\x36\64\x30\42\x20\x68\145\x69\147\150\x74\x3d\x22\63\x32\60\42\40\163\x72\x63\75\42\45\x73\x22\40\x61\x6c\154\x6f\x77\146\x75\x6c\154\x73\143\x72\145\145\156\x3e\x3c\x2f\151\146\162\x61\x6d\x65\x3e"; goto e1TwgXBp; e1TwgXBp: jPLK1U3t: goto gVCPjhg3; axghR01E: } private static function createSearchTitle(string $title = ''): array { goto tP6xJpLW; k0dY5i5u: $titles = \array_values(\array_filter(\explode("\x20", $title))); goto bGKoC1t1; qwWecDXe: return ["\x73\161\x6c" => \implode("\x20\117\x52\x20", $queries), "\160\141\x72\141\x6d\163" => $params]; goto QDpp6_k9; aaIFSjTC: $params[] = $title . "\45"; goto nQ8r3eTr; nQ8r3eTr: $params[] = $title . "\45"; goto qwWecDXe; X2Giibzh: $params = [$title, $title, $title, $title . "\45"]; goto k0dY5i5u; kiZl3hKU: $params[] = $title; goto aaIFSjTC; kBuGm4RE: $params[] = $title; goto kiZl3hKU; c_tHXz8f: alZKylMl: goto M4atZGGQ; mRJOGvVR: foreach ($titles as $tt) { goto sChjotuu; VC8PJrD3: JkFkb9T4: goto AFWEHFKI; sChjotuu: $queries[] = "\x60\164\x69\164\154\x65\140\40\x4c\x49\113\105\40\x3f"; goto CPfBeq2t; CPfBeq2t: $params[] = $tt . "\45"; goto VC8PJrD3; AFWEHFKI: } goto c_tHXz8f; stNdhGP4: $queries[] = "\140\x76\x77\x5f\166\x69\x64\145\x6f\x73\x60\x2e\151\x64\x20\111\116\40\x28\123\105\114\105\103\124\x20\104\111\123\124\111\116\103\124\40\166\x61\56\x76\151\x64\40\x46\122\x4f\x4d\x20\140\164\x62\137\166\151\144\x65\x6f\x73\137\x61\x6c\164\x65\162\156\141\x74\x69\x76\145\x73\140\40\166\x61\xa\40\40\40\40\40\x20\40\x20\x57\110\x45\x52\105\40\x76\x61\x2e\140\150\x6f\163\x74\140\x20\x3d\x20\x3f\x20\x4f\122\x20\x76\x61\56\x60\x68\x6f\x73\x74\137\x69\x64\140\x20\x3d\x20\x3f\12\x20\40\x20\40\40\x20\x20\40\x4f\122\x20\x76\141\x2e\140\150\157\x73\x74\140\40\114\111\113\105\x20\x3f\40\x4f\122\40\x76\141\56\x60\x68\x6f\163\x74\x5f\151\x64\x60\x20\x4c\111\113\105\x20\x3f\51"; goto kBuGm4RE; tP6xJpLW: $title = \sanitizeHtml($title); goto RnMKeIT8; bGKoC1t1: if (!(\count($titles) > 1)) { goto uYX3g5G2; } goto mRJOGvVR; RnMKeIT8: $queries = ["\140\150\x6f\163\164\140\40\75\40\x3f", "\140\150\x6f\163\x74\137\x69\x64\140\40\75\x20\x3f", "\140\x74\x69\164\x6c\145\140\40\x3d\x20\x3f", "\140\164\151\164\154\145\x60\x20\114\x49\113\105\40\x3f"]; goto X2Giibzh; M4atZGGQ: uYX3g5G2: goto stNdhGP4; QDpp6_k9: } protected function delete(): string { goto WE_G6tA7; G12VyZ9T: $deleted = $this->tableValidation($this->data["\x69\x64"], "\x69\x64", $this->videos)->delete(); goto BfiXooqM; BfiXooqM: return $this->toJson((int) $deleted, $deleted ? self::MESSAGE_VIDEO_DELETE_SUCCESS : self::MESSAGE_VIDEO_DELETE_FAIL); goto IhkghVsX; WE_G6tA7: if (!empty($this->data["\151\144"])) { goto ECTe0kvW; } goto sqIDQCF8; MkfMKy85: ECTe0kvW: goto G12VyZ9T; sqIDQCF8: return $this->toJson(0, self::MESSAGE_VIDEO_NOT_FOUND); goto MkfMKy85; IhkghVsX: } protected function deleteByHostnames(): string { goto CEwkDXfF; RtHzNvT9: return $this->toJson((int) $isDeleted, $isDeleted ? self::MESSAGE_VIDEO_DELETE_SUCCESS : self::MESSAGE_VIDEO_DELETE_FAIL); goto aMa5nfJx; q7fYWzhP: $deleted = []; goto Nn1AWceG; CEwkDXfF: if (!(!$this->isAdmin || empty($this->data["\150\x6f\163\164\156\x61\155\x65\x73"]))) { goto zcyI2pSy; } goto JkO59QIU; Q6aO_jCz: $isDeleted = \in_array(true, $deleted, true); goto RtHzNvT9; G78p_BVE: zcyI2pSy: goto q7fYWzhP; xex5XByr: HY5WdRU9: goto Q6aO_jCz; Nn1AWceG: foreach ($this->data["\x68\157\163\x74\156\x61\x6d\x65\163"] as $hostname) { $deleted[] = $this->videos->setCriteria("\x68\157\x73\x74", $hostname)->delete(); ARQVCV9T: } goto xex5XByr; JkO59QIU: return $this->toJson(0, self::MESSAGE_VIDEO_DELETE_FAIL); goto G78p_BVE; aMa5nfJx: } protected function deleteSubtitle(): string { goto yrQOoKkq; zGeCFHrc: $deleted = $this->tableValidation($this->data["\151\x64"], "\x69\144", $this->sub)->delete(); goto H1p1G17m; H1p1G17m: return $this->toJson((int) $deleted, $deleted ? self::MESSAGE_SUBTITLE_DELETE_SUCCESS : self::MESSAGE_SUBTITLE_DELETE_FAIL); goto bsWdDaYh; xfFaBab9: return $this->toJson(0, self::MESSAGE_SUBTITLE_DELETE_FAIL); goto WmXQTuN0; WmXQTuN0: L15ZBJ_q: goto zGeCFHrc; yrQOoKkq: if (!empty($this->data["\151\144"])) { goto L15ZBJ_q; } goto xfFaBab9; bsWdDaYh: } protected function dmcaTakedown(): string { goto PAYwnAvJ; iLp13hjU: wtMct1Wz: goto aBnRCjG4; T47DnoRk: return $this->toJson(0, self::MESSAGE_VIDEO_UPDATE_FAIL); goto iLp13hjU; PAYwnAvJ: if (!(empty($this->data["\x69\x64"]) || !isset($this->data["\164\x61\x6b\145\x64\157\x77\x6e"]) || !$this->isAdmin)) { goto wtMct1Wz; } goto T47DnoRk; oiPhXJUj: return $this->toJson((int) $updated, $updated ? self::MESSAGE_VIDEO_UPDATE_SUCCESS : self::MESSAGE_VIDEO_UPDATE_FAIL); goto Lmp7EbrD; aBnRCjG4: $updated = $this->tableValidation($this->data["\151\x64"], "\x69\x64", $this->videos)->update(["\144\x6d\143\x61" => (int) $this->data["\164\x61\x6b\145\144\157\x77\x6e"], "\x75\x70\144\x61\x74\x65\x64" => \time()]); goto oiPhXJUj; Lmp7EbrD: } protected function editSubtitle(): string { goto v9rL7B1A; ytqRxnDY: return $this->toJson(0, self::MESSAGE_SUBTITLE_NOT_FOUND); goto r20PksgD; r20PksgD: BCexrb5c: goto GCyOiJph; v9rL7B1A: if (!empty($this->data["\145\x64\151\x74\x53\165\x62\x49\144"])) { goto BCexrb5c; } goto ytqRxnDY; GCyOiJph: return $this->editSubtitleValidation($this->data["\145\144\151\164\x53\x75\142\x54\x79\160\x65"] ?? "\x75\x72\154"); goto qBalF9Tt; qBalF9Tt: } protected function editSubtitleValidation(string $type = ''): string { goto EwbTvIdl; u2283dtY: if (!$subtitleFile) { goto EzTPRpwN; } goto qBBnlwrU; EwbTvIdl: $lang = $this->data["\145\x64\151\164\x53\165\x62\114\x61\156\x67"] ?? "\125\x6e\153\x6e\157\x77\x6e\x20\103\103"; goto a38FXALR; pW4WGSo2: $subtitleFile = Upload::uploadSubtitleFile($this->files["\145\x64\x69\164\123\x75\142\106\x69\154\145"]); goto u2283dtY; SyOzcKbK: f679uY2u: goto t0zaNr4R; qBBnlwrU: $basename = \basename($subtitleFile); goto df_FkCUr; lE1NWTwJ: goto ref_wnvB; goto ZjX_L5n1; ivIy8E0m: $subtitleUrl = App::SUBTITLES_BASEURL . $basename; goto YMnMR9xy; ULC0MMlV: if (!$updated) { goto f679uY2u; } goto iswFnDNF; df_FkCUr: $filesize = \filesize($subtitleFile) ?: 0; goto ivIy8E0m; Gfxj_Ucj: return $result; goto gRK0JZbG; SiqMyv9z: rYhr08kA: goto ENh3KODj; ZaJqv82J: $this->subMan->insert(["\146\x69\154\x65\137\156\x61\x6d\x65" => $basename, "\146\x69\154\x65\x5f\163\151\x7a\x65" => $filesize, "\x66\151\x6c\x65\x5f\164\x79\x70\145" => SourceHelper::getRealMimeType($subtitleFile), "\154\x61\x6e\147\165\141\147\145" => $lang, "\143\162\x65\141\x74\145\144" => $time, "\x75\160\144\x61\164\x65\144" => $time, "\x75\x69\144" => $this->currentUser["\x69\x64"] ?? "\60", "\x68\x6f\x73\164" => BASE_URL]); goto dLb_YZDQ; IKvQY0OU: ref_wnvB: goto prYQeNeD; xFfOCuEq: if ($updated) { goto YXAN65YC; } goto WKNZ6yLr; ENh3KODj: if (!($type === "\146\151\x6c\145" && !empty($this->files["\145\x64\x69\164\x53\165\142\x46\151\154\145"]))) { goto FRj32S02; } goto gbBLz3CH; WKNZ6yLr: $result = $this->toJson(0, self::MESSAGE_SUBTITLE_UPDATE_FAIL); goto lE1NWTwJ; VznaCk7X: $result = $this->toJson(1, self::MESSAGE_SUBTITLE_UPDATE_SUCCESS, ["\151\x64" => $this->data["\145\x64\151\164\123\x75\x62\x49\144"], "\154\x61\x6e\x67" => $lang, "\x73\x75\142" => $this->data["\x65\x64\151\x74\x53\165\142\x55\122\114"]]); goto IKvQY0OU; prYQeNeD: return $result; goto SiqMyv9z; YMnMR9xy: $updated = $this->tableValidation($this->data["\x65\x64\x69\164\123\165\142\x49\144"], "\151\144", $this->sub)->update(["\x6c\151\156\x6b" => $subtitleUrl, "\x6c\x61\156\147\165\141\147\145" => $lang]); goto ULC0MMlV; t0zaNr4R: EzTPRpwN: goto Gfxj_Ucj; iswFnDNF: $time = \time(); goto ZaJqv82J; ZjX_L5n1: YXAN65YC: goto VznaCk7X; a38FXALR: if (!($type === "\165\x72\x6c" && \validateUrl($this->data["\145\x64\151\164\x53\x75\142\x55\x52\114"]))) { goto rYhr08kA; } goto BMUOBXqU; BMUOBXqU: $updated = $this->tableValidation($this->data["\x65\144\151\164\123\165\x62\x49\144"], "\x69\x64", $this->sub)->update(["\x6c\151\x6e\x6b" => $this->data["\x65\144\x69\164\x53\x75\142\x55\x52\x4c"], "\154\x61\x6e\147\x75\141\x67\145" => $lang, "\x75\160\x64\141\x74\145\x64" => \time()]); goto xFfOCuEq; XfGiZLjy: return $this->toJson(0, self::MESSAGE_SUBTITLE_URL_INVALID); goto m2FPAo9p; gbBLz3CH: $result = $this->toJson(0, self::MESSAGE_SUBTITLE_UPLOAD_FAIL); goto pW4WGSo2; dLb_YZDQ: $result = $this->toJson(1, self::MESSAGE_SUBTITLE_UPLOAD_SUCCESS, ["\x69\144" => $this->data["\145\144\x69\164\123\x75\x62\111\144"], "\x6c\x61\156\x67" => $lang, "\163\165\142" => $subtitleUrl]); goto SyOzcKbK; gRK0JZbG: FRj32S02: goto XfGiZLjy; m2FPAo9p: } protected function getAlternatives(): string { goto WNCQ5bBE; DO1Vohxr: $this->hosting->setHost($getVideo["\150\157\x73\x74"]); goto hIHkDcIl; hIHkDcIl: $this->hosting->setID($getVideo["\x68\157\x73\164\x5f\x69\144"]); goto LEqiokYq; KGHNsGUQ: $getVideoAlt = $this->vAlt->setCriteria("\x76\151\x64", $this->data["\151\144"])->get(["\x68\157\163\x74", "\150\x6f\163\x74\137\151\x64"]); goto IVJ7DLAh; Wmk3EHMe: Lq67j6b_: goto KGHNsGUQ; sN7zhuU2: $getVideo = $this->tableValidation($this->data["\x69\x64"], "\x69\x64", $this->videos)->getOne(["\x68\x6f\x73\x74", "\x68\x6f\x73\x74\137\151\x64"]); goto CJqSrYh4; WNCQ5bBE: if (!empty($this->data["\x69\144"])) { goto cvOXxZNH; } goto pixCBfqy; pixCBfqy: return $this->notValid(); goto SJNlR9cG; YIDAkl6m: return $this->toJson(1, "\x4f\113", $hosts); goto U0FXqrFN; LEqiokYq: $hosts[] = ["\x68\x6f\163\164" => $getVideo["\150\x6f\x73\x74"], "\165\x72\x6c" => $this->hosting->getDownloadLink()]; goto Wmk3EHMe; SJNlR9cG: cvOXxZNH: goto AIV_c22e; rXSd_mdL: t6Uw1OKv: goto YIDAkl6m; CJqSrYh4: if (empty($getVideo)) { goto Lq67j6b_; } goto DO1Vohxr; IVJ7DLAh: foreach ($getVideoAlt as $dt) { goto qG4JZ9ok; ht0ySMQV: $hosts[] = ["\150\157\x73\x74" => $dt["\x68\157\x73\x74"], "\165\162\x6c" => $this->hosting->getDownloadLink()]; goto n3zBMtTO; qG4JZ9ok: $this->hosting->setHost($dt["\150\x6f\163\164"]); goto IVRBghrD; IVRBghrD: $this->hosting->setID($dt["\x68\157\163\x74\137\151\144"]); goto ht0ySMQV; n3zBMtTO: RzdjgV_b: goto uV8usi1E; uV8usi1E: } goto rXSd_mdL; AIV_c22e: $hosts = []; goto sN7zhuU2; U0FXqrFN: } protected function getServer(): string { goto JOIBkG5b; EV2oxtUo: Xzy1Fcef: goto puVMiyvN; TG86Hi91: $id = $this->data["\151\144"]; goto qazKxofM; SZqcI743: UviDyrLB: goto gyMbAjzA; wgzmKFv8: if (\validateUrl($id)) { goto Pt4Onh37; } goto CPoRONT3; WHzhMWg2: $apiUrl .= "\55\54" . $this->security->encryptURL("\153\156\164\x6c\115\155\153\x4c\x75\103\x6f\x65\147"); goto PBci0HS7; NOEfAEyv: $qry["\164\x6f\x6b\x65\156"] = $token; goto HmUp_roJ; HnOaiUmG: $alternatives = \array_column($this->vAlt->setCriteria("\166\x69\144", $id)->get(["\150\x6f\x73\164"]), "\150\157\x73\x74"); goto MefwvjEu; MwSJmZ27: $apiUrl = $baseURL . "\141\x70\151\x2f\x3f"; goto KFvV7laI; d34dwS3E: $qry["\x73\x61\x76\145\144"] = true; goto NOEfAEyv; SQdXFfx9: $useTitleAsSlug = \validateBoolean($this->data["\165\x73\x65\x54\x69\164\x6c\x65\x41\x73\123\x6c\x75\x67"] ?? false); goto iyHn6aWi; vuDPrvaz: $qry["\165\x69\144"] = $uid; goto HnOaiUmG; G7TmUL4W: if (empty($data["\x75\x69\144"])) { goto courElw1; } goto agsE3WLY; PBci0HS7: return $this->toJson(1, "\117\113", $apiUrl); goto EV2oxtUo; RSvTxV2T: JBCJvCzY: goto TG86Hi91; nTl_ZT37: goto UviDyrLB; goto b_l_T3KG; puVMiyvN: return $this->toJson(0, self::MESSAGE_VIDEO_NOT_FOUND); goto C7XoZA3U; CRgRnEoz: RElDz3PR: goto oAkQ1LpH; bh7oZc41: $hosts = []; goto LWJ0noVX; CPoRONT3: goto UviDyrLB; goto CRgRnEoz; dfTl0QzT: $id = $this->hosting->getID(); goto J3xuHF71; kPoEQFob: if (\is_numeric($id)) { goto RElDz3PR; } goto wgzmKFv8; J3xuHF71: $host = $this->hosting->getHost(); goto rTp2572y; qazKxofM: $token = $this->security->encryptURL((new Maxmind())->getIP()); goto SQdXFfx9; Tai3dFXU: yZ37L1YW: goto G7TmUL4W; KFvV7laI: $apiUrl .= $this->security->encryptURL(\http_build_query($qry)); goto WHzhMWg2; oAkQ1LpH: $data = $this->videos->setCriteria("\151\x64", $id)->getOne(["\165\x69\144", "\x68\157\x73\164"]); goto KLGIgtEC; HmUp_roJ: $qry["\165\x73\x65\x54\151\164\154\x65\x41\x73\x53\x6c\x75\x67"] = $useTitleAsSlug; goto kPoEQFob; dy_N3aq0: $this->hosting->setURL($id); goto dfTl0QzT; oaAQZGw5: $hosts[] = $data["\150\157\x73\x74"]; goto Tai3dFXU; rTp2572y: $hosts[] = $host; goto Fir3rx37; irHrxSal: return $this->notAuthorize(); goto RSvTxV2T; KLGIgtEC: if (empty($data["\x68\x6f\163\164"])) { goto yZ37L1YW; } goto oaAQZGw5; Fir3rx37: $qry["\150\x6f\163\x74"] = $host; goto Ek0NCYpI; JOIBkG5b: if (!empty($this->data["\x69\144"])) { goto JBCJvCzY; } goto irHrxSal; Ek0NCYpI: $qry["\x69\144"] = $id; goto I5gy1wKk; yD1cev2Z: $baseURL = \getLoadBalancerRand(); goto MwSJmZ27; b_l_T3KG: Pt4Onh37: goto dy_N3aq0; Y84MMc1P: $qry["\163\x6f\x75\162\143\x65"] = "\144\x62"; goto JqhmCg2L; YAfResIa: courElw1: goto Y84MMc1P; iyHn6aWi: $uid = $this->currentUser["\x69\144"] ?? "\60"; goto bh7oZc41; agsE3WLY: $uid = $data["\x75\x69\x64"]; goto YAfResIa; I5gy1wKk: $qry["\x75\x69\x64"] = $this->currentUser["\151\144"] ?? "\60"; goto SZqcI743; gyMbAjzA: if (empty($qry["\x69\x64"])) { goto Xzy1Fcef; } goto yD1cev2Z; JqhmCg2L: $qry["\151\144"] = $id; goto vuDPrvaz; MefwvjEu: $hosts = [...$hosts, ...$alternatives]; goto nTl_ZT37; LWJ0noVX: $qry = []; goto d34dwS3E; C7XoZA3U: } protected function getSubtitles(): string { goto plPtpeom; g8HzjOJU: return $this->notValid(); goto WstSUHaP; plPtpeom: if (!empty($this->data["\x69\x64"])) { goto jgc7KJEO; } goto g8HzjOJU; vLguLyco: foreach ($list as $dt) { goto x5aiU2Yc; ZESpfC7x: $data[] = ["\x6e\141\155\x65" => $dt["\x6c\141\x6e\x67\x75\141\147\x65"], "\x75\x72\154" => $link]; goto jplbtjWy; xooQXrrH: CK1jhZb9: goto nEeH1Wde; x5aiU2Yc: if (\validateUrl($dt["\154\151\156\153"])) { goto FKulzFmk; } goto d2puKsmP; y6NdSeaj: $data[] = ["\156\141\155\x65" => $dt["\x6c\x61\156\147\165\x61\147\145"], "\165\162\x6c" => $dt["\x6c\151\x6e\x6b"]]; goto cpDuEqqn; jplbtjWy: ClFd6Ayy: goto JoykwEsF; d2puKsmP: $link = \decode($dt["\x6c\x69\x6e\x6b"]); goto FVcu8tbY; WBi1ts9x: FKulzFmk: goto y6NdSeaj; FVcu8tbY: if (!$link) { goto ClFd6Ayy; } goto Lj_vhMIP; Lj_vhMIP: $this->tableValidation($this->data["\x69\x64"], "\x76\x69\x64", $this->sub)->update(["\x6c\x69\156\153" => $link]); goto ZESpfC7x; JoykwEsF: goto Psus6lVi; goto WBi1ts9x; cpDuEqqn: Psus6lVi: goto xooQXrrH; nEeH1Wde: } goto LqqsoFmR; WstSUHaP: jgc7KJEO: goto WYFXAKo_; LqqsoFmR: ZwQ1YbV3: goto Kgw66Ad_; Kgw66Ad_: return $this->toJson(1, "\x4f\x4b", $data); goto E0KEwnTG; xOFf0RZB: $list = $this->tableValidation($this->data["\151\x64"], "\x76\x69\144", $this->sub)->get(["\x69\144", "\x6c\x61\x6e\147\165\141\147\x65", "\154\x69\156\x6b"]); goto vLguLyco; WYFXAKo_: $data = []; goto xOFf0RZB; E0KEwnTG: } protected function removePoster(): string { goto SPy4MsSV; URfKgY93: cfqaUDZz: goto Czjot8E1; DYIlkW2y: $getVideo = $this->tableValidation($this->data["\151\x64"], "\x69\144", $this->videos)->getOne(["\x70\x6f\x73\164\145\162"]); goto jbr5jDJz; xzHaenml: return $this->toJson(0, self::MESSAGE_VIDEO_NOT_FOUND); goto VS1vsU7W; H2nATv2O: $updated = false; goto DYIlkW2y; jbr5jDJz: if (empty($getVideo)) { goto m4TCZUdg; } goto QwSWllsu; SPy4MsSV: if (!empty($this->data["\x69\144"])) { goto HyfheViB; } goto xzHaenml; lakLtleP: m4TCZUdg: goto j0rpGD0i; j0rpGD0i: return $this->toJson((int) $updated, $updated ? self::MESSAGE_POSTER_REMOVE_SUCCESS : self::MESSAGE_POSTER_REMOVE_FAIL); goto kbel97RQ; VS1vsU7W: HyfheViB: goto H2nATv2O; aL4Z45oH: @\unlink(App::IMAGES_PATH . $getVideo["\160\157\x73\164\145\x72"]); goto URfKgY93; Czjot8E1: $updated = $this->tableValidation($this->data["\x69\144"], "\x69\144", $this->videos)->update(["\x70\x6f\163\164\145\x72" => '']); goto lakLtleP; QwSWllsu: if (\validateUrl($getVideo["\160\157\163\x74\145\162"])) { goto cfqaUDZz; } goto aL4Z45oH; kbel97RQ: } protected function rename(): string { goto PD9A7zMY; HXvsTMY6: $result = $this->toJson(0, self::MESSAGE_VIDEO_UPDATE_FAIL); goto dkQdjbSO; kcw_rOYs: if (empty($this->data["\x69\144"])) { goto Jat1AD53; } goto QDLPB1Yb; vXKxpaX_: return $this->toJson(0, self::MESSAGE_VIDEO_NOT_FOUND); goto mKDs3oLo; PD9A7zMY: if (!empty($this->data["\x6e\x61\155\x65"])) { goto iWTWNqs1; } goto NiVwsGsV; qT7aCDd3: u5MrxmCD: goto MqcNzxu3; NiVwsGsV: return $this->toJson(0, self::MESSAGE_VIDEO_RENAME_EMPTY); goto VD9UfvY2; QDLPB1Yb: $updated = $this->videos->setCriteria("\151\x64", $this->data["\151\x64"])->update(["\164\151\x74\154\145" => $this->data["\x6e\141\155\145"], "\x75\x70\144\x61\x74\145\144" => \time()]); goto hz9MqLWo; p3lqiiJq: Ng6gDTFX: goto HPToY3G1; VzB5nHQa: Jat1AD53: goto vXKxpaX_; MqcNzxu3: $result = $this->toJson(1, self::MESSAGE_VIDEO_UPDATE_SUCCESS); goto p3lqiiJq; dkQdjbSO: goto Ng6gDTFX; goto qT7aCDd3; hz9MqLWo: if ($updated) { goto u5MrxmCD; } goto HXvsTMY6; HPToY3G1: return $result; goto VzB5nHQa; VD9UfvY2: iWTWNqs1: goto kcw_rOYs; mKDs3oLo: } protected function renameMulti(): string { goto sjRQrgST; RPIrZwwr: $input = \array_filter($input, fn($val, $key) => \is_string($val) && \is_string($key), \ARRAY_FILTER_USE_BOTH); goto J9WMVfhM; sjRQrgST: \parse_str($this->data["\x64\141\x74\141"] ?? '', $input); goto RPIrZwwr; KQavYTZs: $searchX = $input["\162\x65\156\x61\x6d\145\x52\145\160\154\141\143\145\130"] ?? ''; goto YgrhaOha; xLBQViXO: return $this->toJson(0, self::MESSAGE_VIDEO_RENAME_EMPTY); goto JAqVxOy_; KE3Q_diQ: $updated = []; goto KQavYTZs; lk1rlP4X: foreach ($videos as $dt) { goto zWIdhHob; zWIdhHob: $title = $input["\x72\x65\x6e\x61\155\145\x50\x72\145\146\x69\x78"] . $dt["\164\x69\x74\154\x65"]; goto rs7oo0jN; PhmTp2n7: $updated[] = $this->videos->setCriteria("\151\144", $dt["\x69\144"])->update(["\x74\x69\164\154\x65" => $title, "\165\x70\x64\x61\x74\145\144" => \time()]); goto IvUo7eIz; IvUo7eIz: Kqv6Z93D: goto SohyJytQ; Bj8Jos1n: $title = \strtr($title, [$searchX => $replaceY]); goto PhmTp2n7; rs7oo0jN: $title .= $input["\162\x65\x6e\141\x6d\145\x50\157\x73\x74\146\151\170"]; goto Bj8Jos1n; SohyJytQ: } goto RWpPROVy; RWpPROVy: PxC1asub: goto oTRj3c9Z; JAqVxOy_: mSNo4nyj: goto KE3Q_diQ; ExcMANBr: $ids = \array_map(trim(...), \explode("\54", $input["\151\144\x73"])); goto cMF_Grir; DFxZ8ney: return $this->toJson((int) $isUpdated, $isUpdated ? self::MESSAGE_VIDEO_UPDATE_SUCCESS : self::MESSAGE_VIDEO_UPDATE_FAIL); goto W_MF5fR0; J9WMVfhM: if (!(empty($input) || empty($input["\151\x64\x73"]))) { goto mSNo4nyj; } goto xLBQViXO; YgrhaOha: $replaceY = $input["\x72\x65\x6e\141\x6d\145\122\x65\160\154\141\143\x65\x59"] ?? ''; goto ExcMANBr; cMF_Grir: $videos = $this->videos->getWhereIn("\x69\x64", $ids, ["\151\144", "\x74\151\x74\x6c\145"]); goto lk1rlP4X; oTRj3c9Z: $isUpdated = \in_array(true, $updated, true); goto DFxZ8ney; W_MF5fR0: } protected function searchSubtitles(): string { goto qLIlPYNs; uxdGwTM_: qkUyqKNz: goto p2Se27zp; bk4bZlAD: PpMhzxV3: goto aeuKSQ8O; YTTojGo1: $this->subMan->setLimit(0, 10); goto VlCjD_dC; ct0CGw5h: $this->data["\x71"] .= "\x25"; goto cDC_otoB; st_sFmkv: return $this->toCustomJson($result); goto BQqbDHZY; fhBOKhqz: foreach ($list as $dt) { goto NSMCQU2l; lbVFDfPZ: dP7iqamu: goto szGKFlqG; jTkbkvZm: $result[] = ["\x69\144" => $dt["\146\x69\x6c\145\x5f\x6e\141\x6d\145"], "\154\141\142\x65\x6c" => $dt["\x6c\x61\156\147\165\x61\147\145"], "\x76\141\154\165\145" => $host . "\57\165\x70\154\x6f\141\144\163\x2f\x73\x75\142\x74\151\164\154\x65\x73\57" . $dt["\x66\x69\154\145\137\156\x61\x6d\145"]]; goto lbVFDfPZ; NSMCQU2l: $host = \rtrim(MiscHelper::replaceURLScheme($dt["\x68\157\x73\164"]), App::SLASH); goto jTkbkvZm; szGKFlqG: } goto xkKHHtcS; p2Se27zp: $list = $this->subMan->get(["\146\x69\x6c\145\x5f\156\x61\x6d\145", "\150\157\x73\x74", "\154\x61\x6e\147\x75\x61\147\145"]); goto fhBOKhqz; aeuKSQ8O: if (empty($this->data["\161"])) { goto qkUyqKNz; } goto ct0CGw5h; VlCjD_dC: if ($this->isAdmin) { goto PpMhzxV3; } goto jrQMvLEo; i4dQTHeQ: goto kY1hgBrk; goto KyCTSoK_; uHoDA6fA: $this->subMan->setCriteria("\x6c\141\156\147\165\x61\x67\145", $this->data["\x71"], "\114\111\113\x45", "\x4f\x52"); goto uxdGwTM_; Ws3_bfdQ: kY1hgBrk: goto uHoDA6fA; KyCTSoK_: er9Nrt3q: goto SWWkc6Wf; hMQrujEq: $this->subMan->setCriteria("\146\x69\x6c\x65\137\156\x61\155\x65", $this->data["\x71"], "\114\x49\113\105"); goto i4dQTHeQ; qLIlPYNs: $result = []; goto YTTojGo1; cDC_otoB: if (!$this->isAdmin) { goto er9Nrt3q; } goto hMQrujEq; xkKHHtcS: OWYSnTPO: goto st_sFmkv; jrQMvLEo: $this->subMan->setCriteria("\165\151\144", $this->currentUser["\151\x64"] ?? "\x30"); goto bk4bZlAD; SWWkc6Wf: $this->subMan->setCriteria("\146\151\x6c\145\x5f\x6e\141\155\145", $this->data["\x71"], "\x4c\x49\x4b\x45", "\101\116\104"); goto Ws3_bfdQ; BQqbDHZY: } protected function updateStatus(): string { goto gAI_e6pm; eJ4T5dv7: xHyXZZx8: goto qAl0Qhq5; N4P5XjtH: return $this->toJson(0, self::MESSAGE_VIDEO_NOT_FOUND); goto eJ4T5dv7; C9G69udU: return $this->toJson((int) $updated, $updated ? self::MESSAGE_VIDEO_SAVE_SUCCESS : self::MESSAGE_VIDEO_SAVE_FAIL); goto IiIfUIqS; gAI_e6pm: if (!empty($this->data["\x69\x64"])) { goto xHyXZZx8; } goto N4P5XjtH; qAl0Qhq5: $updated = $this->tableValidation($this->data["\151\144"], "\151\144", $this->videos)->update(["\x73\x74\141\x74\x75\x73" => empty($this->data["\163\x6f\165\162\143\x65\163"]) ? 1 : 0]); goto C9G69udU; IiIfUIqS: } public function list(): string { goto RWG5x7eg; bkxqIXk7: if (isset($this->data["\162\145\x63\x65\156\x74"]) && \validateBoolean($this->data["\x72\x65\x63\x65\156\164"])) { goto IthEMWlR; } goto U38BYcai; lMmEl8wS: $sql .= $sqlOrder; goto ZmpKfbLI; OgyAu2lw: $stmt->closeCursor(); goto AGppgiTG; JNKfXm2G: $uid = (int) $this->data["\165\x69\x64"]; goto HWSRIzhk; YZQ_D45P: $sqlStatus = "\40\x41\x4e\104\x20\x60\163\164\x61\x74\165\163\x60\x20\75\40\77"; goto U2gk2I2t; LXwDX6jO: t25t1JwZ: goto zs1edkVH; U2gk2I2t: if (!(isset($this->data["\163\x74\x61\164\165\x73"]) && $this->data["\x73\x74\141\164\165\x73"] !== "\x6e\x75\x6c\154")) { goto mmuMf5Fq; } goto XD82dZV9; XD82dZV9: $sql .= $sqlStatus; goto TrwDkd4f; xCiOY0vy: $sqlNum .= $sqlDmca; goto IRsW5lVT; y6uSXhy1: $sql .= $sqlDmca; goto xCiOY0vy; QkUvhM4Q: hBXqjZ0S: goto JNKfXm2G; Qc7KyzkP: if (!$this->isAdmin) { goto Chc7q90a; } goto PsWDtKpF; LtYibyfL: $sqlOrder = \sprintf($sqlOrderFormat, "\x76\151\145\x77\163", "\x44\x45\123\103"); goto iO6XiAG2; IRsW5lVT: $params[] = (int) $this->data["\144\x6d\143\x61"]; goto LXwDX6jO; r0ifXd3D: Chc7q90a: goto y0wVodTM; qf5G3XY3: o3t3GYVX: goto LtYibyfL; Yt3Fj4SN: $searchQuery = self::createSearchTitle($qry["\x73\x65\x61\162\x63\150"]); goto ZyFEvYNx; LLJflOiP: $sqlNum .= $sqlSearch; goto aWId6VKU; fr2jJH9B: $stmt = null; goto yJSoaaEs; x7l2Wg3k: $sqlNum .= $sqlUid; goto vWtSxIDK; avbHFJ2e: $stmt = $this->vwVideo->rawSelect($sql, $params); goto JfyFpG0e; YU84Z0yX: $params[] = $likeSearch; goto dyTxtQjs; AGppgiTG: XCIJn19x: goto YFvf3HcX; PsWDtKpF: goto wph427it; goto QkUvhM4Q; uCH3ZpiD: b_kJ6zxQ: goto YZQ_D45P; y0wVodTM: $sql .= $sqlUid; goto nEDh8_Mo; KhNKJ9Sv: if (empty($qry["\163\145\141\162\x63\150"])) { goto b_kJ6zxQ; } goto Yt3Fj4SN; JfyFpG0e: $filtered = 0; goto ZWMhvUwz; U38BYcai: goto I1ZvD8gB; goto qf5G3XY3; yJSoaaEs: $data = $this->createDataList($fetchAllData); goto GQgr1QNv; DCbesJ6S: $stmt->closeCursor(); goto WVsb2G6q; BSTi8D6O: $sqlOrder = \sprintf($sqlOrderFormat, $qry["\157\162\x64\145\162\102\171"], $qry["\157\x72\144\145\x72\104\151\x72"]); goto y52PlBQ8; jCL6iFkr: IthEMWlR: goto La4W51Gi; ZzIDgZUp: $params[] = $likeSearch; goto uCH3ZpiD; cWXQwmEk: wph427it: goto KhNKJ9Sv; SCmBhkIk: $sql = \rtrim(\strtr($sql, $replace), "\40\127\110\105\x52\105"); goto v2QdQzA_; sDFrkxSD: $sql = "\123\x45\x4c\105\x43\x54\40\140\x69\x64\140\x2c\xa\40\x20\40\40\x60\x74\x69\x74\x6c\145\x60\x2c\xa\x20\x20\40\x20\x60\150\157\163\x74\140\54\12\40\x20\x20\40\x60\x73\x74\141\164\x75\163\x60\x2c\12\x20\x20\x20\x20\x60\x64\x6d\143\141\140\x2c\xa\40\x20\40\x20\140\x76\x69\x65\167\x73\140\x2c\12\x20\40\x20\x20\140\x6e\141\155\145\x60\x2c\xa\40\40\x20\40\x60\143\x72\145\x61\164\145\144\x60\x2c\12\x20\x20\x20\x20\140\165\x70\x64\141\x74\145\x64\140\54\12\x20\40\40\x20\140\160\157\x73\x74\145\x72\x60\54\12\40\40\x20\x20\x60\x68\x6f\x73\x74\x5f\x69\x64\140\x2c\xa\x20\40\40\x20\140\x73\x6c\x75\147\x60\54\12\x20\40\40\x20\x45\x58\111\x53\124\123\xa\x28\123\105\x4c\x45\x43\x54\40\61\12\106\x52\117\115\40\x60\164\142\x5f\x76\x69\144\145\x6f\163\x5f\x61\154\164\145\162\x6e\141\164\151\166\145\x73\140\40\x60\x61\x6c\x74\x60\12\x57\x48\105\122\105\40\50\140\141\154\164\140\x2e\140\x76\151\144\x60\40\x3d\40\140\166\x77\x5f\x76\x69\x64\x65\157\x73\140\x2e\140\151\x64\x60\x29\51\x20\101\123\x20\140\x68\x61\163\137\x61\x6c\164\140\54\xa\x20\40\40\40\105\x58\111\x53\x54\123\12\50\x53\x45\x4c\x45\x43\124\40\61\12\106\x52\117\115\x20\140\164\x62\x5f\x73\165\142\x74\x69\164\154\145\x73\x60\40\x60\163\165\142\140\xa\127\110\105\122\105\x20\50\140\163\x75\x62\140\56\x60\166\x69\x64\140\x20\x3d\x20\140\x76\167\137\166\151\x64\145\x6f\163\x60\56\140\151\x64\140\51\x29\40\x41\x53\40\140\x68\141\163\137\163\x75\142\140\12\106\122\117\115\12\x28\123\x45\114\x45\103\124\x20\x60\x76\140\56\140\x69\144\x60\54\12\x20\40\x20\40\x20\x20\x20\40\x60\x76\x60\56\140\164\x69\x74\x6c\x65\x60\x2c\xa\40\x20\x20\x20\x20\40\x20\x20\x60\166\140\56\140\x68\x6f\163\164\x60\54\12\40\40\x20\x20\x20\40\x20\x20\x60\166\140\x2e\140\x68\157\163\x74\137\151\x64\140\54\12\40\40\40\x20\x20\x20\x20\x20\x60\x76\x60\x2e\140\165\151\144\x60\54\xa\x20\x20\x20\40\x20\40\x20\40\140\166\x60\56\140\x63\162\x65\141\x74\145\144\140\x2c\12\40\x20\40\x20\40\x20\40\40\140\166\x60\56\140\x75\x70\144\x61\x74\x65\x64\140\x2c\12\x20\40\x20\40\x20\40\x20\x20\140\166\x60\56\x60\160\x6f\x73\164\x65\x72\140\x2c\xa\40\x20\x20\40\40\40\40\x20\x60\166\x60\56\140\163\x74\141\x74\165\163\x60\54\xa\x20\40\x20\x20\40\40\40\x20\140\166\140\x2e\x60\x76\151\x65\x77\163\x60\54\12\x20\40\x20\x20\40\x20\x20\40\x60\166\x60\56\140\x64\x6d\x63\x61\x60\x2c\12\40\x20\40\40\x20\x20\40\x20\140\x76\140\56\x60\x73\154\x75\x67\x60\x2c\12\40\x20\40\40\40\x20\x20\x20\x60\x75\140\x2e\140\x6e\x61\x6d\145\x60\xa\106\x52\x4f\x4d\x20\140\164\x62\137\x76\x69\144\x65\157\x73\x60\x20\140\166\x60\xa\112\117\111\x4e\40\x60\x74\x62\x5f\x75\x73\x65\x72\163\x60\40\x60\x75\x60\x20\x4f\116\x20\x60\165\140\x2e\x60\x69\x64\140\40\x3d\40\x60\166\140\56\x60\165\151\x64\x60\51\x20\140\166\x77\x5f\166\x69\x64\145\x6f\163\140\12\127\110\x45\122\105"; goto WhWLT_Ka; GQgr1QNv: $sql = \rtrim(\strtr($sqlNum, $replace), "\x20\x57\110\x45\122\x45"); goto avbHFJ2e; xRlBAkky: $replace = ["\x57\110\x45\122\105\x20\x41\x4e\x44" => "\x57\110\105\x52\x45", "\x57\x48\x45\122\x45\40\117\x52\x44\x45\x52" => "\x4f\x52\104\x45\x52", "\x57\x48\105\x52\105\40\x4c\111\x4d\111\x54" => "\x4c\111\115\111\x54"]; goto SCmBhkIk; BmrbuDcU: $fetchAllData = $stmt->fetchAll(); goto DCbesJ6S; YFvf3HcX: $stmt = null; goto E2GI3k8X; ZmpKfbLI: $sql .= \sprintf("\x20\x4c\x49\x4d\111\x54\40\x25\144\x2c\x20\x25\x64", $qry["\x73\164\141\x72\x74"], $qry["\x6c\145\156\147\x74\x68"]); goto xRlBAkky; NJ5F2dHA: t0sLX8CY: goto sIV3y7co; bcDDfN70: mmuMf5Fq: goto cDXGmaIy; cDXGmaIy: $sqlDmca = "\x20\101\x4e\104\x20\x60\144\x6d\x63\141\x60\40\x3d\40\x3f"; goto en23Jmgo; RWG5x7eg: if (!($this->currentUser === null)) { goto t0sLX8CY; } goto TQ2oLb3Z; umGjgMPh: goto wph427it; goto r0ifXd3D; ZrvfCMCN: $params[] = (int) $this->data["\x73\x74\141\x74\165\x73"]; goto bcDDfN70; TrwDkd4f: $sqlNum .= $sqlStatus; goto ZrvfCMCN; iO6XiAG2: goto I1ZvD8gB; goto jCL6iFkr; v2QdQzA_: $stmt = $this->vwVideo->rawSelect($sql, $params); goto R_3gvj32; geQzw9Qg: $params[] = $likeSearch; goto YU84Z0yX; U4qi6j1b: $params[] = $likeSearch; goto ZzIDgZUp; nEDh8_Mo: $sqlNum .= $sqlUid; goto rfXtG0Bb; TQ2oLb3Z: return $this->createJsonResponse($this->toDataTablesJson()); goto NJ5F2dHA; La4W51Gi: $sqlOrder = \sprintf($sqlOrderFormat, "\x63\162\x65\x61\x74\145\x64", "\x44\105\123\x43"); goto npjofbw7; InIOLywX: $sql .= $sqlSearch; goto LLJflOiP; ZWMhvUwz: if (!$stmt) { goto XCIJn19x; } goto J2FIY23j; J2FIY23j: $filtered = (int) $stmt->fetchColumn(); goto OgyAu2lw; zs1edkVH: $sqlOrderFormat = "\40\117\x52\104\105\x52\40\102\x59\x20\45\163\x20\45\x73"; goto BSTi8D6O; r6jcPffk: $qry["\x6f\162\x64\145\162\104\x69\x72"] = \sanitizeHtml($this->data["\x6f\x72\144\145\162"][0]["\144\x69\x72"] ?? "\x41\123\x43"); goto sDFrkxSD; WhWLT_Ka: $params = []; goto qMYSC3cE; y52PlBQ8: if (isset($this->data["\160\165\160\165\154\141\162"]) && \validateBoolean($this->data["\x70\165\160\165\154\x61\x72"])) { goto o3t3GYVX; } goto bkxqIXk7; l80gXwB1: if ($this->isAdmin && !empty($this->data["\165\151\144"])) { goto hBXqjZ0S; } goto Qc7KyzkP; MadqmUhh: $likeSearch = $qry["\x73\x65\141\162\143\150"] . "\x25"; goto geQzw9Qg; Pivbp4JH: if (!$stmt) { goto Z_yflTD6; } goto BmrbuDcU; en23Jmgo: if (!(isset($this->data["\x64\x6d\x63\x61"]) && $this->data["\144\155\143\x61"] !== "\156\165\x6c\x6c")) { goto t25t1JwZ; } goto y6uSXhy1; sIV3y7co: $qry = $this->extractDatatablesQry($this->data, $this->listColumns, "\165\x70\x64\x61\x74\x65\144", "\x64\145\x73\x63"); goto r6jcPffk; qMYSC3cE: $sqlNum = "\x53\105\x4c\105\103\x54\x20\103\117\125\116\124\50\52\x29\40\x41\123\x20\152\155\x6c\12\x46\122\x4f\x4d\xa\x28\x53\x45\114\x45\x43\x54\x20\x60\x76\x60\x2e\x60\x69\144\x60\54\12\40\40\x20\40\x20\40\x20\x20\140\x76\140\56\140\164\x69\x74\154\145\140\54\12\x20\40\40\x20\x20\40\40\40\x60\166\140\56\x60\150\157\x73\x74\x60\54\xa\x20\x20\40\40\x20\x20\x20\x20\x60\x76\140\56\x60\150\x6f\x73\164\x5f\151\x64\140\x2c\xa\40\x20\x20\40\40\x20\x20\x20\140\x76\x60\x2e\140\x75\x69\144\x60\54\xa\40\x20\x20\x20\x20\40\x20\x20\140\x76\140\56\140\143\162\x65\141\x74\x65\x64\x60\54\xa\x20\40\40\40\40\x20\40\x20\x60\166\x60\x2e\x60\165\160\x64\141\x74\x65\144\140\54\12\40\x20\40\x20\x20\x20\40\x20\140\x76\140\x2e\140\160\x6f\x73\164\145\x72\140\x2c\xa\40\40\x20\x20\x20\40\40\40\x60\x76\x60\56\140\x73\x74\141\164\x75\163\140\x2c\12\x20\x20\x20\x20\x20\40\x20\40\140\x76\x60\x2e\x60\x76\151\145\167\x73\x60\54\12\x20\40\40\x20\40\x20\x20\40\140\166\140\x2e\x60\144\155\143\x61\140\54\xa\x20\40\x20\40\x20\x20\40\x20\140\166\140\56\140\x73\154\x75\147\x60\x2c\12\40\x20\x20\40\x20\x20\40\x20\x60\165\x60\x2e\x60\156\x61\x6d\x65\x60\xa\x46\122\117\115\x20\x60\x74\x62\137\166\151\144\145\157\x73\x60\x20\140\166\140\12\112\117\111\x4e\x20\x60\x74\x62\x5f\x75\163\145\x72\x73\x60\x20\x60\165\140\40\117\116\x20\x60\165\x60\x2e\x60\151\x64\x60\40\x3d\x20\140\x76\x60\56\x60\165\151\144\140\51\40\x60\x76\167\137\166\x69\144\x65\157\x73\140\xa\x57\x48\x45\122\105"; goto QOyy8pUz; aWId6VKU: $params = [...$params, ...$searchQuery["\x70\141\162\x61\155\163"]]; goto dwVbw2uc; ZyFEvYNx: $sqlSearch = \sprintf("\40\x41\x4e\104\40\50\45\163\40\x4f\122\40\140\x69\144\140\x20\75\x20\77\x20\117\122\x20\x60\x68\157\x73\x74\x60\40\x4c\x49\113\105\x20\77\x20\117\x52\40\x60\150\x6f\x73\x74\137\151\144\x60\40\x4c\111\113\x45\x20\x3f\12\x20\40\x20\x20\x20\x20\40\x20\x20\x20\40\40\40\40\40\40\x4f\122\x20\x60\156\141\x6d\145\x60\x20\114\x49\113\105\x20\x3f\x20\117\122\40\140\x70\157\x73\x74\145\x72\140\x20\114\x49\x4b\105\x20\x3f\x20\x4f\x52\40\x60\x73\x6c\x75\147\140\x20\x4c\111\113\105\x20\77\x29", $searchQuery["\163\161\x6c"]); goto InIOLywX; dyTxtQjs: $params[] = $likeSearch; goto U4qi6j1b; rfXtG0Bb: $params[] = $this->currentUser["\x69\x64"] ?? "\60"; goto cWXQwmEk; R_3gvj32: $fetchAllData = []; goto Pivbp4JH; HWSRIzhk: $sql .= $sqlUid; goto x7l2Wg3k; dwVbw2uc: $params[] = $qry["\163\x65\141\162\x63\150"]; goto MadqmUhh; WVsb2G6q: Z_yflTD6: goto fr2jJH9B; E2GI3k8X: return $this->createJsonResponse($this->toDataTablesJson($data, $this->videos->getTotalRows(), $filtered)); goto BJNV6LA1; npjofbw7: I1ZvD8gB: goto lMmEl8wS; vWtSxIDK: $params[] = $uid; goto umGjgMPh; QOyy8pUz: $sqlUid = "\40\x60\x75\151\x64\x60\40\x3d\40\77"; goto l80gXwB1; BJNV6LA1: } public function response(): string { return $this->defaultResponse($this); } }
+/* Deobfuscated with Pyxsoft Anti Malware - https://www.pyxsoft.com */
+
+declare(strict_types = 1) ;
+namespace GDPlayer\Ajax;
+use GDPlayer\Config\App;
+use GDPlayer\Core\Hosting;
+use GDPlayer\External\Maxmind;
+use GDPlayer\Helper\MiscHelper;
+use GDPlayer\Helper\SourceHelper;
+use GDPlayer\Model\Subtitle;
+use GDPlayer\Model\SubtitleManager;
+use GDPlayer\Model\Video;
+use GDPlayer\Model\VideoAlternative;
+use GDPlayer\Model\ViewVideo;
+use GDPlayer\Service\Upload;
+use Psr\Http\Message\ServerRequestInterface;
+final class VideoAjax extends\GDPlayer\Helper\AjaxHelper {
+    private const MESSAGE_POSTER_REMOVE_FAIL = 'The poster failed to remove';
+    private const MESSAGE_POSTER_REMOVE_SUCCESS = 'The poster has been successfully removed';
+    private const MESSAGE_SUBTITLE_DELETE_FAIL = 'The subtitle failed to remove';
+    private const MESSAGE_SUBTITLE_DELETE_SUCCESS = 'The subtitle has been successfully removed';
+    private const MESSAGE_SUBTITLE_NOT_FOUND = 'The subtitle was not found';
+    private const MESSAGE_SUBTITLE_UPDATE_FAIL = 'The subtitle file failed to update';
+    private const MESSAGE_SUBTITLE_UPDATE_SUCCESS = 'The subtitle file has been successfully updated';
+    private const MESSAGE_SUBTITLE_UPLOAD_FAIL = 'The subtitle file failed to upload';
+    private const MESSAGE_SUBTITLE_UPLOAD_SUCCESS = 'The subtitle file has been successfully uploaded';
+    private const MESSAGE_SUBTITLE_URL_INVALID = 'The subtitle URL is invalid';
+    private const MESSAGE_VIDEO_DELETE_FAIL = 'The video failed to delete';
+    private const MESSAGE_VIDEO_DELETE_SUCCESS = 'The video has been successfully deleted';
+    private const MESSAGE_VIDEO_NOT_FOUND = 'The video was not found';
+    private const MESSAGE_VIDEO_RENAME_EMPTY = 'The video title is invalid';
+    private const MESSAGE_VIDEO_SAVE_FAIL = 'The new video failed to save';
+    private const MESSAGE_VIDEO_SAVE_SUCCESS = 'The new video has been saved successfully';
+    private const MESSAGE_VIDEO_UPDATE_FAIL = 'The video failed to update';
+    private const MESSAGE_VIDEO_UPDATE_SUCCESS = 'The video has been successfully updated';
+    private Hosting $hosting;
+    private Subtitle $sub;
+    private SubtitleManager $subMan;
+    private VideoAlternative $vAlt;
+    private Video $videos;
+    private ViewVideo $vwVideo;
+    protected array $listColumns = array('id', 'title', 'host', 'slug', 'status', 'dmca', 'id', 'views', 'name', 'created', 'updated', 'poster', 'host_id');
+    public function __construct(protected ServerRequestInterface $request) {
+        parent::__construct($this->request);
+        $this->hosting = new Hosting();
+        $this->sub = new Subtitle();
+        $this->subMan = new SubtitleManager();
+        $this->videos = new Video();
+        $this->vAlt = new VideoAlternative();
+        $this->vwVideo = new ViewVideo();
+    }
+    public function __debugInfo(): array {
+        return App::info();
+    }
+    private function createDataList(array $list = array()): array {
+        if (empty($list)) {
+            return array();
+        }
+        $result = array();
+        $e = BASE_URL . ($this->config->get('slug_embed') ?? 'e');
+        $d = BASE_URL . ($this->config->get('slug_download') ?? 'd');
+        $i = $this->config->get('iframe_code');
+        if (!\is_string($i) || empty($i)) {
+            $iframe = '<iframe frameborder="0" width="640" height="320" src="%s" allowfullscreen></iframe>';
+        } else {
+            $iframe = $i;
+        }
+        $iframe = \str_replace('{embed_url}', '%s', $iframe);
+        foreach($list as $dt) {
+            $newData = $dt;
+            $newData['DT_RowId'] = $dt['id'];
+            $newData['title'] = \sanitizeHtml($dt['title']);
+            $newData['poster'] = \rawurldecode($dt['poster']);
+            $newData['poster_url'] = MiscHelper::posterParser($newData['poster']);
+            $newData['link'] = $this->hosting->setHost($dt['host'])->setID($dt['host_id'])->getDownloadLink();
+            $slug = $dt['slug'];
+            if (empty($dt['slug'])) {
+                $slug = \createSlug();
+                $this->videos->setCriteria('id', $dt['id'])->update(array('slug' => $slug));
+                $newData['slug'] = $slug;
+            }
+            $newData['slug'] = $slug;
+            $embedUrl = $e . App::SLASH . $slug;
+            $newData['actions']['download'] = $d . App::SLASH . $slug;
+            $newData['actions']['embed'] = $embedUrl;
+            $newData['actions']['embed_code'] = \sanitizeHtml(\createIframe($embedUrl, $dt['title']));
+            $result[] = $newData;
+        }
+        return $result;
+    }
+    private static function createSearchTitle(string $title = ''): array {
+        $title = \sanitizeHtml($title);
+        $queries = array('`host` = ?', '`host_id` = ?', '`title` = ?', '`title` LIKE ?');
+        $params = array($title, $title, $title, $title . '%');
+        $titles = \array_values(\array_filter(\explode(' ', $title)));
+        if (\count($titles) > 1) {
+            foreach($titles as $tt) {
+                $queries[] = '`title` LIKE ?';
+                $params[] = $tt . '%';
+            }
+        }
+        $queries[] = '`vw_videos`.id IN (SELECT DISTINCT va.vid FROM `tb_videos_alternatives` va
+        WHERE va.`host` = ? OR va.`host_id` = ?
+        OR va.`host` LIKE ? OR va.`host_id` LIKE ?)';
+        $params[] = $title;
+        $params[] = $title;
+        $params[] = $title . '%';
+        $params[] = $title . '%';
+        return array('sql' => '`vw_videos`.id IN (SELECT DISTINCT va.vid FROM `tb_videos_alternatives` va
+        WHERE va.`host` = ? OR va.`host_id` = ?
+        OR va.`host` LIKE ? OR va.`host_id` LIKE ?)', 'params' => $params);
+    }
+    protected function delete(): string {
+        if (empty($this->data['id'])) {
+            return $this->toJson(0, self::MESSAGE_VIDEO_NOT_FOUND);
+        }
+        $deleted = $this->tableValidation($this->data['id'], 'id', $this->videos)->delete();
+        return $this->toJson((int)$deleted, $deleted ? self::MESSAGE_VIDEO_DELETE_SUCCESS : self::MESSAGE_VIDEO_DELETE_FAIL);
+    }
+    protected function deleteByHostnames(): string {
+        if (!$this->isAdmin || empty($this->data['hostnames'])) {
+            return $this->toJson(0, self::MESSAGE_VIDEO_DELETE_FAIL);
+        }
+        $deleted = array();
+        foreach($this->data['hostnames'] as $hostname) {
+            $deleted[] = $this->videos->setCriteria('host', $hostname)->delete();
+        }
+        $isDeleted = \in_array(true, $deleted, true);
+        return $this->toJson((int)$isDeleted, $isDeleted ? self::MESSAGE_VIDEO_DELETE_SUCCESS : self::MESSAGE_VIDEO_DELETE_FAIL);
+    }
+    protected function deleteSubtitle(): string {
+        if (empty($this->data['id'])) {
+            return $this->toJson(0, self::MESSAGE_SUBTITLE_DELETE_FAIL);
+        }
+        $deleted = $this->tableValidation($this->data['id'], 'id', $this->sub)->delete();
+        return $this->toJson((int)$deleted, $deleted ? self::MESSAGE_SUBTITLE_DELETE_SUCCESS : self::MESSAGE_SUBTITLE_DELETE_FAIL);
+    }
+    protected function dmcaTakedown(): string {
+        if (empty($this->data['id']) || !isset($this->data['takedown']) || !$this->isAdmin) {
+            return $this->toJson(0, self::MESSAGE_VIDEO_UPDATE_FAIL);
+        }
+        $updated = $this->tableValidation($this->data['id'], 'id', $this->videos)->update(array('dmca' => (int)$this->data['takedown'], 'updated' => \time()));
+        return $this->toJson((int)$updated, $updated ? self::MESSAGE_VIDEO_UPDATE_SUCCESS : self::MESSAGE_VIDEO_UPDATE_FAIL);
+    }
+    protected function editSubtitle(): string {
+        if (!empty($this->data['editSubId'])) {
+            return $this->editSubtitleValidation($this->data['editSubType'] ?? 'url');
+        }
+        return $this->toJson(0, self::MESSAGE_SUBTITLE_NOT_FOUND);
+    }
+    protected function editSubtitleValidation(string $type = ''): string {
+        $lang = $this->data['editSubLang'] ?? 'Unknown CC';
+        if ($type === 'url' && \validateUrl($this->data['editSubURL'])) {
+            $updated = $this->tableValidation($this->data['editSubId'], 'id', $this->sub)->update(array('link' => $this->data['editSubURL'], 'language' => $lang, 'updated' => \time()));
+            if ($updated) {
+                $result = $this->toJson(1, self::MESSAGE_SUBTITLE_UPDATE_SUCCESS, array('id' => $this->data['editSubId'], 'lang' => $lang, 'sub' => $this->data['editSubURL']));
+            } else {
+                $result = $this->toJson(0, self::MESSAGE_SUBTITLE_UPDATE_FAIL);
+            }
+            return $result;
+        }
+        if (!($type === 'file' && !empty($this->files['editSubFile']))) {
+            return $this->toJson(0, self::MESSAGE_SUBTITLE_URL_INVALID);
+        }
+        $result = $this->toJson(0, self::MESSAGE_SUBTITLE_UPLOAD_FAIL);
+        $subtitleFile = Upload::uploadSubtitleFile($this->files['editSubFile']);
+        if ($subtitleFile) {
+            $basename = \basename($subtitleFile);
+            $filesize = \filesize($subtitleFile) ?: 0;
+            $subtitleUrl = App::SUBTITLES_BASEURL . $basename;
+            $updated = $this->tableValidation($this->data['editSubId'], 'id', $this->sub)->update(array('link' => $subtitleUrl, 'language' => $lang));
+            if ($updated) {
+                $time = \time();
+                $this->subMan->insert(array('file_name' => $basename, 'file_size' => $filesize, 'file_type' => SourceHelper::getRealMimeType($subtitleFile), 'language' => $lang, 'created' => $time, 'updated' => $time, 'uid' => $this->currentUser['id'] ?? '0', 'host' => BASE_URL));
+                $result = $this->toJson(1, self::MESSAGE_SUBTITLE_UPLOAD_SUCCESS, array('id' => $this->data['editSubId'], 'lang' => $lang, 'sub' => $subtitleUrl));
+            }
+        }
+        return $result;
+    }
+    protected function getAlternatives(): string {
+        if (empty($this->data['id'])) {
+            return $this->notValid();
+        }
+        $hosts = array();
+        $getVideo = $this->tableValidation($this->data['id'], 'id', $this->videos)->getOne(array('host', 'host_id'));
+        if (!empty($getVideo)) {
+            $this->hosting->setHost($getVideo['host']);
+            $this->hosting->setID($getVideo['host_id']);
+            $hosts[] = array('host' => $getVideo['host'], 'url' => $this->hosting->getDownloadLink());
+        }
+        $getVideoAlt = $this->vAlt->setCriteria('vid', $this->data['id'])->get(array('host', 'host_id'));
+        foreach($getVideoAlt as $dt) {
+            $this->hosting->setHost($dt['host']);
+            $this->hosting->setID($dt['host_id']);
+            $hosts[] = array('host' => $dt['host'], 'url' => $this->hosting->getDownloadLink());
+        }
+        return $this->toJson(1, 'OK', $hosts);
+    }
+    protected function getServer(): string {
+        if (empty($this->data['id'])) {
+            return $this->notAuthorize();
+        }
+        $id = $this->data['id'];
+        $token = $this->security->encryptURL((new Maxmind())->getIP());
+        $useTitleAsSlug = \validateBoolean($this->data['useTitleAsSlug'] ?? false);
+        $uid = $this->currentUser['id'] ?? '0';
+        $hosts = array();
+        $qry = array();
+        $qry['saved'] = true;
+        $qry['token'] = $token;
+        $qry['useTitleAsSlug'] = $useTitleAsSlug;
+        if (\is_numeric($id)) {
+            $data = $this->videos->setCriteria('id', $id)->getOne(array('uid', 'host'));
+            if (!empty($data['host'])) {
+                $hosts[] = $data['host'];
+            }
+            if (!empty($data['uid'])) {
+                $uid = $data['uid'];
+            }
+            $qry['source'] = 'db';
+            $qry['id'] = $id;
+            $qry['uid'] = $uid;
+            $alternatives = \array_column($this->vAlt->setCriteria('vid', $id)->get(array('host')), 'host');
+            $hosts = array(...$hosts, ...$alternatives);
+        } elseif(\validateUrl($id)) {
+            $this->hosting->setURL($id);
+            $id = $this->hosting->getID();
+            $host = $this->hosting->getHost();
+            $hosts[] = $host;
+            $qry['host'] = $host;
+            $qry['id'] = $id;
+            $qry['uid'] = $this->currentUser['id'] ?? '0';
+        }
+        if (empty($qry['id'])) {
+            return $this->toJson(0, self::MESSAGE_VIDEO_NOT_FOUND);
+        }
+        $baseURL = \getLoadBalancerRand();
+        $apiUrl = $baseURL . 'api/?';
+        $apiUrl .= $this->security->encryptURL(\http_build_query($qry));
+        $apiUrl .= '-,' . $this->security->encryptURL('kntlMmkLuCoeg');
+        return $this->toJson(1, 'OK', $apiUrl);
+    }
+    protected function getSubtitles(): string {
+        if (empty($this->data['id'])) {
+            return $this->notValid();
+        }
+        $data = array();
+        $list = $this->tableValidation($this->data['id'], 'vid', $this->sub)->get(array('id', 'language', 'link'));
+        foreach($list as $dt) {
+            if (\validateUrl($dt['link'])) {
+                $data[] = array('name' => $dt['language'], 'url' => $dt['link']);
+            } else {
+                $link = \decode($dt['link']);
+                if ($link) {
+                    $this->tableValidation($this->data['id'], 'vid', $this->sub)->update(array('link' => $link));
+                    $data[] = array('name' => $dt['language'], 'url' => $link);
+                }
+            }
+        }
+        return $this->toJson(1, 'OK', $data);
+    }
+    protected function removePoster(): string {
+        if (empty($this->data['id'])) {
+            return $this->toJson(0, self::MESSAGE_VIDEO_NOT_FOUND);
+        }
+        $updated = false;
+        $getVideo = $this->tableValidation($this->data['id'], 'id', $this->videos)->getOne(array('poster'));
+        if (!empty($getVideo)) {
+            if (!\validateUrl($getVideo['poster'])) {
+                @\unlink(App::IMAGES_PATH . $getVideo['poster']);
+            }
+            $updated = $this->tableValidation($this->data['id'], 'id', $this->videos)->update(array('poster' => ''));
+        }
+        return $this->toJson((int)$updated, $updated ? self::MESSAGE_POSTER_REMOVE_SUCCESS : self::MESSAGE_POSTER_REMOVE_FAIL);
+    }
+    protected function rename(): string {
+        if (empty($this->data['name'])) {
+            return $this->toJson(0, self::MESSAGE_VIDEO_RENAME_EMPTY);
+        }
+        if (empty($this->data['id'])) {
+            return $this->toJson(0, self::MESSAGE_VIDEO_NOT_FOUND);
+        }
+        $updated = $this->videos->setCriteria('id', $this->data['id'])->update(array('title' => $this->data['name'], 'updated' => \time()));
+        if ($updated) {
+            $result = $this->toJson(1, self::MESSAGE_VIDEO_UPDATE_SUCCESS);
+        } else {
+            $result = $this->toJson(0, self::MESSAGE_VIDEO_UPDATE_FAIL);
+        }
+        return $result;
+    }
+    protected function renameMulti(): string {
+        \parse_str($this->data['data'] ?? '', $input);
+        $input = \array_filter($input, fn($val, $key) => \is_string($val) && \is_string($key), \ARRAY_FILTER_USE_BOTH);
+        if (empty($input) || empty($input['ids'])) {
+            return $this->toJson(0, self::MESSAGE_VIDEO_RENAME_EMPTY);
+        }
+        $updated = array();
+        $searchX = $input['renameReplaceX'] ?? '';
+        $replaceY = $input['renameReplaceY'] ?? '';
+        $ids = \array_map(trim(...), \explode(',', $input['ids']));
+        $videos = $this->videos->getWhereIn('id', $ids, array('id', 'title'));
+        foreach($videos as $dt) {
+            $title = $input['renamePrefix'] . $dt['title'];
+            $title .= $input['renamePostfix'];
+            $title = \strtr($title, array($searchX => $replaceY));
+            $updated[] = $this->videos->setCriteria('id', $dt['id'])->update(array('title' => $title, 'updated' => \time()));
+        }
+        $isUpdated = \in_array(true, $updated, true);
+        return $this->toJson((int)$isUpdated, $isUpdated ? self::MESSAGE_VIDEO_UPDATE_SUCCESS : self::MESSAGE_VIDEO_UPDATE_FAIL);
+    }
+    protected function searchSubtitles(): string {
+        $result = array();
+        $this->subMan->setLimit(0, 10);
+        if (!($this->isAdmin)) {
+            $this->subMan->setCriteria('uid', $this->currentUser['id'] ?? '0');
+        }
+        if (!empty($this->data['q'])) {
+            $this->data['q'] .= '%';
+            if ($this->isAdmin) {
+                $this->subMan->setCriteria('file_name', $this->data['q'], 'LIKE');
+            } else {
+                $this->subMan->setCriteria('file_name', $this->data['q'], 'LIKE', 'AND');
+            }
+            $this->subMan->setCriteria('language', $this->data['q'], 'LIKE', 'OR');
+        }
+        $list = $this->subMan->get(array('file_name', 'host', 'language'));
+        foreach($list as $dt) {
+            $host = \rtrim(MiscHelper::replaceURLScheme($dt['host']), App::SLASH);
+            $result[] = array('id' => $dt['file_name'], 'label' => $dt['language'], 'value' => $host . '/uploads/subtitles/' . $dt['file_name']);
+        }
+        return $this->toCustomJson($result);
+    }
+    protected function updateStatus(): string {
+        if (empty($this->data['id'])) {
+            return $this->toJson(0, self::MESSAGE_VIDEO_NOT_FOUND);
+        }
+        $updated = $this->tableValidation($this->data['id'], 'id', $this->videos)->update(array('status' => empty($this->data['sources']) ? 1 : 0));
+        return $this->toJson((int)$updated, $updated ? self::MESSAGE_VIDEO_SAVE_SUCCESS : self::MESSAGE_VIDEO_SAVE_FAIL);
+    }
+    public function list(): string {
+        if ($this->currentUser === null) {
+            return $this->createJsonResponse($this->toDataTablesJson());
+        }
+        $qry = $this->extractDatatablesQry($this->data, $this->listColumns, 'updated', 'desc');
+        $qry['orderDir'] = \sanitizeHtml($this->data['order'][0]['dir'] ?? 'ASC');
+        $sql = 'SELECT `id`,
+    `title`,
+    `host`,
+    `status`,
+    `dmca`,
+    `views`,
+    `name`,
+    `created`,
+    `updated`,
+    `poster`,
+    `host_id`,
+    `slug`,
+    EXISTS
+(SELECT 1
+FROM `tb_videos_alternatives` `alt`
+WHERE (`alt`.`vid` = `vw_videos`.`id`)) AS `has_alt`,
+    EXISTS
+(SELECT 1
+FROM `tb_subtitles` `sub`
+WHERE (`sub`.`vid` = `vw_videos`.`id`)) AS `has_sub`
+FROM
+(SELECT `v`.`id`,
+        `v`.`title`,
+        `v`.`host`,
+        `v`.`host_id`,
+        `v`.`uid`,
+        `v`.`created`,
+        `v`.`updated`,
+        `v`.`poster`,
+        `v`.`status`,
+        `v`.`views`,
+        `v`.`dmca`,
+        `v`.`slug`,
+        `u`.`name`
+FROM `tb_videos` `v`
+JOIN `tb_users` `u` ON `u`.`id` = `v`.`uid`) `vw_videos`
+WHERE';
+        $params = array();
+        $sqlNum = 'SELECT COUNT(*) AS jml
+FROM
+(SELECT `v`.`id`,
+        `v`.`title`,
+        `v`.`host`,
+        `v`.`host_id`,
+        `v`.`uid`,
+        `v`.`created`,
+        `v`.`updated`,
+        `v`.`poster`,
+        `v`.`status`,
+        `v`.`views`,
+        `v`.`dmca`,
+        `v`.`slug`,
+        `u`.`name`
+FROM `tb_videos` `v`
+JOIN `tb_users` `u` ON `u`.`id` = `v`.`uid`) `vw_videos`
+WHERE';
+        if ($this->isAdmin && !empty($this->data['uid'])) {
+            $uid = (int)$this->data['uid'];
+            $sql .= ' `uid` = ?';
+            $sqlNum .= ' `uid` = ?';
+            $params[] = $uid;
+        } elseif(!$this->isAdmin) {
+            $sql .= ' `uid` = ?';
+            $sqlNum .= ' `uid` = ?';
+            $params[] = $this->currentUser['id'] ?? '0';
+        }
+        if (!empty($qry['search'])) {
+            $searchQuery = self::createSearchTitle($qry['search']);
+            $sqlSearch = \sprintf(' AND (%s OR `id` = ? OR `host` LIKE ? OR `host_id` LIKE ?
+                OR `name` LIKE ? OR `poster` LIKE ? OR `slug` LIKE ?)', $searchQuery['sql']);
+            $sql .= $sqlSearch;
+            $sqlNum .= $sqlSearch;
+            $params = array(...$params, ...$searchQuery['params']);
+            $params[] = $qry['search'];
+            $likeSearch = $qry['search'] . '%';
+            $params[] = $likeSearch;
+            $params[] = $likeSearch;
+            $params[] = $likeSearch;
+            $params[] = $likeSearch;
+            $params[] = $likeSearch;
+        }
+        if (isset($this->data['status']) && $this->data['status'] !== 'null') {
+            $sql .= ' AND `status` = ?';
+            $sqlNum .= ' AND `status` = ?';
+            $params[] = (int)$this->data['status'];
+        }
+        if (isset($this->data['dmca']) && $this->data['dmca'] !== 'null') {
+            $sql .= ' AND `dmca` = ?';
+            $sqlNum .= ' AND `dmca` = ?';
+            $params[] = (int)$this->data['dmca'];
+        }
+        $sqlOrder = \sprintf(' ORDER BY %s %s', $qry['orderBy'], $qry['orderDir']);
+        if (isset($this->data['pupular']) && \validateBoolean($this->data['pupular'])) {
+            $sqlOrder = ' ORDER BY views DESC';
+        } elseif(isset($this->data['recent']) && \validateBoolean($this->data['recent'])) {
+            $sqlOrder = ' ORDER BY created DESC';
+        }
+        $sql .= $sqlOrder;
+        $sql .= \sprintf(' LIMIT %d, %d', $qry['start'], $qry['length']);
+        $replace = array('WHERE AND' => 'WHERE', 'WHERE ORDER' => 'ORDER', 'WHERE LIMIT' => 'LIMIT');
+        $sql = \rtrim(\strtr($sql, $replace), ' WHERE');
+        $stmt = $this->vwVideo->rawSelect($sql, $params);
+        $fetchAllData = array();
+        if ($stmt) {
+            $fetchAllData = $stmt->fetchAll();
+            $stmt->closeCursor();
+        }
+        $stmt = null;
+        $data = $this->createDataList($fetchAllData);
+        $sql = \rtrim(\strtr($sqlNum, $replace), ' WHERE');
+        $stmt = $this->vwVideo->rawSelect($sql, $params);
+        $filtered = 0;
+        if ($stmt) {
+            $filtered = (int)$stmt->fetchColumn();
+            $stmt->closeCursor();
+        }
+        $stmt = null;
+        return $this->createJsonResponse($this->toDataTablesJson($data, $this->videos->getTotalRows(), $filtered));
+    }
+    public function response(): string {
+        return $this->defaultResponse($this);
+    }
+}
