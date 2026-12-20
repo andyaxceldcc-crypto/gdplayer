@@ -1,5 +1,5 @@
 <?php
-/* Deobfuscated with Pyxsoft Anti Malware - https://www.pyxsoft.com */
+
 
 declare(strict_types = 1) ;
 namespace GDPlayer\Ajax;
