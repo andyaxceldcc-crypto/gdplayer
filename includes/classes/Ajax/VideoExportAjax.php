@@ -1,14 +1,136 @@
 <?php
-/*   __________________________________________________
-    |  Obfuscated by YAK Pro - Php Obfuscator  2.0.17  |
-    |              on 2026-08-02 11:48:13              |
-    |    GitHub: https://github.com/pk-fr/yakpro-po    |
-    |__________________________________________________|
-*/
-/*
- * Project: GDPlayer
- * Version: 4.8.2
- * Author: GDPlayer Developer (https://t.me/gdplayerto)
- * Copyright 2020 - 2026 https://github.com/gdplayerto
-*/
- declare (strict_types=1); namespace GDPlayer\Ajax; use GDPlayer\Config\App; use GDPlayer\Core\Hosting; use GDPlayer\Model\Subtitle; use GDPlayer\Model\Video; use GDPlayer\Model\VideoAlternative; use Psr\Http\Message\ServerRequestInterface; final class VideoExportAjax extends \GDPlayer\Helper\AjaxHelper { private const MESSAGE_VIDEO_EXPORT_FAIL = "\126\151\144\145\157\40\x6c\151\163\164\x20\146\x61\151\154\145\144\x20\x74\x6f\x20\x65\170\160\x6f\162\x74"; private const MESSAGE_VIDEO_EXPORT_SUCCESS = "\124\x68\x65\x20\x76\x69\x64\145\157\x20\154\x69\163\164\x20\150\x61\163\40\142\x65\x65\156\40\145\x78\160\157\162\x74\145\x64\40\163\x75\143\x63\x65\163\x73\146\165\154\x6c\171"; private Hosting $hosting; private Subtitle $sub; private VideoAlternative $vAlt; private Video $videos; public function __construct(protected ServerRequestInterface $request) { goto ppYadGEj; JkAbDdxG: $this->vAlt = new VideoAlternative(); goto Vm51GxMU; ppYadGEj: parent::__construct($this->request); goto jd4yR2ae; Vm51GxMU: $this->sub = new Subtitle(); goto zynflB0j; jd4yR2ae: $this->hosting = new Hosting(); goto JkAbDdxG; zynflB0j: $this->videos = new Video(); goto YLYwU1Bp; YLYwU1Bp: } public function __debugInfo(): array { return App::info(); } private static function createSubtitlesHeaders(array $dataList = []): array { goto zBbvfIqU; XXLZG4tM: qIfCdR2w: goto WvImvD_2; vbMypVBe: foreach ($dataList as $data) { goto flH7nIyL; ZsTTQk0I: $subtitlesMaxItems = $cSubtitles; goto U3I72Qgs; flH7nIyL: $cSubtitles = \count($data["\163\165\x62\x74\151\164\x6c\x65\163"] ?? []); goto DUSTie0G; fk1KC4ie: uSqmDpI8: goto CLc9Atsj; DUSTie0G: if (!($subtitlesMaxItems < $cSubtitles)) { goto dAFyPeNz; } goto ZsTTQk0I; U3I72Qgs: dAFyPeNz: goto fk1KC4ie; CLc9Atsj: } goto XXLZG4tM; h5wdFnom: RWqtQIdN: goto bCaMUN9S; zBbvfIqU: $headers = []; goto iPr1EEFl; WvImvD_2: $i = 0; goto ApPnhUnt; bCaMUN9S: $i++; goto FnaigYDH; ApPnhUnt: xw4vAxdr: goto C_pPWYCq; H19eRCYd: $headers[] = "\163\165\x62\x74\x69\x74\x6c\x65\137\x6c\141\x62\145\154"; goto h5wdFnom; XH1gotwe: return $headers; goto clBBc68D; rZfkF5II: vJIB5KQP: goto XH1gotwe; iPr1EEFl: $subtitlesMaxItems = 0; goto vbMypVBe; Ucx1nVkc: $headers[] = "\163\165\x62\x74\x69\164\x6c\x65\137\x75\x72\x6c"; goto H19eRCYd; FnaigYDH: goto xw4vAxdr; goto rZfkF5II; C_pPWYCq: if (!($i < $subtitlesMaxItems)) { goto vJIB5KQP; } goto Ucx1nVkc; clBBc68D: } private static function createVideosHeaders(array $dataList = []): array { goto CN0bQ13R; bsd1i7IZ: return $headers; goto zhP3dXCB; MVWCQwFe: foreach ($dataList as $data) { goto zE2Eb75I; U35mjidQ: if (!($videosMaxItems < $cVideos)) { goto K9zC_ExV; } goto UZXHZmxj; H2DROwWC: fLgN6Rrs: goto aquut89s; UZXHZmxj: $videosMaxItems = $cVideos; goto ZgWjvXaY; zE2Eb75I: $cVideos = \count($data["\x76\x69\x64\x65\x6f\x73"] ?? []); goto U35mjidQ; ZgWjvXaY: K9zC_ExV: goto H2DROwWC; aquut89s: } goto YRQzLcUx; vG9FgfO1: $i++; goto TbJ7k1b9; IAvEVGx7: $headers[] = "\x76\151\x64\145\x6f\x5f\165\162\x6c"; goto USloOOnO; GKlH5opj: D_yOM5t6: goto bsd1i7IZ; VrqxY1MF: $videosMaxItems = 0; goto MVWCQwFe; EKVSnqW1: $i = 0; goto jfpgKQpO; CN0bQ13R: $headers = []; goto VrqxY1MF; fZv_gPsi: if (!($i < $videosMaxItems)) { goto D_yOM5t6; } goto IAvEVGx7; YRQzLcUx: tvwmu8sD: goto EKVSnqW1; jfpgKQpO: LjHVT1Qq: goto fZv_gPsi; USloOOnO: frygRTte: goto vG9FgfO1; TbJ7k1b9: goto LjHVT1Qq; goto GKlH5opj; zhP3dXCB: } private function getSubtitles(int $vid = 0): array { goto k_GdC0wI; ZJdeYC5v: return []; goto j_YMvFxR; okLr9nDn: K8sOjDT8: goto NqeopUWL; j_YMvFxR: u4jLB_SK: goto n67NvO9x; n67NvO9x: $result = []; goto Jeue9qHB; jRfpQuZb: foreach ($list as $dt) { $result[] = ["\165\x72\x6c" => $dt["\154\151\x6e\153"], "\x6c\141\142\x65\154" => $dt["\x6c\141\156\147\165\x61\x67\x65"]]; N6Ncr2jh: } goto okLr9nDn; k_GdC0wI: if (!empty($vid)) { goto u4jLB_SK; } goto ZJdeYC5v; Jeue9qHB: $list = $this->sub->setCriteria("\166\151\x64", $vid)->get(["\154\x61\156\x67\x75\x61\147\x65", "\154\151\156\153"]); goto jRfpQuZb; NqeopUWL: return $result; goto rqURl0fO; rqURl0fO: } private function getVideoAlternatives(int $vid = 0): array { goto Pm8oU8O0; VM53iUtk: $list = $this->vAlt->setCriteria("\166\151\144", $vid)->get(["\x68\157\x73\x74", "\x68\157\x73\164\x5f\x69\144"]); goto HOGF93CH; DYPi0YTa: $result = []; goto VM53iUtk; DXu3vWdq: KR31R9hY: goto SBX9d4B9; SBX9d4B9: return $result; goto j7lrrinv; lWOH91iA: IqyFKoXG: goto DYPi0YTa; Pm8oU8O0: if (!empty($vid)) { goto IqyFKoXG; } goto wfFeBr2w; wfFeBr2w: return []; goto lWOH91iA; HOGF93CH: foreach ($list as $dt) { goto w1_uNOz4; A_rG_YDk: Fd5EV0fz: goto ZmF4JZA9; EZAP6xYa: $this->hosting->setID($dt["\150\157\x73\x74\137\151\144"]); goto vEU0Nb6h; vEU0Nb6h: $result[] = $this->hosting->getDownloadLink(); goto A_rG_YDk; w1_uNOz4: $this->hosting->setHost($dt["\x68\157\x73\x74"]); goto EZAP6xYa; ZmF4JZA9: } goto DXu3vWdq; j7lrrinv: } protected function exportAsCSV(): string { goto Dq7mrynV; Y9I9Bh9n: return $result; goto tHI_bxSQ; oNZxRw_n: $subtitlesMaxItems = \count($subtitlesHeaders); goto Y3nvDRbe; Y0Vp2ttl: return $this->toJson(1, self::MESSAGE_VIDEO_EXPORT_SUCCESS, BASE_URL . "\165\x70\x6c\x6f\x61\x64\x73\57\x65\170\x70\157\162\x74\57" . \basename($outputFile)); goto BsAbkjCI; CVhX92lP: \createDir($exportDir); goto Xpx0mgn1; hj0ASXyM: $exportDir = App::UPLOADS_PATH . "\145\x78\160\x6f\162\x74\x2f"; goto CVhX92lP; eIZ8Ei1T: $videosMaxItems = \count($videosHeaders); goto QLNdm1_o; e_l2e6Iv: $fp = @\fopen($outputFile, "\x77"); goto Qr_3WADr; Xpx0mgn1: $outputFile = \sprintf($exportDir . "\x6f\165\x74\160\x75\x74\55\45\x73\x2e\x63\x73\x76", \date("\x59\155\144\55\110\x69\163")); goto e_l2e6Iv; LwduPlwt: foreach ($dataList as $i => $dt) { goto PGN3rKn4; EV9ReuZN: $dataList[$i]["\166\151\x64\145\157\x73"] = [...$dataList[$i]["\166\x69\x64\145\x6f\x73"], ...$this->getVideoAlternatives($dt["\151\x64"])]; goto j3FESgzu; xQzv3ogu: $dataList[$i]["\166\151\x64\145\x6f\163"][] = $this->hosting->getDownloadLink(); goto EV9ReuZN; PGN3rKn4: $this->hosting->setHost($dt["\150\x6f\163\x74"]); goto beZsZQAh; EWRtRowT: C9Zr39zN: goto lqOrRGYB; j3FESgzu: $dataList[$i]["\x73\x75\142\x74\x69\164\x6c\145\x73"] = $this->getSubtitles($dt["\151\144"]); goto EWRtRowT; beZsZQAh: $this->hosting->setID($dt["\x68\x6f\163\x74\x5f\x69\x64"]); goto xQzv3ogu; lqOrRGYB: } goto pk6W7P97; y7oNfEPj: $videosHeaders = self::createVideosHeaders($dataList); goto eIZ8Ei1T; QLNdm1_o: $subtitlesHeaders = self::createSubtitlesHeaders($dataList); goto oNZxRw_n; GZJMoUuB: wf4jGKEk: goto d6gybr2z; Qr_3WADr: if (\is_resource($fp)) { goto dUq05_02; } goto Y9I9Bh9n; pvwzEhjN: Xips9hSM: goto hj0ASXyM; tHI_bxSQ: dUq05_02: goto LwduPlwt; M6hWoJaI: \fputcsv($fp, $headers); goto iet0M2bk; eUHfrKMT: return $result; goto pvwzEhjN; Y3nvDRbe: $headers = [...["\x74\151\x74\154\x65", "\x73\154\x75\x67", "\x70\157\163\x74\x65\x72"], ...$videosHeaders, ...$subtitlesHeaders]; goto M6hWoJaI; HCeK9Tce: $dataList = $this->videos->getWhereIn("\x69\x64", \array_map(trim(...), \explode("\x2c", $this->data["\x69\x64\163"])), ["\151\144", "\164\x69\x74\154\145", "\x68\x6f\163\164", "\x68\x6f\x73\x74\x5f\151\x64", "\160\x6f\x73\164\145\x72", "\x73\154\x75\147"]); goto iJ5acoiN; iJ5acoiN: if (!(empty($this->data["\x69\x64\x73"]) || empty($dataList))) { goto Xips9hSM; } goto eUHfrKMT; d6gybr2z: \fclose($fp); goto Y0Vp2ttl; Dq7mrynV: $result = $this->toJson(0, self::MESSAGE_VIDEO_EXPORT_FAIL); goto HCeK9Tce; pk6W7P97: pcpGQK96: goto y7oNfEPj; iet0M2bk: foreach ($dataList as $data) { goto Ch3l5RBF; a28yzeb7: if (!($v < $videosMaxItems)) { goto LpyeKmbb; } goto k9wcV3BU; yNuEFnQX: sEppkeFF: goto f1xWHFS6; L0LeaXs5: LpyeKmbb: goto XkjcsJ4c; vJuvoMAY: pKg0lueo: goto Y9F1Gx2K; pFIvm6sV: $row[] = $data["\163\x75\x62\x74\151\x74\x6c\x65\163"][$s]["\154\141\x62\x65\x6c"] ?? ''; goto bEeUOX5o; szO2u8We: $row[] = $data["\164\x69\x74\154\145"]; goto LdSBiW_c; Ch3l5RBF: $row = []; goto szO2u8We; bpMa7Zk7: UKeuLCYt: goto Ul38AJpB; zsS1XZ3Y: $row[] = $data["\160\x6f\163\x74\145\x72"]; goto OYSSW68C; wEKUcXmo: $v++; goto PIHP_JrL; k9wcV3BU: $row[] = $data["\166\x69\x64\x65\x6f\x73"][$v] ?? ''; goto bHE3dPaH; Z6vjHOjr: azl1yWHy: goto a28yzeb7; PIHP_JrL: goto azl1yWHy; goto L0LeaXs5; bEeUOX5o: lZ2DIqzu: goto llMjQeOW; E7CB46rW: $row[] = $data["\163\165\x62\164\151\x74\x6c\x65\163"][$s]["\x75\162\154"] ?? ''; goto pFIvm6sV; OYSSW68C: $v = 0; goto Z6vjHOjr; NpmohK2q: goto pKg0lueo; goto yNuEFnQX; Y9F1Gx2K: if (!($s < $subtitlesMaxItems)) { goto sEppkeFF; } goto E7CB46rW; f1xWHFS6: \fputcsv($fp, $row); goto bpMa7Zk7; LdSBiW_c: $row[] = $data["\x73\x6c\165\147"]; goto zsS1XZ3Y; llMjQeOW: $s++; goto NpmohK2q; XkjcsJ4c: $s = 0; goto vJuvoMAY; bHE3dPaH: YXwX5qVz: goto wEKUcXmo; Ul38AJpB: } goto GZJMoUuB; BsAbkjCI: } public function response(): string { return $this->defaultResponse($this); } }
+/* Deobfuscated with Pyxsoft Anti Malware - https://www.pyxsoft.com */
+
+declare(strict_types = 1) ;
+namespace GDPlayer\Ajax;
+use GDPlayer\Config\App;
+use GDPlayer\Core\Hosting;
+use GDPlayer\Model\Subtitle;
+use GDPlayer\Model\Video;
+use GDPlayer\Model\VideoAlternative;
+use Psr\Http\Message\ServerRequestInterface;
+final class VideoExportAjax extends\GDPlayer\Helper\AjaxHelper {
+    private const MESSAGE_VIDEO_EXPORT_FAIL = 'Video list failed to export';
+    private const MESSAGE_VIDEO_EXPORT_SUCCESS = 'The video list has been exported successfully';
+    private Hosting $hosting;
+    private Subtitle $sub;
+    private VideoAlternative $vAlt;
+    private Video $videos;
+    public function __construct(protected ServerRequestInterface $request) {
+        parent::__construct($this->request);
+        $this->hosting = new Hosting();
+        $this->vAlt = new VideoAlternative();
+        $this->sub = new Subtitle();
+        $this->videos = new Video();
+    }
+    public function __debugInfo(): array {
+        return App::info();
+    }
+    private static function createSubtitlesHeaders(array $dataList = array()): array {
+        $headers = array();
+        $subtitlesMaxItems = 0;
+        foreach($dataList as $data) {
+            $cSubtitles = \count($data['subtitles'] ?? array());
+            if ($subtitlesMaxItems < $cSubtitles) {
+                $subtitlesMaxItems = $cSubtitles;
+            }
+        }
+        $i = 0;
+        while($i < $subtitlesMaxItems) {
+            $headers[] = 'subtitle_url';
+            $headers[] = 'subtitle_label';
+            $i++;
+        }
+        return $headers;
+    }
+    private static function createVideosHeaders(array $dataList = array()): array {
+        $headers = array();
+        $videosMaxItems = 0;
+        foreach($dataList as $data) {
+            $cVideos = \count($data['videos'] ?? array());
+            if ($videosMaxItems < $cVideos) {
+                $videosMaxItems = $cVideos;
+            }
+        }
+        $i = 0;
+        while($i < $videosMaxItems) {
+            $headers[] = 'video_url';
+            $i++;
+        }
+        return $headers;
+    }
+    private function getSubtitles(int $vid = 0): array {
+        if (empty($vid)) {
+            return array();
+        }
+        $result = array();
+        $list = $this->sub->setCriteria('vid', $vid)->get(array('language', 'link'));
+        foreach($list as $dt) {
+            $result[] = array('url' => $dt['link'], 'label' => $dt['language']);
+        }
+        return $result;
+    }
+    private function getVideoAlternatives(int $vid = 0): array {
+        if (empty($vid)) {
+            return array();
+        }
+        $result = array();
+        $list = $this->vAlt->setCriteria('vid', $vid)->get(array('host', 'host_id'));
+        foreach($list as $dt) {
+            $this->hosting->setHost($dt['host']);
+            $this->hosting->setID($dt['host_id']);
+            $result[] = $this->hosting->getDownloadLink();
+        }
+        return $result;
+    }
+    protected function exportAsCSV(): string {
+        $result = $this->toJson(0, self::MESSAGE_VIDEO_EXPORT_FAIL);
+        $dataList = $this->videos->getWhereIn('id', \array_map(trim(...), \explode(',', $this->data['ids'])), array('id', 'title', 'host', 'host_id', 'poster', 'slug'));
+        if (empty($this->data['ids']) || empty($dataList)) {
+            return $result;
+        }
+        $exportDir = App::UPLOADS_PATH . 'export/';
+        \createDir($exportDir);
+        $outputFile = \sprintf($exportDir . 'output-%s.csv', \date('Ymd-His'));
+        $fp = @\fopen($outputFile, 'w');
+        if (!\is_resource($fp)) {
+            return $result;
+        }
+        foreach($dataList as $i => $dt) {
+            $this->hosting->setHost($dt['host']);
+            $this->hosting->setID($dt['host_id']);
+            $dataList[$i]['videos'][] = $this->hosting->getDownloadLink();
+            $dataList[$i]['videos'] = array(...$dataList[$i]['videos'], ...$this->getVideoAlternatives($dt['id']));
+            $dataList[$i]['subtitles'] = $this->getSubtitles($dt['id']);
+        }
+        $videosHeaders = self::createVideosHeaders($dataList);
+        $videosMaxItems = \count($videosHeaders);
+        $subtitlesHeaders = self::createSubtitlesHeaders($dataList);
+        $subtitlesMaxItems = \count($subtitlesHeaders);
+        $headers = array(...array('title', 'slug', 'poster'), ...$videosHeaders, ...$subtitlesHeaders);
+        \fputcsv($fp, $headers);
+        foreach($dataList as $data) {
+            $row = array();
+            $row[] = $data['title'];
+            $row[] = $data['slug'];
+            $row[] = $data['poster'];
+            $v = 0;
+            while($v < $videosMaxItems) {
+                $row[] = $data['videos'][$v] ?? '';
+                $v++;
+            }
+            $s = 0;
+            while($s < $subtitlesMaxItems) {
+                $row[] = $data['subtitles'][$s]['url'] ?? '';
+                $row[] = $data['subtitles'][$s]['label'] ?? '';
+                $s++;
+            }
+            \fputcsv($fp, $row);
+        }
+        \fclose($fp);
+        return $this->toJson(1, self::MESSAGE_VIDEO_EXPORT_SUCCESS, BASE_URL . 'uploads/export/' . \basename($outputFile));
+    }
+    public function response(): string {
+        return $this->defaultResponse($this);
+    }
+}
